@@ -87,6 +87,24 @@ async function loadLocations() {
         courtsCell.textContent = loc.numberofcourts;
         tableRow.append(courtsCell);
 
+        const deleteCell = document.createElement('td');
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = "Delete";
+        deleteCell.append(deleteButton);
+        tableRow.append(deleteCell);
+
+        deleteButton.addEventListener('click', async () => {
+            if (!confirm('Delete ' + loc.name + '?')) return;
+            const { error } = await supabase.from('locations').delete().eq('id',loc.id);
+            if (error) {
+                addLocationMessage.textContent = friendlyError(error);
+                console.error(error);
+            } else {
+                await loadLocations();
+                addLocationMessage.textContent = "Location deleted.";
+            }
+        });
+
         locationsTableBody.append(tableRow);
 
 
