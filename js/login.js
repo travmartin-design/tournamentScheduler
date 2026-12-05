@@ -1,6 +1,8 @@
 import { supabase } from './supabaseClient.js';
+
 const loginForm = document.querySelector('#loginForm');
 const loginMessage = document.querySelector('#loginMessage');
+
 loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     loginMessage.textContent = "";
@@ -11,7 +13,8 @@ loginForm.addEventListener('submit', async (event) => {
     if (error) {
         loginMessage.textContent = error.message;
     } else {
-        loginMessage.textContent = "Logged in";
+        location.href = 'admin.html';
     }
+
    
 });
