@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maverick VB Tournaments - Admin</title>
@@ -9,8 +10,26 @@
 </head>
 <body>
     <h1>Maverick Volleyball Tournament Scheduler - Admin</h1> 
-    <p id="lblLoggedInUser"></p>
-    <button id="logoutButton" type="button">Logout</button>
-    
+    <main>
+        <p id="lblLoggedInUser"></p>
+        <button id="logoutButton" type="button">Logout</button>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Season</th>
+                </tr>
+            </thead>
+            <tbody id="seasonsTableBody">
+
+            </tbody>
+        </table>
+        <form id="addSeasonForm">
+            <label>Season name <input id="addSeasonName" required placeholder="2025-2026"></label>
+            <button>Add Season</button>
+            <p id="addSeasonFormMessage"></p>
+        </form>
+    </main>
+
 </body>
 </html>

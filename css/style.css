@@ -1,0 +1,15 @@
+h1 {
+    background-color: black;
+    color: white;
+    margin: 0;
+    padding: 10px;
+    font-size: medium;
+    font-weight: 500;
+}
+body { 
+    margin: 0;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+}
+main {
+    margin: 5px;
+}
