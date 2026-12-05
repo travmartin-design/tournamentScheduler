@@ -1,6 +1,7 @@
 // 1. Imports
 
 import { supabase } from './supabaseClient.js';
+import { friendlyError } from './errors.js';
 
 // 2. Page elements
 
@@ -55,16 +56,13 @@ logoutButton.addEventListener('click', async () => {
 addSeasonForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const seasonName = addSeasonName.value.trim();
+    if (seasonName === "") {
+        addSeasonMessage.textContent = "Please enter a season name.";
+        return;
+    }
     const { error } = await supabase.from('seasons').insert({ name: seasonName });
     if (error) {
-        switch (error.code) {
-            case '23505':
-                addSeasonMessage.textContent = "Duplicate season detected.";
-                break;
-            default:
-                addSeasonMessage.textContent = "General error.";
-        }
-
+        addSeasonMessage.textContent = friendlyError(error);
         console.error(error);
     } else {
         addSeasonMessage.textContent = "Season added.";
