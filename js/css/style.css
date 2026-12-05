@@ -1,0 +1,48 @@
+h1 {
+    background-color: black;
+    color: white;
+    margin: 0;
+    padding: 10px;
+    font-size: medium;
+    font-weight: 500;
+}
+body { 
+    margin: 0;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+}
+main {
+    margin: 5px;
+}
+table{
+    border-collapse: collapse;
+    width: 100%;
+    margin: 5px;
+}
+th {
+    background-color: #cf2e2e;
+    color: white;
+}
+th,td {
+    border-bottom: 1px solid #ccc;
+
+    text-align: left;
+    padding: 5px;
+}
+button {
+    background-color: #cf2e2e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font: inherit;
+    padding: 10px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #f56a6a;
+}
+input, select, textarea {
+    font: inherit;
+    padding: 7px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}

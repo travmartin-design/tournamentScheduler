@@ -28,8 +28,11 @@ const addLocationMessage = document.querySelector('#addLocationMessage');
 
 const tournamentsTableBody = document.querySelector('#tournamentsTableBody')
 const tournamentSeason = document.querySelector('#addTournamentSeason');
+const tournamentDate = document.querySelector('#tournamentDate');
 const tournamentCohort = document.querySelector('#addTournamentCohort');
 const tournamentLocation = document.querySelector('#addTournamentLocation');
+const tournamentStartTime = document.querySelector('#addTournamentStartTime');
+const tournamentEndTime = document.querySelector('#addTournamentTime');
 
 
 
@@ -112,6 +115,67 @@ async function loadLocations() {
         });
 
         locationsTableBody.append(tableRow);
+
+
+    }
+}
+
+async function loadTournaments() {
+    const { data, error } = await supabase.from('tournaments').select('*, seasons(name), cohorts(name), locations(name)').order('date');
+    if (error) {
+        tournamentsTableBody.textContent = "Error loading tournaments.";
+        console.error(error);
+        return;
+    }
+
+    tournamentsTableBody.replaceChildren();
+
+    for (const tournament of data) {
+        const tableRow = document.createElement('tr');
+        
+        const seasonCell = document.createElement('td');
+        seasonCell.textContent = tournament.seasons.name;
+        tableRow.append(seasonCell);
+
+        const dateCell = document.createElement('td');
+        dateCell.textContent = tournament.date;
+        tableRow.append(dateCell);
+
+        const cohortCell = document.createElement('td');
+        cohortCell.textContent = tournament.cohorts.name;
+        tableRow.append(cohortCell);
+
+        const locationCell = document.createElement('td');
+        locationCell.textContent = tournament.location.name;
+        tableRow.append(locationCell);
+
+        const startTimeCell = document.createElement('td');
+        startTimeCell.textContent = tournament.start_time.slice(0, 5);
+        tableRow.append(startTimeCell);
+        
+        const endTimeCell = document.createElement('td');
+        endTimeCell.textContent = tournament.end_time.slice(0, 5);
+        tableRow.append(endTimeCell);
+
+        const deleteCell = document.createElement('td');
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = "Delete";
+        deleteCell.append(deleteButton);
+        tableRow.append(deleteCell);
+
+        deleteButton.addEventListener('click', async () => {
+            if (!confirm('Delete ' + tournament.id + '?')) return;
+            const { error } = await supabase.from('tournaments').delete().eq('id',tournament.id);
+            if (error) {
+                addTournamentMessage.textContent = friendlyError(error);
+                console.error(error);
+            } else {
+                await loadTournaments();
+                addTournamentMessage.textContent = "Tournament deleted.";
+            }
+        });
+
+        tournamentsTableBody.append(tableRow);
 
 
     }
