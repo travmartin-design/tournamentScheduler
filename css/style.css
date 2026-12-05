@@ -28,3 +28,21 @@ th,td {
     text-align: left;
     padding: 5px;
 }
+button {
+    background-color: #cf2e2e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font: inherit;
+    padding: 10px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #f56a6a;
+}
+input{
+    font: inherit;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
