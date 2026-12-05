@@ -26,6 +26,12 @@ const addLocationParking = document.querySelector('#addLocationParking');
 const addLocationDoorAccess = document.querySelector('#addLocationDoorAccess');
 const addLocationMessage = document.querySelector('#addLocationMessage');
 
+const tournamentsTableBody = document.querySelector('#tournamentsTableBody')
+const tournamentSeason = document.querySelector('#addTournamentSeason');
+const tournamentCohort = document.querySelector('#addTournamentCohort');
+const tournamentLocation = document.querySelector('#addTournamentLocation');
+
+
 
 // 3. Functions
 
@@ -111,6 +117,25 @@ async function loadLocations() {
     }
 }
 
+async function fillSelect(selectElement, tableName) {
+    const { data, error } = await supabase.from(tableName).select('id, name').order('name');
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    selectElement.replaceChildren();
+
+    for (const row of data) {
+        const option = document.createElement('option');
+        option.value = row.id;
+        option.textContent = row.name;
+        selectElement.append(option);
+    }    
+
+    // loop: create an option for each row
+}
+
 // 4. What runs when the page loads 
 
 const { data: { session } } = await supabase.auth.getSession();
@@ -119,10 +144,14 @@ if (!session) {
     location.href = 'login.html';
 } else {
     lblLoggedInUser.textContent = "Logged in as " + session.user.email;
+    await fillSelect(addTournamentSeason, 'seasons');
+    await fillSelect(addTournamentCohort, 'cohorts');
+    await fillSelect(addTournamentLocation, 'locations');  
     await loadSeasons();
+    await loadLocations();
 }
 
-await loadLocations();
+
 
 logoutButton.addEventListener('click', async () => {
     await supabase.auth.signOut();

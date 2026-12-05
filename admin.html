@@ -14,7 +14,7 @@
         <p id="lblLoggedInUser"></p>
         <button id="logoutButton" type="button">Logout</button>
         
-        <table>
+        <table id="seasonsTable">
             <thead>
                 <tr>
                     <th>Season</th>
@@ -30,7 +30,7 @@
             <p id="addSeasonMessage"></p>
         </form>
 
-        <table>
+        <table id="locationTable">
             <thead>
                 <tr>
                     <th>Location</th>
@@ -59,6 +59,34 @@
             <label>Door access <textarea id="addLocationDoorAccess"></textarea></label><br><br>
             <button>Add Location</button>
             <p id="addLocationMessage"></p>
+        </form>
+
+        <table id="tournamentsTable">
+            <thead>
+                <tr>
+                    <th>Season</th>
+                    <th>Date</th>
+                    <th>Cohort</th>
+                    <th>Location</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    
+                    
+                </tr>
+            </thead>
+            <tbody id="tournamentsTableBody">
+
+            </tbody>
+        </table>
+        <form id="addTournamentForm">
+            <label>Season <select id="addTournamentSeason" required></select></label><br>
+            <label>Date <input id="addTournamentDate" type="date" required></label><br>
+            <label>Cohort <select id="addTournamentCohort" required></select></label><br>
+            <label>Location <select id="addTournamentLocation" required></select></label><br>
+            <label>Start Time <input id="addTournamentStartTime" type="time" required></label><br>
+            <label>End Time <input id="addTournamentEndTime" type="time" required></label><br>
+            <button>Add Tournament</button>
+            <p id="addTournamentMessage"></p>
         </form>
         
 

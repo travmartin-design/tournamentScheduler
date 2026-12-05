@@ -40,9 +40,9 @@ button {
 button:hover {
     background-color: #f56a6a;
 }
-input{
+input, select {
     font: inherit;
-    padding: 10px;
+    padding: 7px;
     border-radius: 5px;
     border: 1px solid #ccc;
 }
