@@ -13,3 +13,18 @@ body {
 main {
     margin: 5px;
 }
+table{
+    border-collapse: collapse;
+    width: 100%;
+    margin: 5px;
+}
+th {
+    background-color: #cf2e2e;
+    color: white;
+}
+th,td {
+    border-bottom: 1px solid #ccc;
+
+    text-align: left;
+    padding: 5px;
+}
