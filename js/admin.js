@@ -7,6 +7,7 @@ import { friendlyError } from './errors.js';
 
 const lblLoggedInUser = document.querySelector('#lblLoggedInUser');
 const logoutButton = document.querySelector('#logoutButton');
+
 const seasonsTableBody = document.querySelector('#seasonsTableBody');
 const addSeasonForm = document.querySelector('#addSeasonForm');
 const addSeasonName = document.querySelector('#addSeasonName');
@@ -14,6 +15,16 @@ const addSeasonMessage = document.querySelector('#addSeasonMessage');
 
 const locationsTableBody = document.querySelector('#locationsTableBody');
 const addLocationForm = document.querySelector('#addLocationForm');
+const addLocationName = document.querySelector('#addLocationName');
+const addLocationAddress = document.querySelector('#addLocationAddress');
+const addLocationCity = document.querySelector('#addLocationCity');
+const addLocationProvince = document.querySelector('#addLocationProvince');
+const addLocationPostalCode = document.querySelector('#addLocationPostalCode');
+const addLocationCourts = document.querySelector('#addLocationCourts');
+const addLocationMapLink = document.querySelector('#addLocationMapLink');
+const addLocationParking = document.querySelector('#addLocationParking');
+const addLocationDoorAccess = document.querySelector('#addLocationDoorAccess');
+const addLocationMessage = document.querySelector('#addLocationMessage');
 
 
 // 3. Functions
@@ -117,6 +128,48 @@ addSeasonForm.addEventListener('submit', async (event) => {
         addSeasonMessage.textContent = "Season added.";
         addSeasonForm.reset();
         await loadSeasons();
+    }
+
+});
+
+addLocationForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const locationName = addLocationName.value.trim();
+    const locationAddress = addLocationAddress.value.trim();
+    const locationCity = addLocationCity.value.trim();
+    const locationProvince = addLocationProvince.value.trim();
+    const locationPostalCode = addLocationPostalCode.value.trim();
+    const locationCourts = Number(addLocationCourts.value);
+    const locationMapLink = addLocationMapLink.value.trim();
+    const locationParking = addLocationParking.value.trim() || null;
+    const locationDoorAccess = addLocationDoorAccess.value.trim() || null;
+
+    if (locationName === "" || locationAddress === "" || locationCity === "" || locationProvince === "" || locationPostalCode === "" ||
+        locationCourts === 0 || locationMapLink === "") {
+        addLocationMessage.textContent = "Please fill in the required fields.";
+        return;
+    }
+
+    const { error } = await supabase.from('locations').insert({
+        name: locationName,
+        address: locationAddress,
+        city: locationCity,
+        province: locationProvince,
+        postalcode: locationPostalCode,
+        numberofcourts: locationCourts,
+        map: locationMapLink,
+        parking: locationParking,
+        dooraccess: locationDoorAccess,
+    })
+
+    if (error) {
+        addLocationMessage.textContent = friendlyError(error);
+        console.error(error);
+    } else {
+        addLocationMessage.textContent = "Location added.";
+        addLocationForm.reset();
+        await loadLocations();
+
     }
 
 });
