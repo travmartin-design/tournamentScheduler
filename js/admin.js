@@ -12,6 +12,10 @@ const addSeasonForm = document.querySelector('#addSeasonForm');
 const addSeasonName = document.querySelector('#addSeasonName');
 const addSeasonMessage = document.querySelector('#addSeasonMessage');
 
+const locationsTableBody = document.querySelector('#locationsTableBody');
+const addLocationForm = document.querySelector('#addLocationForm');
+
+
 // 3. Functions
 
 async function loadSeasons() {
@@ -35,6 +39,49 @@ async function loadSeasons() {
     }
 }
 
+async function loadLocations() {
+    const { data, error } = await supabase.from('locations').select('*').order('name');
+    if (error) {
+        locationsTableBody.textContent = "Error loading locations.";
+        console.error(error);
+        return;
+    }
+
+    locationsTableBody.replaceChildren();
+
+    for (const loc of data) {
+        const tableRow = document.createElement('tr');
+        
+        const nameCell = document.createElement('td');
+        nameCell.textContent = loc.name;
+        tableRow.append(nameCell);
+
+        const addressCell = document.createElement('td');
+        addressCell.textContent = loc.address;
+        tableRow.append(addressCell);
+
+        const cityCell = document.createElement('td');
+        cityCell.textContent = loc.city;
+        tableRow.append(cityCell);
+
+        const provinceCell = document.createElement('td');
+        provinceCell.textContent = loc.province;
+        tableRow.append(provinceCell);
+
+        const postalCodeCell = document.createElement('td');
+        postalCodeCell.textContent = loc.postalcode;
+        tableRow.append(postalCodeCell);
+
+        const courtsCell = document.createElement('td');
+        courtsCell.textContent = loc.numberofcourts;
+        tableRow.append(courtsCell);
+
+        locationsTableBody.append(tableRow);
+
+
+    }
+}
+
 // 4. What runs when the page loads 
 
 const { data: { session } } = await supabase.auth.getSession();
@@ -43,8 +90,10 @@ if (!session) {
     location.href = 'login.html';
 } else {
     lblLoggedInUser.textContent = "Logged in as " + session.user.email;
-    loadSeasons();
+    await loadSeasons();
 }
+
+await loadLocations();
 
 logoutButton.addEventListener('click', async () => {
     await supabase.auth.signOut();
