@@ -29,6 +29,32 @@
             <button>Add Season</button>
             <p id="addSeasonMessage"></p>
         </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody id="locationsTableBody">
+
+            </tbody>
+        </table>
+        <form id="addLocationForm">
+            <label>Location name <input id="addLocationName" required placeholder="Insert a location name here..."></label><br>
+            <label>Street address <input id="addLocationAddress" required></label><br>
+            <label>City <input id="addLocationCity" required></label><br>
+            <label>Province <input id="addLocationProvince" required></label><br>
+            <label>Postal Code <input id="addLocationPostalCode" required></label><br>
+            <label>Courts <input id="addLocationCourts" required type="number" min="1"></label><br>
+            <label>Map link <input id="addLocationMapLink" required type="url"></label><br>
+            <label>Parking details <textarea id="addLocationParking"></textarea></label><br>
+            <label>Door access <textarea id="addLocationDoorAccess"></textarea></label><br><br>
+            <button>Add Location</button>
+            <p id="addLocationMessage"></p>
+        </form>
+        
+
     </main>
 
 </body>
