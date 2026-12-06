@@ -180,7 +180,11 @@ if (error) {
     tournamentLocation.textContent = '📍 ' + data.locations.name + ', ' + data.locations.address + ', ' + data.locations.city;
     tournamentLocation.href = data.locations.map;
     await loadMatches(data.id);
-    setInterval(() => loadMatches(data.id), 60000);
+    supabase.channel('tournament-updates')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'sets' }, () => loadMatches(data.id))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'matches' }, () => loadMatches(data.id))
+    .subscribe();
+    setInterval(() => loadMatches(data.id), 300000);
 }
 
 //5. Event listeners
