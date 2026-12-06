@@ -142,7 +142,8 @@ margin-right: 10px;
 }
 
 #matchesTable,
-#tournamentMatches {
+#tournamentMatches,
+#standingsTable {
     width: auto;
 }
 
