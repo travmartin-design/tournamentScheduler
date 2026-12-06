@@ -18,6 +18,9 @@ h1 {
     padding: 4px 10px;
     font-size: small;
 }
+.topbar a {
+    color: white;
+}
 
 body { 
     margin: 0;

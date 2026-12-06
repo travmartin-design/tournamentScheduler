@@ -6,6 +6,7 @@ import { supabase } from './supabaseClient.js';
 
 const params = new URLSearchParams(location.search);
 const publicId = params.get('id');
+const adminLink = document.querySelector('#adminLink');
 
 const tournamentTitle = document.querySelector('#tournamentTitle');
 const tournamentDetails = document.querySelector('#tournamentDetails');
@@ -134,6 +135,11 @@ function renderStandings(matches) {
 }
 
 // 4. What runs when the page loads
+
+const { data: { session } } = await supabase.auth.getSession();   // section 4
+if (session) {
+    adminLink.hidden = false;
+}
 
 const { data, error } = await supabase
     .from('tournaments')

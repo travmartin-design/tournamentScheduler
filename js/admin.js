@@ -174,6 +174,14 @@ async function loadTournaments() {
         endTimeCell.textContent = tournament.end_time.slice(0, 5);
         tableRow.append(endTimeCell);
 
+        const viewCell = document.createElement('td');
+        const viewLink = document.createElement('a');
+        viewLink.href = 'tournament.html?id=' + tournament.public_id;
+        viewLink.textContent = 'View';
+        viewLink.target = '_blank';
+        viewCell.append(viewLink);
+        tableRow.append(viewCell);
+
         const deleteCell = document.createElement('td');
         const deleteButton = document.createElement('button');
         deleteButton.textContent = "Delete";
