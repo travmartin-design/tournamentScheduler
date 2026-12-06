@@ -12,10 +12,12 @@
 <body>
     <header class="topbar">
         <h1>Maverick Volleyball – View Tournament</h1>
-        <div>
-            <a id="adminLink" href="admin.html" hidden>Admin</a>           
-            <button id="logoutButton" type="button">Logout</button>
-        </div>
+        <details class="menu" id="adminMenu" hidden>
+            <summary>☰</summary>
+            <div class="menuPanel">
+                <a href="admin.html">Admin</a>
+            </div>
+        </details>
     </header>
     <main>
         <h2 id="tournamentTitle">Loading...</h2>

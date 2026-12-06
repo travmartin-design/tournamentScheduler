@@ -6,7 +6,7 @@ import { supabase } from './supabaseClient.js';
 
 const params = new URLSearchParams(location.search);
 const publicId = params.get('id');
-const adminLink = document.querySelector('#adminLink');
+const adminMenu = document.querySelector('#adminMenu');
 
 const tournamentTitle = document.querySelector('#tournamentTitle');
 const tournamentDetails = document.querySelector('#tournamentDetails');
@@ -138,7 +138,7 @@ function renderStandings(matches) {
 
 const { data: { session } } = await supabase.auth.getSession();   // section 4
 if (session) {
-    adminLink.hidden = false;
+    adminMenu.hidden = false;
 }
 
 const { data, error } = await supabase
@@ -162,5 +162,12 @@ if (error) {
 //5. Event listeners
 
 scheduleTab.addEventListener('click', () => showTab('schedule'));
+
 standingsTab.addEventListener('click', () => showTab('standings'));
+
+document.addEventListener('click', (event) => {
+    if (!adminMenu.contains(event.target)) {
+        adminMenu.open = false;
+    }
+});
 
