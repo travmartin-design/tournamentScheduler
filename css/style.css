@@ -134,3 +134,9 @@ margin-right: 10px;
     min-width: 200px;
     z-index: 10;
 }
+.tournamentInfo p {
+    margin: 4px 0;
+}
+.tournamentInfo a {
+    color: inherit;
+}

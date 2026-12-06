@@ -9,7 +9,9 @@ const publicId = params.get('id');
 const adminMenu = document.querySelector('#adminMenu');
 
 const tournamentTitle = document.querySelector('#tournamentTitle');
-const tournamentDetails = document.querySelector('#tournamentDetails');
+const tournamentDate = document.querySelector('#tournamentDate');
+const tournamentTime = document.querySelector('#tournamentTime');
+const tournamentLocation = document.querySelector('#tournamentLocation');
 const tournamentBody = document.querySelector('#tournamentBody');
 const scheduleTab = document.querySelector('#scheduleTab');
 const standingsTab = document.querySelector('#standingsTab');
@@ -19,6 +21,14 @@ const standingsBody = document.querySelector('#standingsBody');
 
 
 // 3. Functions
+
+function formatTime(time) {
+    if (!time) return '';
+    const [hours, minutes] = time.split(':').map(Number);
+    const date = new Date();
+    date.setHours(hours, minutes);
+    return date.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
+}
 
 async function loadMatches(tournamentId) {
     const { data, error } = await supabase
@@ -39,7 +49,7 @@ async function loadMatches(tournamentId) {
         const tableRow = document.createElement('tr');
 
         const timeCell = document.createElement('td');
-        timeCell.textContent = m.start_time ? m.start_time.slice(0, 5) : '';
+        timeCell.textContent = m.start_time ? formatTime(m.start_time) : '';
         tableRow.append(timeCell);
 
         const courtCell = document.createElement('td');
@@ -143,7 +153,7 @@ if (session) {
 
 const { data, error } = await supabase
     .from('tournaments')
-    .select('*, cohorts(name), locations(name, address, city)')
+    .select('*, cohorts(name), locations(name, address, city, map)')
     .eq('public_id', publicId)
     .single();
 
@@ -151,10 +161,16 @@ if (error) {
     tournamentTitle.textContent = 'Tournament not found.';
     console.error(error);
 } else {
+    const date = new Date(data.date + 'T00:00');
     tournamentTitle.textContent = 'Maverick RTC Invitational – ' + data.cohorts.name;
-    tournamentDetails.textContent =
-        data.date + ' · ' + data.start_time.slice(0, 5) + '–' + data.end_time.slice(0, 5) +
-        ' · ' + data.locations.name + ', ' + data.locations.address + ', ' + data.locations.city;
+    tournamentDate.textContent = '📅 ' + date.toLocaleDateString('en-CA', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    tournamentTime.textContent = '🕗 ' + formatTime(data.start_time) + ' – ' + formatTime(data.end_time);
+
+    tournamentLocation.textContent = '📍 ' + data.locations.name + ', ' + data.locations.address + ', ' + data.locations.city;
+    tournamentLocation.href = data.locations.map;
     await loadMatches(data.id);
     setInterval(() => loadMatches(data.id), 60000);
 }
