@@ -6,6 +6,7 @@ h1 {
     font-size: medium;
     font-weight: 500;
 }
+
 .topbar {
     display: flex;
     justify-content: space-between;
@@ -15,43 +16,53 @@ h1 {
     padding-right: 10px;
     margin-bottom: 12px;
 }
+
 .topbar button {
     padding: 4px 10px;
     font-size: small;
 }
+
 .topbar a {
     color: white;
 }
+
 .topbar .menuPanel a {
     color: #cf2e2e;
 }
 
-body { 
+body {
     margin: 0;
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
 }
+
 main {
     padding: 0 12px;
 }
-table{
+
+table {
     border-collapse: collapse;
     width: 100%;
     margin: 10px 0;
 }
+
 th {
     background-color: #cf2e2e;
     color: white;
 }
-th,td {
+
+th,
+td {
     border-bottom: 1px solid #ccc;
 
     text-align: left;
     padding: 5px;
 }
+
 td button {
     padding: 4px 10px;
     font-size: small;
 }
+
 button {
     background-color: #cf2e2e;
     color: white;
@@ -61,15 +72,28 @@ button {
     padding: 10px;
     cursor: pointer;
 }
+
 button:hover {
     background-color: #f56a6a;
 }
-input, select, textarea {
+
+button.secondary {
+    background: #888;
+}
+
+button.secondary:hover {
+    background: #aaa;
+}
+
+input,
+select,
+textarea {
     font: inherit;
     padding: 7px;
     border-radius: 5px;
     border: 1px solid #ccc;
 }
+
 form {
     background-color: #f5f5f5;
     padding: 15px;
@@ -94,6 +118,7 @@ form textarea {
     margin-top: 4px;
     font-weight: normal;
 }
+
 summary {
     cursor: pointer;
     font-weight: bold;
@@ -101,10 +126,11 @@ summary {
 }
 
 #lblLoggedInUser {
-font-size: 0.85em;
-color: #ccc;
-margin-right: 10px;
+    font-size: 0.85em;
+    color: #ccc;
+    margin-right: 10px;
 }
+
 .menu {
     position: relative;
 }
@@ -115,6 +141,7 @@ margin-right: 10px;
     font-size: 1.5em;
     padding: 0 10px;
 }
+
 .menu summary::-webkit-details-marker {
     display: none;
 }
@@ -134,9 +161,11 @@ margin-right: 10px;
     min-width: 200px;
     z-index: 10;
 }
+
 .tournamentInfo p {
     margin: 4px 0;
 }
+
 .tournamentInfo a {
     color: inherit;
 }
@@ -147,9 +176,49 @@ margin-right: 10px;
     width: auto;
 }
 
-#matchesTable tr > :nth-child(2),
-#tournamentMatches tr > :nth-child(2) {
+#matchesTable tr> :nth-child(2),
+#tournamentMatches tr> :nth-child(2) {
     text-align: center;
     padding-left: 10px;
     padding-right: 10px;
+}
+
+#scoreDialog {
+    border: none;
+    border-radius: 8px;
+    padding: 20px;
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.5)
+    }
+
+    & form {
+        background: none;
+        padding: 0;
+    }
+
+    & table {
+        width: auto;
+    }
+
+    & input {
+        width: 70px;
+        text-align: center;
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+    }
+
+    & th,
+    & td {
+        text-align: center;
+    }
+
+    & .dialogButtons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
 }
