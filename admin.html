@@ -94,6 +94,37 @@
             <p id="addTournamentMessage"></p>
         </form>
         
+        <p>Matches</p>
+        <label>Select a tournament<select id="selectTournament"></select></label><br>
+        <table id="matchesTable">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Court</th>
+                    <th>Home</th>
+                    <th>Away</th>
+                    <th>Stage</th>
+                </tr>
+            </thead>
+            <tbody id="matchesTableBody">
+
+            </tbody>
+        </table>
+        <form id="addMatchForm">
+            <label>Time <input id="addMatchTime" type="time" required></label><br>
+            <label>Court <input id="addMatchCourt" required type="number" min="1"></label><br>
+            <label>Home <select id="addMatchHome" required></select></label><br>
+            <label>Away <select id="addMatchAway" required></select></label><br>
+            <label>Stage <select id="addMatchStage" required>
+                <option value="pool">Pool</option>
+                <option value="playoff">Playoff</option>
+            </select></label><br>
+            <label>Pool <select id="addMatchPool" required></select></label><br>
+            <label>Note <input id="addMatchLabel"></label>
+
+            <button>Add Match</button>
+            <p id="addMatchMessage"></p>
+        </form>
 
     </main>
 
