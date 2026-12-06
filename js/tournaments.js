@@ -105,16 +105,12 @@ function renderStandings(matches) {
         }
     }
 
-    function ratio(won, lost) {
-        if (lost === 0) return won > 0 ? Infinity : 0;
-        return won / lost;
-    }
-
     const rows = Object.values(tally);
     for (const r of rows) {
         const setsPlayed = r.setsWon + r.setsLost;
         r.setRatio = setsPlayed === 0 ? 0 : r.setsWon / setsPlayed;
-        r.pointRatio = ratio(r.pointsFor, r.pointsAgainst);
+        const pointsPlayed = r.pointsFor + r.pointsAgainst;
+        r.pointRatio = pointsPlayed === 0 ? 0 : r.pointsFor / pointsPlayed;
     }
 
     rows.sort((a, b) =>
