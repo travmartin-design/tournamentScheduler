@@ -52,6 +52,15 @@ const addMatchMessage = document.querySelector('#addMatchMessage');
 const tabButtons = document.querySelectorAll('.tabs button');
 const tabSections = document.querySelectorAll('main > section');
 
+const scoreDialog = document.querySelector('#scoreDialog');
+const scoreForm = document.querySelector('#scoreForm');
+const scoreHomeName = document.querySelector('#scoreHomeName');
+const scoreAwayName = document.querySelector('#scoreAwayName');
+const scoreMessage = document.querySelector('#scoreMessage');
+const scoreCancel = document.querySelector('#scoreCancel');
+
+let currentMatch = null;
+
 
 // 3. Functions
 
@@ -361,40 +370,18 @@ async function loadMatches(tournamentId) {
         actionCell.append(scoreButton);
         tableRow.append(actionCell);
 
-        scoreButton.addEventListener('click', async () => {
-            const input = prompt(match.home?.name + ' vs ' + match.away?.name + '\nSets (e.g. 25-20, 23-25):', scoreText);
-            if (input === null) return;
+        scoreButton.addEventListener('click', () => {
+            currentMatch = match;
+            scoreForm.reset();
+            scoreMessage.textContent = "";
+            scoreHomeName.textContent = match.home?.name ?? 'Home';
+            scoreAwayName.textContent = match.away?.name ?? 'Away';
 
-            const newSets = [];
-            const parts = input.split(',').map(p => p.trim()).filter(p => p !== '');
-
-            for (let i = 0; i < parts.length; i++) {
-                const [home, away] = parts[i].split('-').map(Number);
-                if (Number.isNaN(home) || Number.isNaN(away)) {
-                    addMatchMessage.textContent = 'Could not read "' + parts[i] + '". Use the format 25-20.';
-                    return;
-                }
-                newSets.push({ match_id: match.id, set_number: i + 1, points_home: home, points_away: away });
+            for (const set of match.sets) {
+                scoreForm.elements['h' + set.set_number].value = set.points_home;
+                scoreForm.elements['a' + set.set_number].value = set.points_away;
             }
-
-            const { error: deleteError } = await supabase.from('sets').delete().eq('match_id', match.id);
-            if (deleteError) {
-                addMatchMessage.textContent = friendlyError(deleteError);
-                console.error(deleteError);
-                return;
-            }
-
-            if (newSets.length > 0) {
-                const { error: insertError } = await supabase.from('sets').insert(newSets);
-                if (insertError) {
-                    addMatchMessage.textContent = friendlyError(insertError);
-                    console.error(insertError);
-                    return;
-                }
-            }
-
-            addMatchMessage.textContent = 'Score saved.';
-            await loadMatches(Number(selectTournament.value));
+            scoreDialog.showModal();
         });
 
         matchesTableBody.append(tableRow);
@@ -429,7 +416,7 @@ if (!session) {
     await loadTeamOptions(Number(selectTournament.value));
     await loadPoolOptions(Number(selectTournament.value));
     await loadMatches(Number(selectTournament.value));
-    showTab('tabMatches'); 
+    showTab('tabMatches');
 }
 
 
@@ -583,3 +570,50 @@ addMatchForm.addEventListener('submit', async (event) => {
 for (const button of tabButtons) {
     button.addEventListener('click', () => showTab(button.dataset.tab));
 }
+
+scoreCancel.addEventListener('click', () => {
+    scoreDialog.close();
+});
+
+scoreForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const sets = [];
+
+    for (let n = 1; n <= 3; n++) {
+        const h = scoreForm.elements['h' + n].value;
+        const a = scoreForm.elements['a' + n].value;
+        if (h === '' && a === '') {
+            continue;
+        } else if (h === '' || a === '') {
+            scoreMessage.textContent = 'Set ' + n + ' needs both scores.';
+            return;
+        } else {
+            sets.push({
+                match_id: currentMatch.id,
+                set_number: n,
+                points_home: Number(h),
+                points_away: Number(a)
+            })
+        }
+    }
+
+    const { error: deleteError } = await supabase.from('sets').delete().eq('match_id', currentMatch.id);
+    if (deleteError) {
+        scoreMessage.textContent = friendlyError(deleteError);
+        console.error(deleteError);
+        return;
+    }
+
+    if (sets.length > 0) {
+        const { error: insertError } = await supabase.from('sets').insert(sets);
+        if (insertError) {
+            scoreMessage.textContent = friendlyError(insertError);
+            console.error(insertError);
+            return;
+        }
+    }
+
+    scoreDialog.close();
+    await loadMatches(Number(selectTournament.value));
+    // delete, insert, close, reload
+});
