@@ -292,6 +292,16 @@ async function loadTeamOptions(tournamentId) {
     addMatchHome.replaceChildren();
     addMatchAway.replaceChildren();
 
+    const noneOptionHome = document.createElement('option');
+    noneOptionHome.value = '';
+    noneOptionHome.textContent = 'TBD';
+    addMatchHome.append(noneOptionHome);
+
+    const noneOptionAway = document.createElement('option');
+    noneOptionAway.value = '';
+    noneOptionAway.textContent = 'TBD';
+    addMatchAway.append(noneOptionAway);
+
     for (const reg of data) {
         const homeOption = document.createElement('option');
         homeOption.value = reg.team_id;
@@ -554,13 +564,13 @@ addMatchForm.addEventListener('submit', async (event) => {
     const tournamentId = Number(selectTournament.value);
     const startTime = addMatchTime.value;
     const court = Number(addMatchCourt.value);
-    const homeId = Number(addMatchHome.value);
-    const awayId = Number(addMatchAway.value);
+    const homeId = addMatchHome.value ? Number(addMatchHome.value) : null;
+    const awayId = addMatchAway.value ? Number(addMatchAway.value) : null;
     const stage = addMatchStage.value;
     const poolId = addMatchPool.value ? Number(addMatchPool.value) : null;
     const note = addMatchNote.value.trim() || null;
 
-    if (homeId === awayId) {
+    if (homeId && awayId && homeId === awayId) {
         addMatchMessage.textConten = "A team can't play itself.";
         return;
     }
