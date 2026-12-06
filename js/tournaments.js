@@ -64,16 +64,16 @@ async function loadMatches(tournamentId) {
         awayCell.textContent = m.away?.name ?? 'TBD';
         tableRow.append(awayCell);
 
-        const noteCell = document.createElement('td');
-        noteCell.textContent = m.label ?? '';
-        tableRow.append(noteCell);
-
         const sets = m.sets.sort((a, b) => a.set_number - b.set_number);
         const scoreText = sets.map(s => s.points_home + '–' + s.points_away).join(', ');
 
         const scoreCell = document.createElement('td');
         scoreCell.textContent = scoreText;
         tableRow.append(scoreCell);
+
+        const noteCell = document.createElement('td');
+        noteCell.textContent = m.label ?? '';
+        tableRow.append(noteCell);
 
         tournamentBody.append(tableRow);
     }
