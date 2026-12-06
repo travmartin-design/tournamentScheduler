@@ -370,6 +370,10 @@ async function loadMatches(tournamentId) {
         stageCell.textContent = match.stage;
         tableRow.append(stageCell);
 
+        const noteCell = document.createElement('td');
+        noteCell.textContent = match.label ?? '';
+        tableRow.append(noteCell);
+
         const sets = match.sets.sort((a, b) => a.set_number - b.set_number);
         const scoreText = sets.map(s => s.points_home + '-' + s.points_away).join(', ');
 
