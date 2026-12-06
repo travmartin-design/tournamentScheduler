@@ -10,6 +10,12 @@ const publicId = params.get('id');
 const tournamentTitle = document.querySelector('#tournamentTitle');
 const tournamentDetails = document.querySelector('#tournamentDetails');
 const tournamentBody = document.querySelector('#tournamentBody');
+const scheduleTab = document.querySelector('#scheduleTab');
+const standingsTab = document.querySelector('#standingsTab');
+const scheduleSection = document.querySelector('#scheduleSection');
+const standingsSection = document.querySelector('#standingsSection');
+const standingsBody = document.querySelector('#standingsBody');
+
 
 // 3. Functions
 
@@ -56,6 +62,79 @@ async function loadMatches(tournamentId) {
 
         tournamentBody.append(tableRow);
     }
+    renderStandings(data);
+}
+
+function showTab(tab) {
+    const showSchedule = tab === 'schedule';
+    scheduleSection.hidden = !showSchedule;
+    standingsSection.hidden = showSchedule;
+    scheduleTab.classList.toggle('active', showSchedule);
+    standingsTab.classList.toggle('active', !showSchedule);
+}
+
+function renderStandings(matches) {
+    const tally = {};
+
+    function getTeam(id, name) {
+        if (!tally[id]) {
+            tally[id] = { name: name, setsWon: 0, setsLost: 0, pointsFor: 0, pointsAgainst: 0 };
+        }
+        return tally[id];
+    }
+
+    for (const m of matches) {
+        if (m.stage !== 'pool' || !m.home || !m.away) continue;
+
+        const home = getTeam(m.home_team_id, m.home.name);
+        const away = getTeam(m.away_team_id, m.away.name);
+
+        for (const s of m.sets) {
+            home.pointsFor += s.points_home;
+            home.pointsAgainst += s.points_away;
+            away.pointsFor += s.points_away;
+            away.pointsAgainst += s.points_home;
+
+            if (s.points_home > s.points_away) {
+                home.setsWon++;
+                away.setsLost++;
+            } else if (s.points_away > s.points_home) {
+                away.setsWon++;
+                home.setsLost++;
+            }
+        }
+    }
+
+    function ratio(won, lost) {
+        if (lost === 0) return won > 0 ? Infinity : 0;
+        return won / lost;
+    }
+
+    const rows = Object.values(tally);
+    for (const r of rows) {
+        const setsPlayed = r.setsWon + r.setsLost;
+        r.setRatio = setsPlayed === 0 ? 0 : r.setsWon / setsPlayed;
+        r.pointRatio = ratio(r.pointsFor, r.pointsAgainst);
+    }
+
+    rows.sort((a, b) =>
+        (b.setsWon - a.setsWon) ||
+        (b.setRatio - a.setRatio) ||
+        (b.pointRatio - a.pointRatio)
+    );
+
+    const show = (x) => Number.isFinite(x) ? x.toFixed(3) : '—';
+
+    standingsBody.replaceChildren();
+    rows.forEach((r, i) => {
+        const tableRow = document.createElement('tr');
+        for (const value of [i + 1, r.name, r.setsWon, r.setsWon + '-' + r.setsLost, show(r.setRatio), show(r.pointRatio)]) {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            tableRow.append(cell);
+        }
+        standingsBody.append(tableRow);
+    });
 }
 
 // 4. What runs when the page loads
@@ -77,4 +156,9 @@ if (error) {
     await loadMatches(data.id);
     setInterval(() => loadMatches(data.id), 60000);
 }
+
+//5. Event listeners
+
+scheduleTab.addEventListener('click', () => showTab('schedule'));
+standingsTab.addEventListener('click', () => showTab('standings'));
 

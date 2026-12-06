@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
@@ -7,11 +8,19 @@
     <title>Maverick Volleyball Tournament View</title>
     <script type="module" src="js/tournaments.js"></script>
 </head>
+
 <body>
-        <h1>Maverick Volleyball - View Tournament</h1> 
-        <main>
-            <h2 id="tournamentTitle">Loading...</h2>
-            <p id="tournamentDetails">Tournament Details</p>
+    <h1>Maverick Volleyball - View Tournament</h1>
+    <main>
+        <h2 id="tournamentTitle">Loading...</h2>
+        <p id="tournamentDetails">Tournament Details</p>
+
+        <nav class="tabs">
+            <button id="scheduleTab" class="active">Schedule</button>
+            <button id="standingsTab">Standings</button>
+        </nav>
+
+        <section id="scheduleSection">
             <table id="tournamentMatches">
                 <thead>
                     <tr>
@@ -26,8 +35,30 @@
 
                 </tbody>
             </table>
-        </main>
+        </section>
 
-    
+        <section id="standingsSection" hidden>
+            <table id="standingsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Team</th>
+                        <th>Points</th>
+                        <th>Sets</th>
+                        <th>Set Ratio</th>
+                        <th>Point ratio</th>
+                    </tr>
+                </thead>
+                <tbody id="standingsBody"></tbody>
+            </table>
+
+        </section>
+
+
+
+    </main>
+
+
 </body>
+
 </html>
