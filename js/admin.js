@@ -49,6 +49,9 @@ const addMatchStage = document.querySelector('#addMatchStage');
 const addMatchNote = document.querySelector('#addMatchLabel');
 const addMatchMessage = document.querySelector('#addMatchMessage');
 
+const tabButtons = document.querySelectorAll('.tabs button');
+const tabSections = document.querySelectorAll('main > section');
+
 
 // 3. Functions
 
@@ -381,6 +384,15 @@ async function loadMatches(tournamentId) {
     }
 }
 
+function showTab(sectionId) {
+    for (const section of tabSections) {
+        section.hidden = section.id !== sectionId;
+    }
+    for (const button of tabButtons) {
+        button.classList.toggle('active', button.dataset.tab === sectionId);
+    }
+}
+
 // 4. What runs when the page loads 
 
 const { data: { session } } = await supabase.auth.getSession();
@@ -548,3 +560,7 @@ addMatchForm.addEventListener('submit', async (event) => {
     }
 
 });
+
+for (const button of tabButtons) {
+    button.addEventListener('click', () => showTab(button.dataset.tab));
+}

@@ -6,6 +6,19 @@ h1 {
     font-size: medium;
     font-weight: 500;
 }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: black;
+    color: white;
+    padding-right: 10px;
+}
+.topbar button {
+    padding: 4px 10px;
+    font-size: small;
+}
+
 body { 
     margin: 0;
     font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
