@@ -56,6 +56,10 @@ async function loadMatches(tournamentId) {
         courtCell.textContent = m.court ?? '';
         tableRow.append(courtCell);
 
+        const stageCell = document.createElement('td');
+        stageCell.textContent = m.stage;
+        tableRow.append(stageCell);
+
         const homeCell = document.createElement('td');
         homeCell.textContent = m.home?.name ?? 'TBD';
         tableRow.append(homeCell);
