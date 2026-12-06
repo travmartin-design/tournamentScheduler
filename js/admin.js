@@ -27,12 +27,14 @@ const addLocationDoorAccess = document.querySelector('#addLocationDoorAccess');
 const addLocationMessage = document.querySelector('#addLocationMessage');
 
 const tournamentsTableBody = document.querySelector('#tournamentsTableBody')
-const tournamentSeason = document.querySelector('#addTournamentSeason');
-const tournamentDate = document.querySelector('#tournamentDate');
-const tournamentCohort = document.querySelector('#addTournamentCohort');
-const tournamentLocation = document.querySelector('#addTournamentLocation');
-const tournamentStartTime = document.querySelector('#addTournamentStartTime');
-const tournamentEndTime = document.querySelector('#addTournamentTime');
+const addTournamentForm = document.querySelector('#addTournamentForm');
+const addTournamentSeason = document.querySelector('#addTournamentSeason');
+const addTournamentDate = document.querySelector('#addTournamentDate');
+const addTournamentCohort = document.querySelector('#addTournamentCohort');
+const addTournamentLocation = document.querySelector('#addTournamentLocation');
+const addTournamentStartTime = document.querySelector('#addTournamentStartTime');
+const addTournamentEndTime = document.querySelector('#addTournamentEndTime');
+const addTournamentMessage = document.querySelector('#addTournamentMessage');
 
 
 
@@ -71,7 +73,7 @@ async function loadLocations() {
 
     for (const loc of data) {
         const tableRow = document.createElement('tr');
-        
+
         const nameCell = document.createElement('td');
         nameCell.textContent = loc.name;
         tableRow.append(nameCell);
@@ -104,7 +106,7 @@ async function loadLocations() {
 
         deleteButton.addEventListener('click', async () => {
             if (!confirm('Delete ' + loc.name + '?')) return;
-            const { error } = await supabase.from('locations').delete().eq('id',loc.id);
+            const { error } = await supabase.from('locations').delete().eq('id', loc.id);
             if (error) {
                 addLocationMessage.textContent = friendlyError(error);
                 console.error(error);
@@ -132,7 +134,7 @@ async function loadTournaments() {
 
     for (const tournament of data) {
         const tableRow = document.createElement('tr');
-        
+
         const seasonCell = document.createElement('td');
         seasonCell.textContent = tournament.seasons.name;
         tableRow.append(seasonCell);
@@ -146,13 +148,13 @@ async function loadTournaments() {
         tableRow.append(cohortCell);
 
         const locationCell = document.createElement('td');
-        locationCell.textContent = tournament.location.name;
+        locationCell.textContent = tournament.locations.name;
         tableRow.append(locationCell);
 
         const startTimeCell = document.createElement('td');
         startTimeCell.textContent = tournament.start_time.slice(0, 5);
         tableRow.append(startTimeCell);
-        
+
         const endTimeCell = document.createElement('td');
         endTimeCell.textContent = tournament.end_time.slice(0, 5);
         tableRow.append(endTimeCell);
@@ -165,7 +167,7 @@ async function loadTournaments() {
 
         deleteButton.addEventListener('click', async () => {
             if (!confirm('Delete ' + tournament.id + '?')) return;
-            const { error } = await supabase.from('tournaments').delete().eq('id',tournament.id);
+            const { error } = await supabase.from('tournaments').delete().eq('id', tournament.id);
             if (error) {
                 addTournamentMessage.textContent = friendlyError(error);
                 console.error(error);
@@ -195,7 +197,7 @@ async function fillSelect(selectElement, tableName) {
         option.value = row.id;
         option.textContent = row.name;
         selectElement.append(option);
-    }    
+    }
 
     // loop: create an option for each row
 }
@@ -210,9 +212,10 @@ if (!session) {
     lblLoggedInUser.textContent = "Logged in as " + session.user.email;
     await fillSelect(addTournamentSeason, 'seasons');
     await fillSelect(addTournamentCohort, 'cohorts');
-    await fillSelect(addTournamentLocation, 'locations');  
+    await fillSelect(addTournamentLocation, 'locations');
     await loadSeasons();
     await loadLocations();
+    await loadTournaments();
 }
 
 
@@ -281,6 +284,40 @@ addLocationForm.addEventListener('submit', async (event) => {
         addLocationForm.reset();
         await loadLocations();
 
+    }
+
+});
+
+addTournamentForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const tournamentSeason = Number(addTournamentSeason.value);
+    const tournamentDate = addTournamentDate.value;
+    const tournamentCohort = Number(addTournamentCohort.value);
+    const tournamentLocation = Number(addTournamentLocation.value);
+    const tournamentStartTime = addTournamentStartTime.value;
+    const tournamentEndTime = addTournamentEndTime.value;
+
+    if (tournamentEndTime <= tournamentStartTime) {
+        addTournamentMessage.textContent = "End time must be later than start time.";
+        return;
+    }
+
+    const { error } = await supabase.from('tournaments').insert({
+        season_id: tournamentSeason,
+        date: tournamentDate,
+        cohort_id: tournamentCohort,
+        location_id: tournamentLocation,
+        start_time: tournamentStartTime,
+        end_time: tournamentEndTime,
+    });
+
+    if (error) {
+        addTournamentMessage.textContent = friendlyError(error);
+        console.error(error);
+    } else {
+        addTournamentMessage.textContent = "Tournament added.";
+        addTournamentForm.reset();
+        await loadTournaments();
     }
 
 });
