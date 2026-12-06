@@ -59,6 +59,8 @@ const scoreAwayName = document.querySelector('#scoreAwayName');
 const scoreMessage = document.querySelector('#scoreMessage');
 const scoreCancel = document.querySelector('#scoreCancel');
 
+const publicLink = document.querySelector('#publicLink')
+
 let currentMatch = null;
 
 
@@ -246,7 +248,7 @@ async function fillSelect(selectElement, tableName) {
 async function loadTournamentOptions() {
     const { data, error } = await supabase
         .from('tournaments')
-        .select('id, date, cohorts(name), locations(name)')
+        .select('id, public_id, date, cohorts(name), locations(name)')
         .order('date');
 
     if (error) {
@@ -259,8 +261,19 @@ async function loadTournamentOptions() {
         const option = document.createElement('option');
         option.value = tournament.id;
         option.textContent = tournament.date + ' – ' + tournament.cohorts.name + ' @ ' + tournament.locations.name;
+        option.dataset.publicId = tournament.public_id;
         selectTournament.append(option);
     }
+}
+
+function updatePublicLink() {
+    const option = selectTournament.selectedOptions[0];
+    if (!option) {
+        publicLink.hidden = true;
+        return;
+    }
+    publicLink.hidden = false;
+    publicLink.href = 'tournament.html?id=' + option.dataset.publicId;
 }
 
 async function loadTeamOptions(tournamentId) {
@@ -412,6 +425,7 @@ if (!session) {
     await loadLocations();
     await loadTournaments();
     await loadTournamentOptions();
+    updatePublicLink();
     console.log('about to load teams', selectTournament.value);
     await loadTeamOptions(Number(selectTournament.value));
     await loadPoolOptions(Number(selectTournament.value));
@@ -528,6 +542,7 @@ selectTournament.addEventListener('change', async () => {
     await loadTeamOptions(Number(selectTournament.value));
     await loadPoolOptions();
     await loadMatches(Number(selectTournament.value));
+    updatePublicLink();
 });
 
 addMatchForm.addEventListener('submit', async (event) => {
