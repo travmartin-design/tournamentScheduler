@@ -25,16 +25,27 @@
 
 
         <nav class="tabs">
-            
+
+            <button data-tab="tabMatches" class="active">Matches</button>
             <button data-tab="tabSeasons">Seasons</button>
             <button data-tab="tabLocations">Locations</button>
             <button data-tab="tabTournaments">Tournaments</button>
-            <button data-tab="tabMatches" class="active">Matches</button>
-      
+
+
         </nav>
 
         <section id="tabSeasons" hidden>
             <p>Seasons</p>
+
+            <details>
+                <summary>Add season</summary>
+                <form id="addSeasonForm">
+                    <label>Season name <input id="addSeasonName" required placeholder="2025-2026"></label>
+                    <button>Add Season</button>
+                    <p id="addSeasonMessage"></p>
+                </form>
+            </details>
+
             <table id="seasonsTable">
                 <thead>
                     <tr>
@@ -45,15 +56,28 @@
 
                 </tbody>
             </table>
-            <form id="addSeasonForm">
-                <label>Season name <input id="addSeasonName" required placeholder="2025-2026"></label>
-                <button>Add Season</button>
-                <p id="addSeasonMessage"></p>
-            </form>
+
         </section>
 
         <section id="tabLocations" hidden>
             <p>Locations</p>
+            <details>
+                <summary>Add location</summary>
+                <form id="addLocationForm">
+                    <label>Location name <input id="addLocationName" required
+                            placeholder="Insert a location name here..."></label>
+                    <label>Street address <input id="addLocationAddress" required></label>
+                    <label>City <input id="addLocationCity" required></label>
+                    <label>Province <input id="addLocationProvince" required></label>
+                    <label>Postal Code <input id="addLocationPostalCode" required></label>
+                    <label>Courts <input id="addLocationCourts" required type="number" min="1"></label>
+                    <label>Map link <input id="addLocationMapLink" required type="url"></label>
+                    <label>Parking details <textarea id="addLocationParking"></textarea></label>
+                    <label>Door access <textarea id="addLocationDoorAccess"></textarea></label>
+                    <button>Add Location</button>
+                    <p id="addLocationMessage"></p>
+                </form>
+            </details>
             <table id="locationTable">
                 <thead>
                     <tr>
@@ -71,24 +95,26 @@
 
                 </tbody>
             </table>
-            <form id="addLocationForm">
-                <label>Location name <input id="addLocationName" required
-                        placeholder="Insert a location name here..."></label><br>
-                <label>Street address <input id="addLocationAddress" required></label><br>
-                <label>City <input id="addLocationCity" required></label><br>
-                <label>Province <input id="addLocationProvince" required></label><br>
-                <label>Postal Code <input id="addLocationPostalCode" required></label><br>
-                <label>Courts <input id="addLocationCourts" required type="number" min="1"></label><br>
-                <label>Map link <input id="addLocationMapLink" required type="url"></label><br>
-                <label>Parking details <textarea id="addLocationParking"></textarea></label><br>
-                <label>Door access <textarea id="addLocationDoorAccess"></textarea></label><br><br>
-                <button>Add Location</button>
-                <p id="addLocationMessage"></p>
-            </form>
+
         </section>
 
         <section id="tabTournaments" hidden>
             <p>Tournaments</p>
+
+            <details>
+                <summary>Add tournament</summary>
+                <form id="addTournamentForm">
+                    <label>Season <select id="addTournamentSeason" required></select></label>
+                    <label>Date <input id="addTournamentDate" type="date" required></label>
+                    <label>Cohort <select id="addTournamentCohort" required></select></label>
+                    <label>Location <select id="addTournamentLocation" required></select></label>
+                    <label>Start Time <input id="addTournamentStartTime" type="time" required></label>
+                    <label>End Time <input id="addTournamentEndTime" type="time" required></label>
+                    <button>Add Tournament</button>
+                    <p id="addTournamentMessage"></p>
+                </form>
+            </details>
+
             <table id="tournamentsTable">
                 <thead>
                     <tr>
@@ -108,21 +134,32 @@
 
                 </tbody>
             </table>
-            <form id="addTournamentForm">
-                <label>Season <select id="addTournamentSeason" required></select></label><br>
-                <label>Date <input id="addTournamentDate" type="date" required></label><br>
-                <label>Cohort <select id="addTournamentCohort" required></select></label><br>
-                <label>Location <select id="addTournamentLocation" required></select></label><br>
-                <label>Start Time <input id="addTournamentStartTime" type="time" required></label><br>
-                <label>End Time <input id="addTournamentEndTime" type="time" required></label><br>
-                <button>Add Tournament</button>
-                <p id="addTournamentMessage"></p>
-            </form>
+
         </section>
 
         <section id="tabMatches">
             <p>Matches</p>
             <label>Select a tournament <select id="selectTournament"></select></label><br>
+
+            <details>
+                <summary>Add match</summary>
+                <form id="addMatchForm">
+                    <label>Time <input id="addMatchTime" type="time" required></label>
+                    <label>Court <input id="addMatchCourt" required type="number" min="1"></label>
+                    <label>Home <select id="addMatchHome" required></select></label>
+                    <label>Away <select id="addMatchAway" required></select></label>
+                    <label>Stage <select id="addMatchStage" required>
+                            <option value="pool">Pool</option>
+                            <option value="playoff">Playoff</option>
+                        </select></label>
+                    <label>Pool <select id="addMatchPool" required></select></label>
+                    <label>Note <input id="addMatchLabel"></label>
+
+                    <button>Add Match</button>
+                    <p id="addMatchMessage"></p>
+                </form>
+            </details>
+
             <table id="matchesTable">
                 <thead>
                     <tr>
@@ -132,28 +169,14 @@
                         <th>Away</th>
                         <th>Stage</th>
                         <th>Scores</th>
-                        <th>Add Set Score</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody id="matchesTableBody">
 
                 </tbody>
             </table>
-            <form id="addMatchForm">
-                <label>Time <input id="addMatchTime" type="time" required></label><br>
-                <label>Court <input id="addMatchCourt" required type="number" min="1"></label><br>
-                <label>Home <select id="addMatchHome" required></select></label><br>
-                <label>Away <select id="addMatchAway" required></select></label><br>
-                <label>Stage <select id="addMatchStage" required>
-                        <option value="pool">Pool</option>
-                        <option value="playoff">Playoff</option>
-                    </select></label><br>
-                <label>Pool <select id="addMatchPool" required></select></label><br>
-                <label>Note <input id="addMatchLabel"></label>
 
-                <button>Add Match</button>
-                <p id="addMatchMessage"></p>
-            </form>
         </section>
 
     </main>

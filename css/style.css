@@ -13,6 +13,7 @@ h1 {
     background-color: black;
     color: white;
     padding-right: 10px;
+    margin-bottom: 12px;
 }
 .topbar button {
     padding: 4px 10px;
@@ -27,12 +28,12 @@ body {
     font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
 }
 main {
-    margin: 5px;
+    padding: 0 12px;
 }
 table{
     border-collapse: collapse;
     width: 100%;
-    margin: 5px;
+    margin: 10px 0;
 }
 th {
     background-color: #cf2e2e;
@@ -65,4 +66,39 @@ input, select, textarea {
     padding: 7px;
     border-radius: 5px;
     border: 1px solid #ccc;
+}
+form {
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: 15px 0;
+}
+
+form label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+form input,
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    font-weight: normal;
+}
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+#lblLoggedInUser {
+font-size: 0.85em;
+color: #ccc;
+margin-right: 10px;
 }
