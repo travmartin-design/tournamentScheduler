@@ -420,7 +420,9 @@ if (!session) {
     await loadTeamOptions(Number(selectTournament.value));
     await loadPoolOptions(Number(selectTournament.value));
     await loadMatches(Number(selectTournament.value));
+    showTab('tabMatches'); 
 }
+
 
 
 
