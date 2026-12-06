@@ -75,5 +75,6 @@ if (error) {
         data.date + ' · ' + data.start_time.slice(0, 5) + '–' + data.end_time.slice(0, 5) +
         ' · ' + data.locations.name + ', ' + data.locations.address + ', ' + data.locations.city;
     await loadMatches(data.id);
+    setInterval(() => loadMatches(data.id), 60000);
 }
 
