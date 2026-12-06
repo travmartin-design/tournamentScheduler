@@ -495,6 +495,7 @@ addMatchForm.addEventListener('submit', async (event) => {
         console.error(error);
     } else {
         addMatchMessage.textContent = "Match added.";
+        await loadMatches(tournamentId);
     }
 
 });
