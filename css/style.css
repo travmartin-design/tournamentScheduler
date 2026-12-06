@@ -140,3 +140,15 @@ margin-right: 10px;
 .tournamentInfo a {
     color: inherit;
 }
+
+#matchesTable,
+#tournamentMatches {
+    width: auto;
+}
+
+#matchesTable tr > :nth-child(2),
+#tournamentMatches tr > :nth-child(2) {
+    text-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+}

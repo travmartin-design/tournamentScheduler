@@ -55,6 +55,15 @@ const tabSections = document.querySelectorAll('main > section');
 
 // 3. Functions
 
+function formatTime(time) {
+    if (!time) return '';
+    const [hours, minutes] = time.split(':').map(Number);
+    const date = new Date();
+    date.setHours(hours, minutes);
+    return date.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
+}
+
+
 async function loadSeasons() {
     const { data, error } = await supabase.from('seasons').select('*').order('name');
     if (error) {
@@ -320,7 +329,7 @@ async function loadMatches(tournamentId) {
         const tableRow = document.createElement('tr');
 
         const timeCell = document.createElement('td');
-        timeCell.textContent = match.start_time ? match.start_time.slice(0, 5) : '';
+        timeCell.textContent = formatTime(match.start_time);
         tableRow.append(timeCell);
 
         const courtCell = document.createElement('td');
