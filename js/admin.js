@@ -551,12 +551,6 @@ if (!session) {
     await loadLocations();
     await loadTournaments();
     await loadTournamentOptions();
-    // await loadRegistrationOptions(Number(selectTournament.value));
-    // await loadRegistrations(Number(selectTournament.value));
-    // updatePublicLink();
-    // await loadTeamOptions(Number(selectTournament.value));
-    // await loadPoolOptions(Number(selectTournament.value));
-    // await loadMatches(Number(selectTournament.value));
     loadTournamentData();
     showTab('tabMatches');
 }
