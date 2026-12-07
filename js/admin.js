@@ -36,39 +36,8 @@ const addTournamentStartTime = document.querySelector('#addTournamentStartTime')
 const addTournamentEndTime = document.querySelector('#addTournamentEndTime');
 const addTournamentMessage = document.querySelector('#addTournamentMessage');
 
-const selectTournament = document.querySelector('#selectTournament');
-
-const matchesTableBody = document.querySelector('#matchesTableBody');
-const addMatchForm = document.querySelector('#addMatchForm');
-const addMatchHome = document.querySelector('#addMatchHome');
-const addMatchAway = document.querySelector('#addMatchAway');
-const addMatchPool = document.querySelector('#addMatchPool');
-const addMatchTime = document.querySelector('#addMatchTime');
-const addMatchCourt = document.querySelector('#addMatchCourt');
-const addMatchStage = document.querySelector('#addMatchStage');
-const addMatchNote = document.querySelector('#addMatchLabel');
-const addMatchMessage = document.querySelector('#addMatchMessage');
-
 const tabButtons = document.querySelectorAll('.tabs button');
 const tabSections = document.querySelectorAll('main > section');
-
-const scoreDialog = document.querySelector('#scoreDialog');
-const scoreForm = document.querySelector('#scoreForm');
-const scoreHomeName = document.querySelector('#scoreHomeName');
-const scoreAwayName = document.querySelector('#scoreAwayName');
-const scoreMessage = document.querySelector('#scoreMessage');
-const scoreCancel = document.querySelector('#scoreCancel');
-
-const publicLink = document.querySelector('#publicLink')
-
-const registrationsTableBody = document.querySelector('#registrationsTable tbody');
-const addRegistrationForm = document.querySelector('#addRegistrationForm');
-const addRegistrationTeam = document.querySelector('#addRegistrationTeam');
-const registrationMessage = document.querySelector('#registrationMessage');
-
-
-
-let currentMatch = null;
 
 
 // 3. Functions
@@ -238,101 +207,6 @@ async function loadTournaments() {
     }
 }
 
-async function loadRegistrations(tournamentId) {
-    const { data, error } = await supabase.from('registrations').select('id, teams(name)').eq('tournament_id', tournamentId);
-    console.log('registrations:', data);
-    data.sort((a, b) => a.teams.name.localeCompare(b.teams.name));
-    registrationsTableBody.replaceChildren();
-
-    for (const reg of data) {
-        const tableRow = document.createElement('tr');
-
-        const teamCell = document.createElement('td');
-        teamCell.textContent = reg.teams.name;
-        tableRow.append(teamCell);
-
-        const removeCell = document.createElement('td');
-        const removeButton = document.createElement('button');
-        removeButton.textContent = "Remove";
-
-        removeButton.addEventListener('click', async () => {
-            if (!confirm('Remove ' + reg.teams.name + ' from this tournament?')) return;
-           
-            const { error } = await supabase
-                .from('registrations')
-                .delete()
-                .eq('id', reg.id);
-
-            if (error) {
-                registrationMessage.textContent = friendlyError(error);
-                console.error(error);
-                return;
-            }
-
-            await loadTournamentData();
-
-        });
-
-        removeCell.append(removeButton);
-        tableRow.append(removeCell);
-
-        registrationsTableBody.append(tableRow);
-
-    }
-
-}
-
-async function loadRegistrationOptions(tournamentId) {
-    const { data: tournament, error: tournamentError } = await supabase
-        .from('tournaments')
-        .select('cohort_id, season_id')
-        .eq('id', tournamentId)
-        .single();
-
-    if (tournamentError) {
-        registrationMessage.textContent = friendlyError(tournamentError);
-        console.error(tournamentError);
-        return;
-    }
-
-    const { data: teams, error: teamsError } = await supabase
-        .from('teams')
-        .select('id, name')
-        .eq('cohort_id', tournament.cohort_id)
-        .eq('season_id', tournament.season_id)
-        .order('name');
-
-    if (teamsError) {
-        registrationMessage.textContent = friendlyError(teamsError);
-        console.error(teamsError);
-        return;
-    }
-
-    const { data: registered, error: registeredError } = await supabase
-        .from('registrations')
-        .select('team_id')
-        .eq('tournament_id', tournamentId)
-
-    if (registeredError) {
-        registrationMessage.textContent = friendlyError(registeredError);
-        console.error(registeredError);
-        return;
-    }
-
-    const registeredIds = registered.map(r => r.team_id);
-    const available = teams.filter(t => !registeredIds.includes(t.id));
-
-    addRegistrationTeam.replaceChildren();
-
-    for (const team of available) {
-        const option = document.createElement('option');
-        option.value = team.id;
-        option.textContent = team.name;
-        addRegistrationTeam.append(option);
-    }
-
-}
-
 async function fillSelect(selectElement, tableName) {
     const { data, error } = await supabase.from(tableName).select('id, name').order('name');
     if (error) {
@@ -352,176 +226,6 @@ async function fillSelect(selectElement, tableName) {
     // loop: create an option for each row
 }
 
-async function loadTournamentOptions() {
-    const { data, error } = await supabase
-        .from('tournaments')
-        .select('id, public_id, date, cohorts(name), locations(name)')
-        .order('date');
-
-    if (error) {
-        console.error(error);
-        return;
-    }
-
-    selectTournament.replaceChildren();
-    for (const tournament of data) {
-        const option = document.createElement('option');
-        option.value = tournament.id;
-        option.textContent = tournament.date + ' – ' + tournament.cohorts.name + ' @ ' + tournament.locations.name;
-        option.dataset.publicId = tournament.public_id;
-        selectTournament.append(option);
-    }
-}
-
-function updatePublicLink() {
-    const option = selectTournament.selectedOptions[0];
-    if (!option) {
-        publicLink.hidden = true;
-        return;
-    }
-    publicLink.hidden = false;
-    publicLink.href = 'tournament.html?id=' + option.dataset.publicId;
-}
-
-async function loadTeamOptions(tournamentId) {
-    console.log('loadTeamOptions started', tournamentId);
-    const { data, error } = await supabase
-        .from('registrations')
-        .select('team_id, teams(name)')
-        .eq('tournament_id', tournamentId);
-
-    if (error) {
-        console.error(error);
-        console.log('teams for tournament', tournamentId, data);
-        return;
-    }
-
-    addMatchHome.replaceChildren();
-    addMatchAway.replaceChildren();
-
-    const noneOptionHome = document.createElement('option');
-    noneOptionHome.value = '';
-    noneOptionHome.textContent = 'TBD';
-    addMatchHome.append(noneOptionHome);
-
-    const noneOptionAway = document.createElement('option');
-    noneOptionAway.value = '';
-    noneOptionAway.textContent = 'TBD';
-    addMatchAway.append(noneOptionAway);
-
-    for (const reg of data) {
-        const homeOption = document.createElement('option');
-        homeOption.value = reg.team_id;
-        homeOption.textContent = reg.teams.name;
-        addMatchHome.append(homeOption);
-
-        const awayOption = document.createElement('option');
-        awayOption.value = reg.team_id;
-        awayOption.textContent = reg.teams.name;
-        addMatchAway.append(awayOption);
-    }
-
-
-
-}
-
-async function loadPoolOptions(tournamentId) {
-    const { data, error } = await supabase
-        .from('pools')
-        .select('id, name')
-        .eq('tournament_id', tournamentId)
-        .order('name');
-    if (error) { console.error(error); return; }
-
-    addMatchPool.replaceChildren();
-
-    const noneOption = document.createElement('option');
-    noneOption.value = '';
-    noneOption.textContent = '(none)';
-    addMatchPool.append(noneOption);
-
-    for (const pool of data) {
-        const option = document.createElement('option');
-        option.value = pool.id;
-        option.textContent = 'Pool ' + pool.name;
-        addMatchPool.append(option);
-    }
-}
-
-async function loadMatches(tournamentId) {
-    const { data, error } = await supabase
-        .from('matches')
-        .select('*, home:teams!home_team_id(name), away:teams!away_team_id(name), sets(set_number, points_home, points_away)')
-        .eq('tournament_id', tournamentId)
-        .order('start_time')
-        .order('court');
-
-    if (error) {
-        matchesTableBody.textContent = "Error loading matches.";
-        console.error(error);
-        return;
-    }
-
-    matchesTableBody.replaceChildren();
-
-    for (const match of data) {
-        const tableRow = document.createElement('tr');
-
-        const timeCell = document.createElement('td');
-        timeCell.textContent = formatTime(match.start_time);
-        tableRow.append(timeCell);
-
-        const courtCell = document.createElement('td');
-        courtCell.textContent = match.court ?? '';
-        tableRow.append(courtCell);
-
-        const homeCell = document.createElement('td');
-        homeCell.textContent = match.home?.name ?? 'TBD';
-        tableRow.append(homeCell);
-
-        const awayCell = document.createElement('td');
-        awayCell.textContent = match.away?.name ?? 'TBD';
-        tableRow.append(awayCell);
-
-        const stageCell = document.createElement('td');
-        stageCell.textContent = match.stage;
-        tableRow.append(stageCell);
-
-        const noteCell = document.createElement('td');
-        noteCell.textContent = match.label ?? '';
-        tableRow.append(noteCell);
-
-        const sets = match.sets.sort((a, b) => a.set_number - b.set_number);
-        const scoreText = sets.map(s => s.points_home + '-' + s.points_away).join(', ');
-
-        const scoreCell = document.createElement('td');
-        scoreCell.textContent = scoreText;
-        tableRow.append(scoreCell);
-
-        const actionCell = document.createElement('td');
-        const scoreButton = document.createElement('button');
-        scoreButton.textContent = 'Score';
-        actionCell.append(scoreButton);
-        tableRow.append(actionCell);
-
-        scoreButton.addEventListener('click', () => {
-            currentMatch = match;
-            scoreForm.reset();
-            scoreMessage.textContent = "";
-            scoreHomeName.textContent = match.home?.name ?? 'Home';
-            scoreAwayName.textContent = match.away?.name ?? 'Away';
-
-            for (const set of match.sets) {
-                scoreForm.elements['h' + set.set_number].value = set.points_home;
-                scoreForm.elements['a' + set.set_number].value = set.points_away;
-            }
-            scoreDialog.showModal();
-        });
-
-        matchesTableBody.append(tableRow);
-    }
-}
-
 function showTab(sectionId) {
     for (const section of tabSections) {
         section.hidden = section.id !== sectionId;
@@ -529,16 +233,6 @@ function showTab(sectionId) {
     for (const button of tabButtons) {
         button.classList.toggle('active', button.dataset.tab === sectionId);
     }
-}
-
-async function loadTournamentData() {
-    const tournamentId = Number(selectTournament.value);
-    await loadTeamOptions(tournamentId);
-    await loadPoolOptions(tournamentId);
-    await loadMatches(tournamentId);
-    await loadRegistrations(tournamentId);
-    await loadRegistrationOptions(tournamentId);
-    updatePublicLink();
 }
 
 // 4. What runs when the page loads 
@@ -555,9 +249,7 @@ if (!session) {
     await loadSeasons();
     await loadLocations();
     await loadTournaments();
-    await loadTournamentOptions();
-    loadTournamentData();
-    showTab('tabMatches');
+    showTab('tabTournaments');
 }
 
 
@@ -665,122 +357,8 @@ addTournamentForm.addEventListener('submit', async (event) => {
 
 });
 
-selectTournament.addEventListener('change', async () => {
-    loadTournamentData();
-    updatePublicLink();
-});
-
-addMatchForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const tournamentId = Number(selectTournament.value);
-    const startTime = addMatchTime.value;
-    const court = Number(addMatchCourt.value);
-    const homeId = addMatchHome.value ? Number(addMatchHome.value) : null;
-    const awayId = addMatchAway.value ? Number(addMatchAway.value) : null;
-    const stage = addMatchStage.value;
-    const poolId = addMatchPool.value ? Number(addMatchPool.value) : null;
-    const note = addMatchNote.value.trim() || null;
-
-    if (homeId && awayId && homeId === awayId) {
-        addMatchMessage.textConten = "A team can't play itself.";
-        return;
-    }
-
-    const { error } = await supabase.from('matches').insert({
-        tournament_id: tournamentId,
-        start_time: startTime,
-        court: court,
-        home_team_id: homeId,
-        away_team_id: awayId,
-        stage: stage,
-        pool_id: poolId,
-        label: note,
-    });
-
-    if (error) {
-        addMatchMessage.textContent = friendlyError(error);
-        console.error(error);
-    } else {
-        addMatchMessage.textContent = "Match added.";
-        await loadMatches(tournamentId);
-    }
-
-});
-
 for (const button of tabButtons) {
     button.addEventListener('click', () => showTab(button.dataset.tab));
 }
 
-scoreCancel.addEventListener('click', () => {
-    scoreDialog.close();
-});
-
-scoreForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const sets = [];
-
-    for (let n = 1; n <= 3; n++) {
-        const h = scoreForm.elements['h' + n].value;
-        const a = scoreForm.elements['a' + n].value;
-        if (h === '' && a === '') {
-            continue;
-        } else if (h === '' || a === '') {
-            scoreMessage.textContent = 'Set ' + n + ' needs both scores.';
-            return;
-        } else {
-            sets.push({
-                match_id: currentMatch.id,
-                set_number: n,
-                points_home: Number(h),
-                points_away: Number(a)
-            })
-        }
-    }
-
-    const { error: deleteError } = await supabase.from('sets').delete().eq('match_id', currentMatch.id);
-    if (deleteError) {
-        scoreMessage.textContent = friendlyError(deleteError);
-        console.error(deleteError);
-        return;
-    }
-
-    if (sets.length > 0) {
-        const { error: insertError } = await supabase.from('sets').insert(sets);
-        if (insertError) {
-            scoreMessage.textContent = friendlyError(insertError);
-            console.error(insertError);
-            return;
-        }
-    }
-
-    scoreDialog.close();
-    await loadMatches(Number(selectTournament.value));
-    // delete, insert, close, reload
-});
-
-addRegistrationForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    registrationMessage.textContent = '';
-
-    const tournamentId = Number(selectTournament.value);
-    const teamValue = addRegistrationTeam.value;
-
-    if (teamValue === '') {
-        registrationMessage.textContent = 'Choose a team to add to the tournament.';
-        return;
-    }
-
-    const { error } = await supabase
-        .from('registrations')
-        .insert({ tournament_id: tournamentId, team_id: Number(teamValue) });
-
-    if (error) {
-        registrationMessage.textContent = friendlyError(error);
-        console.error(error);
-        return;
-    }
-
-    loadTournamentData();
-
-});
 
