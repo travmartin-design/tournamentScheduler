@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Tournament</title>
+    <script type="module" src="js/manage.js"></script>
+
+</head>
+
+<body>
+
+    <header class="topbar">
+        <h1>Maverick Volleyball Tournament Scheduler - Admin</h1>
+        <details class="menu">
+            <summary>☰</summary>
+            <div class="menuPanel">
+                <span id="lblLoggedInUser"></span>
+                <button id="logoutButton" type="button">Logout</button>
+                <a href="admin.html">Admin home</a>
+            </div>
+        </details>
+    </header>
+
+    <main>
+        <h2 id="manageTitle">Loading…</h2>
+        <a id="publicLink" target="_blank"> Tournament Page</a><br>
+
+        <nav class="tabs">
+            
+            <button data-tab="tabTeams">Teams</button>
+            <button data-tab="tabMatches" class="active">Matches</button>
+            
+        </nav>
+
+        <section id="tabMatches">
+            <p>Matches</p>
+
+            <details>
+                <summary>Add match</summary>
+                <form id="addMatchForm">
+                    <label>Time <input id="addMatchTime" type="time" required></label>
+                    <label>Court <input id="addMatchCourt" required type="number" min="1"></label>
+                    <label>Home <select id="addMatchHome"></select></label>
+                    <label>Away <select id="addMatchAway"></select></label>
+                    <label>Stage <select id="addMatchStage" required>
+                            <option value="pool">Pool</option>
+                            <option value="playoff">Playoff</option>
+                        </select></label>
+                    <label>Pool <select id="addMatchPool"></select></label>
+                    <label>Note <input id="addMatchLabel"></label>
+
+                    <button>Add Match</button>
+                    <p id="addMatchMessage"></p>
+                </form>
+            </details>
+
+            <table id="matchesTable">
+                <colgroup>
+                    <col style="width: 120px"> <!-- Time -->
+                    <col style="width: 100px"> <!-- Court -->
+                    <col style="width: 150px"> <!-- Home -->
+                    <col style="width: 150px"> <!-- Away -->
+                    <col style="width: 80px"> <!-- Stage -->
+                    <col style="width: 200px"> <!-- Note -->
+                    <col style="width: 200px"> <!-- Scores: room for 3 sets -->
+                    <col style="width: 100px"> <!-- Add Set Score -->
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Court</th>
+                        <th>Home</th>
+                        <th>Away</th>
+                        <th>Stage</th>
+                        <th>Note</th>
+                        <th>Scores</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="matchesTableBody">
+
+                </tbody>
+            </table>
+
+        </section>
+
+        <section id="tabTeams" hidden>
+
+            <p>Teams</p>
+            <form id="addRegistrationForm">
+                <div class="inlineForm">
+                    <select id="addRegistrationTeam"></select>
+                    <button type="submit">Add team</button>
+                </div>
+                <p id="registrationMessage"></p>
+            </form>
+            <table id="registrationsTable">
+                <thead>
+                    <tr>
+                        <th>Team</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <dialog id="scoreDialog">
+            <form id="scoreForm">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Set</th>
+                            <th id="scoreHomeName">Home</th>
+                            <th id="scoreAwayName">Away</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><input type="number" min="0" name="h1"></td>
+                            <td><input type="number" min="0" name="a1"></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><input type="number" min="0" name="h2"></td>
+                            <td><input type="number" min="0" name="a2"></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><input type="number" min="0" name="h3"></td>
+                            <td><input type="number" min="0" name="a3"></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+                <p id="scoreMessage"></p>
+                <div class="dialogButtons">
+                    <button type="submit">Save</button>
+                    <button type="button" id="scoreCancel" class="secondary">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+
+    </main>
+
+</body>
+
+</html>
