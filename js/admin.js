@@ -61,6 +61,13 @@ const scoreCancel = document.querySelector('#scoreCancel');
 
 const publicLink = document.querySelector('#publicLink')
 
+const registrationsTableBody = document.querySelector('#registrationsTable tbody');
+const addRegistrationForm = document.querySelector('#addRegistrationForm');
+const addRegistrationTeam = document.querySelector('#addRegistrationTeam');
+const registrationMessage = document.querySelector('#registrationMessage');
+
+
+
 let currentMatch = null;
 
 
@@ -224,6 +231,101 @@ async function loadTournaments() {
 
 
     }
+}
+
+async function loadRegistrations(tournamentId) {
+    const { data, error } = await supabase.from('registrations').select('id, teams(name)').eq('tournament_id', tournamentId);
+    console.log('registrations:', data);
+    data.sort((a, b) => a.teams.name.localeCompare(b.teams.name));
+    registrationsTableBody.replaceChildren();
+
+    for (const reg of data) {
+        const tableRow = document.createElement('tr');
+
+        const teamCell = document.createElement('td');
+        teamCell.textContent = reg.teams.name;
+        tableRow.append(teamCell);
+
+        const removeCell = document.createElement('td');
+        const removeButton = document.createElement('button');
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener('click', async () => {
+            if (!confirm('Remove ' + reg.teams.name + ' from this tournament?')) return;
+           
+            const { error } = await supabase
+                .from('registrations')
+                .delete()
+                .eq('id', reg.id);
+
+            if (error) {
+                registrationMessage.textContent = friendlyError(error);
+                console.error(error);
+                return;
+            }
+
+            await loadTournamentData();
+
+        });
+
+        removeCell.append(removeButton);
+        tableRow.append(removeCell);
+
+        registrationsTableBody.append(tableRow);
+
+    }
+
+}
+
+async function loadRegistrationOptions(tournamentId) {
+    const { data: tournament, error: tournamentError } = await supabase
+        .from('tournaments')
+        .select('cohort_id, season_id')
+        .eq('id', tournamentId)
+        .single();
+
+    if (tournamentError) {
+        registrationMessage.textContent = friendlyError(tournamentError);
+        console.error(tournamentError);
+        return;
+    }
+
+    const { data: teams, error: teamsError } = await supabase
+        .from('teams')
+        .select('id, name')
+        .eq('cohort_id', tournament.cohort_id)
+        .eq('season_id', tournament.season_id)
+        .order('name');
+
+    if (teamsError) {
+        registrationMessage.textContent = friendlyError(teamsError);
+        console.error(teamsError);
+        return;
+    }
+
+    const { data: registered, error: registeredError } = await supabase
+        .from('registrations')
+        .select('team_id')
+        .eq('tournament_id', tournamentId)
+
+    if (registeredError) {
+        registrationMessage.textContent = friendlyError(registeredError);
+        console.error(registeredError);
+        return;
+    }
+
+    const registeredIds = registered.map(r => r.team_id);
+    const available = teams.filter(t => !registeredIds.includes(t.id));
+
+    addRegistrationTeam.replaceChildren();
+
+    for (const team of available) {
+        const option = document.createElement('option');
+        option.value = team.id;
+        option.textContent = team.name;
+        addRegistrationTeam.append(option);
+    }
+
 }
 
 async function fillSelect(selectElement, tableName) {
@@ -424,6 +526,16 @@ function showTab(sectionId) {
     }
 }
 
+async function loadTournamentData() {
+    const tournamentId = Number(selectTournament.value);
+    await loadTeamOptions(tournamentId);
+    await loadPoolOptions(tournamentId);
+    await loadMatches(tournamentId);
+    await loadRegistrations(tournamentId);
+    await loadRegistrationOptions(tournamentId);
+    updatePublicLink();
+}
+
 // 4. What runs when the page loads 
 
 const { data: { session } } = await supabase.auth.getSession();
@@ -439,11 +551,13 @@ if (!session) {
     await loadLocations();
     await loadTournaments();
     await loadTournamentOptions();
-    updatePublicLink();
-    console.log('about to load teams', selectTournament.value);
-    await loadTeamOptions(Number(selectTournament.value));
-    await loadPoolOptions(Number(selectTournament.value));
-    await loadMatches(Number(selectTournament.value));
+    // await loadRegistrationOptions(Number(selectTournament.value));
+    // await loadRegistrations(Number(selectTournament.value));
+    // updatePublicLink();
+    // await loadTeamOptions(Number(selectTournament.value));
+    // await loadPoolOptions(Number(selectTournament.value));
+    // await loadMatches(Number(selectTournament.value));
+    loadTournamentData();
     showTab('tabMatches');
 }
 
@@ -553,9 +667,7 @@ addTournamentForm.addEventListener('submit', async (event) => {
 });
 
 selectTournament.addEventListener('change', async () => {
-    await loadTeamOptions(Number(selectTournament.value));
-    await loadPoolOptions();
-    await loadMatches(Number(selectTournament.value));
+    loadTournamentData();
     updatePublicLink();
 });
 
@@ -646,3 +758,30 @@ scoreForm.addEventListener('submit', async (event) => {
     await loadMatches(Number(selectTournament.value));
     // delete, insert, close, reload
 });
+
+addRegistrationForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    registrationMessage.textContent = '';
+
+    const tournamentId = Number(selectTournament.value);
+    const teamValue = addRegistrationTeam.value;
+
+    if (teamValue === '') {
+        registrationMessage.textContent = 'Choose a team to add to the tournament.';
+        return;
+    }
+
+    const { error } = await supabase
+        .from('registrations')
+        .insert({ tournament_id: tournamentId, team_id: Number(teamValue) });
+
+    if (error) {
+        registrationMessage.textContent = friendlyError(error);
+        console.error(error);
+        return;
+    }
+
+    loadTournamentData();
+
+});
+

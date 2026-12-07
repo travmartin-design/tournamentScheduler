@@ -25,7 +25,8 @@
 
     <main>
 
-
+        <label>Select a tournament <select id="selectTournament"></select></label>
+        <a id="publicLink" target="_blank"> Tournament Page</a><br>
 
         <nav class="tabs">
 
@@ -33,6 +34,7 @@
             <button data-tab="tabSeasons">Seasons</button>
             <button data-tab="tabLocations">Locations</button>
             <button data-tab="tabTournaments">Tournaments</button>
+            <button data-tab="tabTeams">Teams</button>
 
 
         </nav>
@@ -142,8 +144,6 @@
 
         <section id="tabMatches">
             <p>Matches</p>
-            <label>Select a tournament <select id="selectTournament"></select></label>
-            <a id="publicLink" target="_blank"> Tournament Page</a><br>
 
             <details>
                 <summary>Add match</summary>
@@ -192,6 +192,27 @@
                 </tbody>
             </table>
 
+        </section>
+
+        <section id="tabTeams" hidden>
+
+            <p>Teams</p>
+            <form id="addRegistrationForm">
+                <div class="inlineForm">
+                    <select id="addRegistrationTeam"></select>
+                    <button type="submit">Add team</button>
+                </div>
+                <p id="registrationMessage"></p>
+            </form>
+            <table id="registrationsTable">
+                <thead>
+                    <tr>
+                        <th>Team</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
         </section>
 
         <dialog id="scoreDialog">
