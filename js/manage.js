@@ -386,6 +386,38 @@ async function loadPools(tournamentId) {
             });
 
         }
+
+        const addRow = document.createElement('div');
+        addRow.className = 'inlineForm';
+
+        const addSelect = document.createElement('select');
+        for (const reg of unassigned) {
+            const option = document.createElement('option');
+            option.value = reg.id;
+            option.textContent = reg.teams.name;
+            addSelect.append(option);
+        }
+
+        const addButton = document.createElement('button');
+        addButton.textContent = 'Add to pool';
+
+        addButton.addEventListener('click', async () => {
+            if (addSelect.value === '') return;
+            const { error } = await supabase
+                .from('registrations')
+                .update({pool_id: pool.id})
+                .eq('id', Number(addSelect.value));
+            if (error) {
+                poolMessage.textContent = friendlyError(error);
+                console.error(error);
+                return;
+            }
+            await loadTournamentData();
+        });
+
+        addRow.append(addSelect, addButton);
+        poolsContainer.append(addRow);
+
     }
 }
 
