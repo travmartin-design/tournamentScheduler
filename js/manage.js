@@ -430,7 +430,7 @@ if (!session) {
 } else if (!tournamentId) {
     location.href = 'admin.html';
 } else {
-    showTab('tabTeams');
+    showTab('tabRegistrations');
     lblLoggedInUser.textContent = "Logged in as " + session.user.email;
     await loadTournamentHeader();
     loadTournamentData();
