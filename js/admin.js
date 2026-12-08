@@ -44,6 +44,7 @@ const addTeamClub = document.querySelector('#addTeamClub');
 const addTeamCoach = document.querySelector('#addTeamCoach');
 const addTeamAssistantCoach = document.querySelector('#addTeamAssistantCoach');
 const addTeamAdministrator = document.querySelector('#addTeamAdministrator');
+const addTeamMessage = document.querySelector('#addTeamMessage');
 
 const tabButtons = document.querySelectorAll('.tabs button');
 const tabSections = document.querySelectorAll('main > section');
@@ -409,8 +410,39 @@ for (const button of tabButtons) {
 
 addTeamForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const teamName = addTeamName.value;
-    const
+    addTeamMessage.textContent = '';
+    const teamName = addTeamName.value.trim();
+    const teamSeason = Number(addTeamSeason.value);
+    const teamCohort = Number(addTeamCohort.value);
+    const teamClub = addTeamClub.value || null;
+    const teamCoach = addTeamCoach.value || null;
+    const teamAssistantCoach = addTeamAssistantCoach.value || null;
+    const teamAdministrator = addTeamAdministrator.value || null;
+
+    if (teamName === '') {
+        addTeamMessage.textContent = "You cannot add a team without a name.";
+        return;
+    }
+
+    const { error } = await supabase.from('teams').insert({
+        name: teamName,
+        cohort_id: teamCohort,
+        season_id: teamSeason,
+        club_name: teamClub,
+        coach: teamCoach,
+        assistant_coach: teamAssistantCoach,
+        administrator: teamAdministrator
+    });
+
+    if (error) {
+        addTeamMessage.textContent = friendlyError(error);
+        console.error(error);
+        return;
+    }
+
+    addTeamForm.reset();
+    await loadTeams();
+
 });
 
 
