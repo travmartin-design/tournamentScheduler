@@ -203,7 +203,7 @@ async function loadMatches(tournamentId) {
 
 async function loadRegistrations(tournamentId) {
     const { data, error } = await supabase.from('registrations').select('id, teams(name)').eq('tournament_id', tournamentId);
-    console.log('registrations:', data);
+    //console.log('registrations:', data);
     data.sort((a, b) => a.teams.name.localeCompare(b.teams.name));
     registrationsTableBody.replaceChildren();
 
