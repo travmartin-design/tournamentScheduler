@@ -248,3 +248,7 @@ summary {
         white-space: nowrap;
     }
 }
+
+.poolTable {
+    width: auto;
+}

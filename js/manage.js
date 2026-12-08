@@ -220,7 +220,7 @@ async function loadRegistrations(tournamentId) {
 
         removeButton.addEventListener('click', async () => {
             if (!confirm('Remove ' + reg.teams.name + ' from this tournament?')) return;
-           
+
             const { error } = await supabase
                 .from('registrations')
                 .delete()
@@ -302,7 +302,8 @@ async function loadTournamentData() {
     await loadMatches(tournamentId);
     await loadRegistrations(tournamentId);
     await loadRegistrationOptions(tournamentId);
-    
+    await loadPools(tournamentId);
+
 }
 
 async function loadTournamentHeader() {
@@ -314,6 +315,78 @@ async function loadTournamentHeader() {
     }
     manageTitle.textContent = data.date + ' – ' + data.cohorts.name + ' @ ' + data.locations.name;
     publicLink.href = 'tournament.html?id=' + data.public_id;
+}
+
+async function loadPools(tournamentId) {
+    const { data: pools, error: poolsError } = await supabase
+        .from('pools')
+        .select('id, name')
+        .eq('tournament_id', tournamentId)
+        .order('name');
+
+    if (poolsError) {
+        poolMessage.textContent = friendlyError(poolsError);
+        console.error(poolsError);
+        return;
+    }
+
+    const { data: registrations, error: registrationsError } = await supabase
+        .from('registrations')
+        .select('id, pool_id, teams(name)')
+        .eq('tournament_id', tournamentId);
+
+    if (registrationsError) {
+        poolMessage.textContent = friendlyError(registrationsError);
+        console.error(registrationsError);
+        return;
+    }
+
+    registrations.sort((a, b) => a.teams.name.localeCompare(b.teams.name));
+
+    const unassigned = registrations.filter(reg => reg.pool_id === null);
+    poolsContainer.replaceChildren();
+
+    for (const pool of pools) {
+        const poolTitle = document.createElement('h3');
+        poolTitle.textContent = "Pool " + pool.name;
+        poolsContainer.append(poolTitle);
+
+        const poolTeams = registrations.filter(reg => reg.pool_id === pool.id);
+
+        const poolTable = document.createElement('table');
+        poolTable.className = 'poolTable';
+        const poolTableBody = document.createElement('tbody');
+        poolTable.append(poolTableBody);
+        poolsContainer.append(poolTable);
+
+        for (const reg of poolTeams) {
+            const row = document.createElement('tr');
+            const nameCell = document.createElement('td');
+            nameCell.textContent = reg.teams.name;
+            const removeCell = document.createElement('td');
+            const removeButton = document.createElement('button');
+            removeButton.textContent = "Remove";
+            removeCell.append(removeButton);
+            row.append(nameCell, removeCell);
+            poolTableBody.append(row);
+
+            removeButton.addEventListener('click', async () => {
+                const { error } = await supabase
+                    .from('registrations')
+                    .update({ pool_id: null })
+                    .eq('id', reg.id);
+                
+                if (error) {
+                    poolMessage.textContent = friendlyError(error);
+                    console.error(error);
+                    return;
+                }
+                await loadTournamentData();
+
+            });
+
+        }
+    }
 }
 
 // 4. What runs when the page loads 
@@ -452,4 +525,30 @@ addRegistrationForm.addEventListener('submit', async (event) => {
     loadTournamentData();
 
 });
+
+addPoolForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    poolMessage.textContent = '';
+    const name = addPoolName.value.trim();
+    if (name === '') {
+        poolMessage.textContent = 'The pool name cannot be blank.';
+        return;
+    }
+
+    const { error } = await supabase.from('pools').insert({
+        tournament_id: tournamentId,
+        name: name
+    });
+
+    if (error) {
+        poolMessage.textContent = friendlyError(error);
+        console.error(error);
+        return;
+    }
+
+    addPoolForm.reset();
+    await loadTournamentData();
+
+});
+
 

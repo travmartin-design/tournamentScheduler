@@ -30,10 +30,29 @@
 
         <nav class="tabs">
             
+            <button data-tab="tabPools">Pools</button>
             <button data-tab="tabTeams">Teams</button>
             <button data-tab="tabMatches" class="active">Matches</button>
             
+            
         </nav>
+
+        <section id="tabPools">
+            <p>Pools</p>
+
+  
+                <form id="addPoolForm">
+                    <div class="inlineForm">
+                        <input id="addPoolName" placeholder="Pool name">
+                        <button type="submit">Add pool</button>
+                    </div>
+                    <p id="poolMessage"></p>
+                </form>
+
+
+            <div id="poolsContainer"></div>
+
+        </section>
 
         <section id="tabMatches">
             <p>Matches</p>
