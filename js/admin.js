@@ -36,6 +36,15 @@ const addTournamentStartTime = document.querySelector('#addTournamentStartTime')
 const addTournamentEndTime = document.querySelector('#addTournamentEndTime');
 const addTournamentMessage = document.querySelector('#addTournamentMessage');
 
+const addTeamForm = document.querySelector('#addTeamForm');
+const addTeamName = document.querySelector('#addTeamName');
+const addTeamSeason = document.querySelector('#addTeamSeason');
+const addTeamCohort = document.querySelector('#addTeamCohort');
+const addTeamClub = document.querySelector('#addTeamClub');
+const addTeamCoach = document.querySelector('#addTeamCoach');
+const addTeamAssistantCoach = document.querySelector('#addTeamAssistantCoach');
+const addTeamAdministrator = document.querySelector('#addTeamAdministrator');
+
 const tabButtons = document.querySelectorAll('.tabs button');
 const tabSections = document.querySelectorAll('main > section');
 
@@ -50,6 +59,40 @@ function formatTime(time) {
     return date.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
 }
 
+
+async function loadTeams() {
+    const { data, error } = await supabase.from('teams').select('*, seasons(name), cohorts(name, sort_order)').order('name');
+    if (error) {
+        addTeamMessage.textContent = "Error loading teams.";
+        console.error(error);
+        return;
+    }
+
+    data.sort((a,b) => (a.cohorts.sort_order - b.cohorts.sort_order) || a.name.localeCompare(b.name));
+    teamsTableBody.replaceChildren();
+
+    for (const team of data) {
+        const tableRow = document.createElement('tr');
+        
+        const nameCell = document.createElement('td');
+        nameCell.textContent = team.name;
+        tableRow.append(nameCell);
+
+        const cohortCell = document.createElement('td');
+        cohortCell.textContent = team.cohorts.name;
+        tableRow.append(cohortCell);
+
+        const seasonCell = document.createElement('td');
+        seasonCell.textContent = team.seasons.name;
+        tableRow.append(seasonCell);
+
+        const clubCell = document.createElement('td');
+        clubCell.textContent = team.club_name;
+        tableRow.append(clubCell);
+
+        teamsTableBody.append(tableRow);
+    }
+}
 
 async function loadSeasons() {
     const { data, error } = await supabase.from('seasons').select('*').order('name');
@@ -246,9 +289,12 @@ if (!session) {
     await fillSelect(addTournamentSeason, 'seasons');
     await fillSelect(addTournamentCohort, 'cohorts');
     await fillSelect(addTournamentLocation, 'locations');
+    await fillSelect(addTeamSeason, 'seasons');
+    await fillSelect(addTeamCohort, 'cohorts');
     await loadSeasons();
     await loadLocations();
     await loadTournaments();
+    await loadTeams();
     showTab('tabTournaments');
 }
 
@@ -360,5 +406,11 @@ addTournamentForm.addEventListener('submit', async (event) => {
 for (const button of tabButtons) {
     button.addEventListener('click', () => showTab(button.dataset.tab));
 }
+
+addTeamForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const teamName = addTeamName.value;
+    const
+});
 
 
