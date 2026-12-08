@@ -33,7 +33,7 @@ function formatTime(time) {
 async function loadMatches(tournamentId) {
     const { data, error } = await supabase
         .from('matches')
-        .select('*, home:teams!home_team_id(name), away:teams!away_team_id(name), sets(set_number, points_home, points_away)')
+        .select('*, home:teams!home_team_id(name), away:teams!away_team_id(name), sets(set_number, points_home, points_away), pools(name)')
         .eq('tournament_id', tournamentId)
         .order('start_time')
         .order('court');
@@ -94,10 +94,12 @@ function showTab(tab) {
 
 function renderStandings(matches) {
     const tally = {};
+    const headToHead = {};
+    const pairKey = (x, y) => Math.min(x, y) + '-' + Math.max(x, y);
 
-    function getTeam(id, name) {
+    function getTeam(id, name, pool) {
         if (!tally[id]) {
-            tally[id] = { name: name, setsWon: 0, setsLost: 0, pointsFor: 0, pointsAgainst: 0 };
+            tally[id] = { id: id, name: name, pool: pool, setsWon: 0, setsLost: 0, pointsFor: 0, pointsAgainst: 0 };
         }
         return tally[id];
     }
@@ -105,8 +107,10 @@ function renderStandings(matches) {
     for (const m of matches) {
         if (m.stage !== 'pool' || !m.home || !m.away) continue;
 
-        const home = getTeam(m.home_team_id, m.home.name);
-        const away = getTeam(m.away_team_id, m.away.name);
+        const home = getTeam(m.home_team_id, m.home.name, m.pools?.name ?? '');
+        const away = getTeam(m.away_team_id, m.away.name, m.pools?.name ?? '');
+
+        let homeSets = 0, awaySets = 0;
 
         for (const s of m.sets) {
             home.pointsFor += s.points_home;
@@ -117,11 +121,18 @@ function renderStandings(matches) {
             if (s.points_home > s.points_away) {
                 home.setsWon++;
                 away.setsLost++;
+                homeSets++;
             } else if (s.points_away > s.points_home) {
                 away.setsWon++;
                 home.setsLost++;
+                awaySets++;
             }
         }
+
+        const key = pairKey(m.home_team_id, m.away_team_id);
+        if (homeSets === 2 && awaySets === 0) headToHead[key] = m.home_team_id;
+        if (awaySets === 2 && homeSets === 0) headToHead[key] = m.away_team_id;
+
     }
 
     const rows = Object.values(tally);
@@ -132,18 +143,36 @@ function renderStandings(matches) {
         r.pointRatio = pointsPlayed === 0 ? 0 : r.pointsFor / pointsPlayed;
     }
 
-    rows.sort((a, b) =>
-        (b.setsWon - a.setsWon) ||
-        (b.setRatio - a.setRatio) ||
-        (b.pointRatio - a.pointRatio)
-    );
+    function compareHeadToHead(a, b) {
+        const tiedTeams = rows.filter(r => r.pool === a.pool && r.setsWon === a.setsWon).length;
+        if (tiedTeams !== 2) return 0;
+        const winner = headToHead[pairKey(a.id, b.id)];
+        if (winner === a.id) return -1;
+        if (winner === b.id) return 1;
+        return 0;
+    }
+
+    function compareTeams(a, b) {
+        return (b.setsWon - a.setsWon) ||
+            compareHeadToHead(a, b) ||
+            (b.setRatio - a.setRatio) ||
+            (b.pointRatio - a.pointRatio);
+    }
+
+    const poolNames = [...new Set(rows.map(r => r.pool))];
+    for (const poolName of poolNames) {
+        const poolRows = rows.filter(r => r.pool === poolName).sort(compareTeams);
+        poolRows.forEach((r, i) => r.poolPosition = i + 1);
+    }
+
+    rows.sort(compareTeams);
 
     const show = (x) => Number.isFinite(x) ? x.toFixed(3) : '—';
 
     standingsBody.replaceChildren();
     rows.forEach((r, i) => {
         const tableRow = document.createElement('tr');
-        for (const value of [i + 1, r.name, r.setsWon, r.setsWon + '-' + r.setsLost, show(r.setRatio), show(r.pointRatio)]) {
+        for (const value of [i + 1, r.name, r.pool, r.poolPosition, r.setsWon, r.setsWon + '-' + r.setsLost, show(r.setRatio), show(r.pointRatio)]) {
             const cell = document.createElement('td');
             cell.textContent = value;
             tableRow.append(cell);
@@ -181,9 +210,9 @@ if (error) {
     tournamentLocation.href = data.locations.map;
     await loadMatches(data.id);
     supabase.channel('tournament-updates')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'sets' }, () => loadMatches(data.id))
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'matches' }, () => loadMatches(data.id))
-    .subscribe();
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'sets' }, () => loadMatches(data.id))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'matches' }, () => loadMatches(data.id))
+        .subscribe();
     setInterval(() => loadMatches(data.id), 300000);
 }
 
