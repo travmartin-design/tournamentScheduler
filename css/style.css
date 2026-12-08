@@ -248,6 +248,26 @@ summary {
         white-space: nowrap;
     }
 }
+.gridForm {
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px 16px;
+
+    & button {
+        justify-self: start;
+        align-self: end;
+    }
+
+    & p {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    & label {
+        margin: 0;
+    }
+}
 
 .poolTable {
     width: auto;

@@ -63,7 +63,7 @@
             <p>Locations</p>
             <details>
                 <summary>Add location</summary>
-                <form id="addLocationForm">
+                <form id="addLocationForm" class="gridForm">
                     <label>Location name <input id="addLocationName" required
                             placeholder="Insert a location name here..."></label>
                     <label>Street address <input id="addLocationAddress" required></label>
@@ -103,7 +103,7 @@
 
             <details>
                 <summary>Add tournament</summary>
-                <form id="addTournamentForm">
+                <form id="addTournamentForm" class="gridForm">
                     <label>Season <select id="addTournamentSeason" required></select></label>
                     <label>Date <input id="addTournamentDate" type="date" required></label>
                     <label>Cohort <select id="addTournamentCohort" required></select></label>
@@ -136,12 +136,13 @@
             </table>
 
         </section>
+        
         <section id="tabTeams" hidden>
             <p>Teams</p>
 
             <details>
                 <summary>Add team</summary>
-                <form id="addTeamForm">
+                <form id="addTeamForm" class="gridForm">
                     <label>Name<input id="addTeamName" required></label>
                     <label>Season<select id="addTeamSeason" required></select></label>
                     <label>Cohort<select id="addTeamCohort"></select></label>
