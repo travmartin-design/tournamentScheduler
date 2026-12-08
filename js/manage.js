@@ -447,7 +447,6 @@ logoutButton.addEventListener('click', async () => {
 
 addMatchForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const tournamentId = tournamentId;
     const startTime = addMatchTime.value;
     const court = Number(addMatchCourt.value);
     const homeId = addMatchHome.value ? Number(addMatchHome.value) : null;
