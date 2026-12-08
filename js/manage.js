@@ -130,7 +130,7 @@ async function loadPoolOptions(tournamentId) {
 async function loadMatches(tournamentId) {
     const { data, error } = await supabase
         .from('matches')
-        .select('*, home:teams!home_team_id(name), away:teams!away_team_id(name), sets(set_number, points_home, points_away, pools(name))')
+        .select('*, home:teams!home_team_id(name), away:teams!away_team_id(name), sets(set_number, points_home, points_away),pools(name)')
         .eq('tournament_id', tournamentId)
         .order('start_time')
         .order('court');
