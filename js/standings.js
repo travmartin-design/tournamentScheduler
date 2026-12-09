@@ -1,0 +1,88 @@
+export function renderStandings(matches, tableBody) {
+    const tally = {};
+    const headToHead = {};
+    const pairKey = (x, y) => Math.min(x, y) + '-' + Math.max(x, y);
+
+    function getTeam(id, name, pool) {
+        if (!tally[id]) {
+            tally[id] = { id: id, name: name, pool: pool, setsWon: 0, setsLost: 0, pointsFor: 0, pointsAgainst: 0 };
+        }
+        return tally[id];
+    }
+
+    for (const m of matches) {
+        if (m.stage !== 'pool' || !m.home || !m.away) continue;
+
+        const home = getTeam(m.home_team_id, m.home.name, m.pools?.name ?? '');
+        const away = getTeam(m.away_team_id, m.away.name, m.pools?.name ?? '');
+
+        let homeSets = 0, awaySets = 0;
+
+        for (const s of m.sets) {
+            home.pointsFor += s.points_home;
+            home.pointsAgainst += s.points_away;
+            away.pointsFor += s.points_away;
+            away.pointsAgainst += s.points_home;
+
+            if (s.points_home > s.points_away) {
+                home.setsWon++;
+                away.setsLost++;
+                homeSets++;
+            } else if (s.points_away > s.points_home) {
+                away.setsWon++;
+                home.setsLost++;
+                awaySets++;
+            }
+        }
+
+        const key = pairKey(m.home_team_id, m.away_team_id);
+        if (homeSets === 2 && awaySets === 0) headToHead[key] = m.home_team_id;
+        if (awaySets === 2 && homeSets === 0) headToHead[key] = m.away_team_id;
+
+    }
+
+    const rows = Object.values(tally);
+    for (const r of rows) {
+        const setsPlayed = r.setsWon + r.setsLost;
+        r.setRatio = setsPlayed === 0 ? 0 : r.setsWon / setsPlayed;
+        const pointsPlayed = r.pointsFor + r.pointsAgainst;
+        r.pointRatio = pointsPlayed === 0 ? 0 : r.pointsFor / pointsPlayed;
+    }
+
+    function compareHeadToHead(a, b) {
+        const tiedTeams = rows.filter(r => r.pool === a.pool && r.setsWon === a.setsWon).length;
+        if (tiedTeams !== 2) return 0;
+        const winner = headToHead[pairKey(a.id, b.id)];
+        if (winner === a.id) return -1;
+        if (winner === b.id) return 1;
+        return 0;
+    }
+
+    function compareTeams(a, b) {
+        return (b.setsWon - a.setsWon) ||
+            compareHeadToHead(a, b) ||
+            (b.setRatio - a.setRatio) ||
+            (b.pointRatio - a.pointRatio);
+    }
+
+    const poolNames = [...new Set(rows.map(r => r.pool))];
+    for (const poolName of poolNames) {
+        const poolRows = rows.filter(r => r.pool === poolName).sort(compareTeams);
+        poolRows.forEach((r, i) => r.poolPosition = i + 1);
+    }
+
+    rows.sort(compareTeams);
+
+    const show = (x) => Number.isFinite(x) ? x.toFixed(3) : '—';
+
+    tableBody.replaceChildren();
+    rows.forEach((r, i) => {
+        const tableRow = document.createElement('tr');
+        for (const value of [i + 1, r.name, r.pool, r.poolPosition, r.setsWon, r.setsWon + '-' + r.setsLost, show(r.setRatio), show(r.pointRatio)]) {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            tableRow.append(cell);
+        }
+        tableBody.append(tableRow);
+    });
+}
