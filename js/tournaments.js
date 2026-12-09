@@ -204,6 +204,9 @@ if (error) {
     tournamentTitle.textContent = 'Tournament not found.';
     console.error(error);
 } else {
+    
+    showTab('schedule');
+    
     const date = new Date(data.date + 'T00:00');
     tournamentTitle.textContent = 'Maverick RTC Invitational – ' + data.cohorts.name;
     tournamentDate.textContent = '📅 ' + date.toLocaleDateString('en-CA', {
