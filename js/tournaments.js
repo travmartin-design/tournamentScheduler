@@ -1,7 +1,8 @@
 // 1. Imports
 
 import { supabase } from './supabaseClient.js';
-import { renderStandings } from './standings.js';
+import { renderStandings, computeStandings } from './standings.js';
+
 
 // 2. Reading the link + page elements
 
@@ -82,7 +83,8 @@ async function loadMatches(tournamentId) {
 
         tournamentBody.append(tableRow);
     }
-    renderStandings(data, standingsBody);
+    const rows = computeStandings(data);
+    renderStandings(rows, standingsBody);
 }
 
 function showTab(tab) {

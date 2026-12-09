@@ -1,4 +1,4 @@
-export function renderStandings(matches, tableBody) {
+export function computeStandings(matches) {
     const tally = {};
     const headToHead = {};
     const pairKey = (x, y) => Math.min(x, y) + '-' + Math.max(x, y);
@@ -72,6 +72,11 @@ export function renderStandings(matches, tableBody) {
     }
 
     rows.sort(compareTeams);
+    return rows;
+
+}
+
+export function renderStandings(rows, tableBody) {
 
     const show = (x) => Number.isFinite(x) ? x.toFixed(3) : '—';
 

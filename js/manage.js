@@ -2,7 +2,8 @@
 
 import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
-import { renderStandings } from './standings.js';
+import { renderStandings, computeStandings } from './standings.js';
+
 
 // 2. Page elements
 
@@ -247,7 +248,8 @@ async function loadMatches(tournamentId) {
 
         matchesTableBody.append(tableRow);
     }
-    renderStandings(data, standingsBody);
+    const rows = computeStandings(data);
+    renderStandings(rows, standingsBody);
 }
 
 async function loadRegistrations(tournamentId) {
