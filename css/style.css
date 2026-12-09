@@ -3,6 +3,7 @@ main {
     margin: 0 auto;
 
 }
+
 h1 {
     background-color: black;
     color: white;
@@ -53,6 +54,7 @@ table {
 tbody tr:nth-child(even) {
     background: #f5f5f5
 }
+
 tbody tr:hover {
     background: #c2c2c27c
 }
@@ -188,7 +190,8 @@ summary {
 #standingsTable {
     width: auto;
 }
-#standingsTable tr > :nth-child(n+3) {
+
+#standingsTable tr> :nth-child(n+3) {
     text-align: center;
 }
 
@@ -240,17 +243,45 @@ summary {
 }
 
 .tabs {
-    margin-top: 10px;
+    display: flex;
+    position: relative;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 16px;
+
+    & button {
+        background: white;
+        color: #555;
+        border-radius: 0;
+        padding: 10px 16px;
+
+        &:hover {
+            background: #f5f5f5;
+        }
+
+        &.active {
+            color: #cf2e2e;
+        }
+    }
+
+    & .tabIndicator {
+        position: absolute;
+        bottom: 0;
+        height: 3px;
+        background: #cf2e2e;
+        transition: left 0.25s ease, width 0.25s ease;
+    }
 }
 
 .inlineForm {
     display: flex;
     gap: 10px;
     align-items: center;
+
     & button {
         white-space: nowrap;
     }
 }
+
 .gridForm {
     max-width: 900px;
     display: grid;

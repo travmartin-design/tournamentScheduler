@@ -90,6 +90,12 @@ function showTab(tab) {
     standingsSection.hidden = showSchedule;
     scheduleTab.classList.toggle('active', showSchedule);
     standingsTab.classList.toggle('active', !showSchedule);
+
+    const activeButton = document.querySelector('.tabs button.active');
+    const indicator = document.querySelector('.tabIndicator');
+    indicator.style.left = activeButton.offsetLeft + 'px';
+    indicator.style.width = activeButton.offsetWidth + 'px';
+
 }
 
 function renderStandings(matches) {

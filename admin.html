@@ -31,7 +31,7 @@
             <button data-tab="tabLocations">Locations</button>
             <button data-tab="tabTournaments" class="active">Tournaments</button>
             <button data-tab="tabTeams">Teams</button>
-
+            <span class="tabIndicator"></span>
         </nav>
 
         <section id="tabSeasons" hidden>
@@ -136,7 +136,7 @@
             </table>
 
         </section>
-        
+
         <section id="tabTeams" hidden>
             <p>Teams</p>
 
@@ -157,7 +157,10 @@
             <table id="teamsTable">
                 <thead>
                     <tr>
-                        <th>Name</th><th>Cohort</th><th>Season</th><th>Club</th>
+                        <th>Name</th>
+                        <th>Cohort</th>
+                        <th>Season</th>
+                        <th>Club</th>
                     </tr>
                 </thead>
                 <tbody id="teamsTableBody"></tbody>

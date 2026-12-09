@@ -69,12 +69,12 @@ async function loadTeams() {
         return;
     }
 
-    data.sort((a,b) => (a.cohorts.sort_order - b.cohorts.sort_order) || a.name.localeCompare(b.name));
+    data.sort((a, b) => (a.cohorts.sort_order - b.cohorts.sort_order) || a.name.localeCompare(b.name));
     teamsTableBody.replaceChildren();
 
     for (const team of data) {
         const tableRow = document.createElement('tr');
-        
+
         const nameCell = document.createElement('td');
         nameCell.textContent = team.name;
         tableRow.append(nameCell);
@@ -219,11 +219,11 @@ async function loadTournaments() {
         viewLink.href = 'tournament.html?id=' + tournament.public_id;
         viewLink.textContent = 'View';
         viewLink.target = '_blank';
-        
+
         const manageLink = document.createElement('a');
         manageLink.href = 'manage.html?id=' + tournament.id;
         manageLink.textContent = 'Manage';
-        
+
         linksCell.append(manageLink, ' | ', viewLink);
         tableRow.append(linksCell);
 
@@ -277,6 +277,11 @@ function showTab(sectionId) {
     for (const button of tabButtons) {
         button.classList.toggle('active', button.dataset.tab === sectionId);
     }
+
+    const activeButton = document.querySelector('.tabs button.active');
+    const indicator = document.querySelector('.tabIndicator');
+    indicator.style.left = activeButton.offsetLeft + 'px';
+    indicator.style.width = activeButton.offsetWidth + 'px';
 }
 
 // 4. What runs when the page loads 

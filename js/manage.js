@@ -60,6 +60,12 @@ function showTab(sectionId) {
     for (const button of tabButtons) {
         button.classList.toggle('active', button.dataset.tab === sectionId);
     }
+
+    const activeButton = document.querySelector('.tabs button.active');
+    const indicator = document.querySelector('.tabIndicator');
+    indicator.style.left = activeButton.offsetLeft + 'px';
+    indicator.style.width = activeButton.offsetWidth + 'px';
+
 }
 
 async function loadTeamOptions(tournamentId) {
@@ -379,7 +385,7 @@ async function loadPools(tournamentId) {
                     .from('registrations')
                     .update({ pool_id: null })
                     .eq('id', reg.id);
-                
+
                 if (error) {
                     poolMessage.textContent = friendlyError(error);
                     console.error(error);
@@ -409,7 +415,7 @@ async function loadPools(tournamentId) {
             if (addSelect.value === '') return;
             const { error } = await supabase
                 .from('registrations')
-                .update({pool_id: pool.id})
+                .update({ pool_id: pool.id })
                 .eq('id', Number(addSelect.value));
             if (error) {
                 poolMessage.textContent = friendlyError(error);
