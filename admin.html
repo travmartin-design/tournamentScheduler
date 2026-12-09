@@ -35,7 +35,6 @@
         </nav>
 
         <section id="tabSeasons" hidden>
-            <p>Seasons</p>
 
             <details>
                 <summary>Add season</summary>
@@ -45,22 +44,23 @@
                     <p id="addSeasonMessage"></p>
                 </form>
             </details>
+            <div class="tableScroll">
+                <table id="seasonsTable">
+                    <thead>
+                        <tr>
+                            <th>Season</th>
+                        </tr>
+                    </thead>
+                    <tbody id="seasonsTableBody">
 
-            <table id="seasonsTable">
-                <thead>
-                    <tr>
-                        <th>Season</th>
-                    </tr>
-                </thead>
-                <tbody id="seasonsTableBody">
-
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
 
         </section>
 
         <section id="tabLocations" hidden>
-            <p>Locations</p>
+
             <details>
                 <summary>Add location</summary>
                 <form id="addLocationForm" class="gridForm">
@@ -78,28 +78,28 @@
                     <p id="addLocationMessage"></p>
                 </form>
             </details>
-            <table id="locationTable">
-                <thead>
-                    <tr>
-                        <th>Location</th>
-                        <th>Address</th>
-                        <th>City</th>
-                        <th>Province</th>
-                        <th>Postal Code</th>
-                        <th>Courts</th>
-                        <th>Actions</th>
+            <div class="tableScroll">
+                <table id="locationTable">
+                    <thead>
+                        <tr>
+                            <th>Location</th>
+                            <th>Address</th>
+                            <th>City</th>
+                            <th>Province</th>
+                            <th>Postal Code</th>
+                            <th>Courts</th>
+                            <th>Actions</th>
 
-                    </tr>
-                </thead>
-                <tbody id="locationsTableBody">
+                        </tr>
+                    </thead>
+                    <tbody id="locationsTableBody">
 
-                </tbody>
-            </table>
-
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section id="tabTournaments">
-            <p>Tournaments</p>
 
             <details>
                 <summary>Add tournament</summary>
@@ -114,31 +114,31 @@
                     <p id="addTournamentMessage"></p>
                 </form>
             </details>
+            <div class="tableScroll">
+                <table id="tournamentsTable">
+                    <thead>
+                        <tr>
+                            <th>Season</th>
+                            <th>Date</th>
+                            <th>Cohort</th>
+                            <th>Location</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Link</th>
+                            <th>Actions</th>
 
-            <table id="tournamentsTable">
-                <thead>
-                    <tr>
-                        <th>Season</th>
-                        <th>Date</th>
-                        <th>Cohort</th>
-                        <th>Location</th>
-                        <th>Start Time</th>
-                        <th>End Time</th>
-                        <th>Link</th>
-                        <th>Actions</th>
 
+                        </tr>
+                    </thead>
+                    <tbody id="tournamentsTableBody">
 
-                    </tr>
-                </thead>
-                <tbody id="tournamentsTableBody">
-
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
 
         </section>
 
         <section id="tabTeams" hidden>
-            <p>Teams</p>
 
             <details>
                 <summary>Add team</summary>

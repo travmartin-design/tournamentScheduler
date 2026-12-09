@@ -25,8 +25,10 @@
     </header>
 
     <main>
-        <h2 id="manageTitle">Loading…</h2>
-        <a id="publicLink" target="_blank"> Tournament Page</a><br>
+        <div class="titleRow">
+            <h2 id="manageTitle">Loading…</h2>
+            <a id="publicLink" target="_blank"> Public page ↗</a><br>
+        </div>
 
         <nav class="tabs">
             <button data-tab="tabRegistrations">Registrations</button>
@@ -34,29 +36,44 @@
             <button data-tab="tabMatches" class="active">Matches</button>
             <span class="tabIndicator"></span>
 
-            
+
         </nav>
 
+        <section id="tabRegistrations" hidden>
+            <form id="addRegistrationForm">
+                <div class="inlineForm">
+                    <select id="addRegistrationTeam"></select>
+                    <button type="submit">Add team</button>
+                </div>
+                <p id="registrationMessage"></p>
+            </form>
+            <table id="registrationsTable">
+                <thead>
+                    <tr>
+                        <th>Team</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
         <section id="tabPools">
-            <p>Pools</p>
 
-  
-                <form id="addPoolForm">
-                    <div class="inlineForm">
-                        <input id="addPoolName" placeholder="Pool name">
-                        <button type="submit">Add pool</button>
-                    </div>
-                    <p id="poolMessage"></p>
-                </form>
+            <form id="addPoolForm">
+                <div class="inlineForm">
+                    <input id="addPoolName" placeholder="Pool name">
+                    <button type="submit">Add pool</button>
+                </div>
+                <p id="poolMessage"></p>
+            </form>
 
 
-            <div id="poolsContainer"></div>
+            <div id="poolsContainer" class="tableScroll"></div>
 
         </section>
 
         <section id="tabMatches">
-            <p>Matches</p>
-
             <details>
                 <summary>Add match</summary>
                 <form id="addMatchForm" class="gridForm">
@@ -76,58 +93,41 @@
                 </form>
             </details>
 
-            <table id="matchesTable">
-                <colgroup>
-                    <col style="width: 120px"> <!-- Time -->
-                    <col style="width: 100px"> <!-- Court -->
-                    <col style="width: 100px"> <!-- Pool -->
-                    <col style="width: 150px"> <!-- Home -->
-                    <col style="width: 150px"> <!-- Away -->
-                    <col style="width: 80px"> <!-- Stage -->
-                    <col style="width: 200px"> <!-- Note -->
-                    <col style="width: 200px"> <!-- Scores: room for 3 sets -->
-                    <col style="width: 100px"> <!-- Add Set Score -->
-                </colgroup>
-                <thead>
-                    <tr>
-                        <th>Time</th>
-                        <th>Court</th>
-                        <th>Pool</th>
-                        <th>Home</th>
-                        <th>Away</th>
-                        <th>Stage</th>
-                        <th>Note</th>
-                        <th>Scores</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="matchesTableBody">
+            <div class="tableScroll">
+                <table id="matchesTable">
+                    <colgroup>
+                        <col style="width: 120px"> <!-- Time -->
+                        <col style="width: 100px"> <!-- Court -->
+                        <col style="width: 100px"> <!-- Pool -->
+                        <col style="width: 150px"> <!-- Home -->
+                        <col style="width: 150px"> <!-- Away -->
+                        <col style="width: 80px"> <!-- Stage -->
+                        <col style="width: 200px"> <!-- Note -->
+                        <col style="width: 200px"> <!-- Scores: room for 3 sets -->
+                        <col style="width: 100px"> <!-- Add Set Score -->
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Court</th>
+                            <th>Pool</th>
+                            <th>Home</th>
+                            <th>Away</th>
+                            <th>Stage</th>
+                            <th>Note</th>
+                            <th>Scores</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matchesTableBody">
 
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
 
         </section>
 
-        <section id="tabRegistrations" hidden>
 
-            <p>Teams</p>
-            <form id="addRegistrationForm">
-                <div class="inlineForm">
-                    <select id="addRegistrationTeam"></select>
-                    <button type="submit">Add team</button>
-                </div>
-                <p id="registrationMessage"></p>
-            </form>
-            <table id="registrationsTable">
-                <thead>
-                    <tr>
-                        <th>Team</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        </section>
 
         <dialog id="scoreDialog">
             <form id="scoreForm">

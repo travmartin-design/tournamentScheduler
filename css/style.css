@@ -336,3 +336,9 @@ summary {
         top: 0;
     }
 }
+
+.titleRow {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
