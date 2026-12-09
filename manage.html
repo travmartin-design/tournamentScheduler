@@ -198,6 +198,27 @@
             </form>
         </dialog>
 
+        <dialog id="editMatchDialog">
+            <form id="editMatchForm" class="gridForm">
+                <label>Time <input id="editMatchTime" type="time" required></label>
+                <label>Court <input id="editMatchCourt" type="number" min="1" required></label>
+                <label>Pool <select id="editMatchPool"></select></label>
+                <label>Home <select id="editMatchHome"></select></label>
+                <label>Away <select id="editMatchAway"></select></label>
+                <label>Stage <select id="editMatchStage" required>
+                        <option value="pool">Pool</option>
+                        <option value="playoff">Playoff</option>
+                    </select></label>
+
+                <label>Note <input id="editMatchNote"></label>
+                <p id="editMatchMessage"></p>
+                <div class="dialogButtons">
+                    <button type="submit">Save</button>
+                    <button type="button" id="editMatchCancel" class="secondary">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+
     </main>
 
 </body>

@@ -43,6 +43,19 @@ const manageTitle = document.querySelector('#manageTitle');
 
 const standingsBody = document.querySelector('#standingsBody');
 
+const editMatchDialog = document.querySelector('#editMatchDialog');
+const editMatchForm = document.querySelector('#editMatchForm');
+const editMatchTime = document.querySelector('#editMatchTime');
+const editMatchCourt = document.querySelector('#editMatchCourt');
+const editMatchHome = document.querySelector('#editMatchHome');
+const editMatchAway = document.querySelector('#editMatchAway');
+const editMatchStage = document.querySelector('#editMatchStage');
+const editMatchPool = document.querySelector('#editMatchPool');
+const editMatchNote = document.querySelector('#editMatchNote');
+const editMatchMessage = document.querySelector('#editMatchMessage');
+const editMatchCancel = document.querySelector('#editMatchCancel');
+
+
 let currentMatch = null;
 
 
@@ -84,29 +97,22 @@ async function loadTeamOptions(tournamentId) {
         return;
     }
 
-    addMatchHome.replaceChildren();
-    addMatchAway.replaceChildren();
+    const teamSelects = [addMatchHome, addMatchAway, editMatchHome, editMatchAway];
 
-    const noneOptionHome = document.createElement('option');
-    noneOptionHome.value = '';
-    noneOptionHome.textContent = 'TBD';
-    addMatchHome.append(noneOptionHome);
+    for (const select of teamSelects) {
+        select.replaceChildren();
 
-    const noneOptionAway = document.createElement('option');
-    noneOptionAway.value = '';
-    noneOptionAway.textContent = 'TBD';
-    addMatchAway.append(noneOptionAway);
+        for (const reg of data) {
+            const option = document.createElement('option');
+            option.value = reg.team_id;
+            option.textContent = reg.teams.name;
+            select.append(option);
+        }
 
-    for (const reg of data) {
-        const homeOption = document.createElement('option');
-        homeOption.value = reg.team_id;
-        homeOption.textContent = reg.teams.name;
-        addMatchHome.append(homeOption);
-
-        const awayOption = document.createElement('option');
-        awayOption.value = reg.team_id;
-        awayOption.textContent = reg.teams.name;
-        addMatchAway.append(awayOption);
+        const tbdOption = document.createElement('option');
+        tbdOption.value = '';
+        tbdOption.textContent = 'TBD';
+        select.append(tbdOption);
     }
 
 
@@ -121,18 +127,22 @@ async function loadPoolOptions(tournamentId) {
         .order('name');
     if (error) { console.error(error); return; }
 
-    addMatchPool.replaceChildren();
+    const poolSelects = [addMatchPool, editMatchPool];
 
-    const noneOption = document.createElement('option');
-    noneOption.value = '';
-    noneOption.textContent = '(none)';
-    addMatchPool.append(noneOption);
+    for (const select of poolSelects) {
+        select.replaceChildren();
 
-    for (const pool of data) {
-        const option = document.createElement('option');
-        option.value = pool.id;
-        option.textContent = 'Pool ' + pool.name;
-        addMatchPool.append(option);
+        const noneOption = document.createElement('option');
+        noneOption.value = '';
+        noneOption.textContent = '(none)';
+        select.append(noneOption);
+
+        for (const pool of data) {
+            const option = document.createElement('option');
+            option.value = pool.id;
+            option.textContent = pool.name;
+            select.append(option);
+        }
     }
 }
 
@@ -196,13 +206,13 @@ async function loadMatches(tournamentId) {
         scoreButton.textContent = '🏁';
         scoreButton.title = 'Input score';
         scoreButton.setAttribute('aria-label', 'Input score');
-        
+
         const editButton = document.createElement('button');
         editButton.className = 'iconButton';
         editButton.textContent = '✏️';
         editButton.title = 'Edit match';
         editButton.setAttribute('aria-label', 'Edit match');
-        
+
         actionCell.append(scoreButton, editButton);
         tableRow.append(actionCell);
 
@@ -218,6 +228,21 @@ async function loadMatches(tournamentId) {
                 scoreForm.elements['a' + set.set_number].value = set.points_away;
             }
             scoreDialog.showModal();
+        });
+
+        editButton.addEventListener('click', () => {
+            currentMatch = match;
+            editMatchMessage.textContent = '';
+
+            editMatchTime.value = match.start_time;
+            editMatchCourt.value = match.court;
+            editMatchHome.value = match.home_team_id ?? '';
+            editMatchAway.value = match.away_team_id ?? '';
+            editMatchStage.value = match.stage;
+            editMatchPool.value = match.pool_id ?? '';
+            editMatchNote.value = match.label ?? '';
+
+            editMatchDialog.showModal();
         });
 
         matchesTableBody.append(tableRow);
@@ -606,4 +631,43 @@ addPoolForm.addEventListener('submit', async (event) => {
 
 });
 
+editMatchForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const startTime = editMatchTime.value;
+    const court = Number(editMatchCourt.value);
+    const homeId = editMatchHome.value ? Number(editMatchHome.value) : null;
+    const awayId = editMatchAway.value ? Number(editMatchAway.value) : null;
+    const stage = editMatchStage.value;
+    const poolId = editMatchPool.value ? Number(editMatchPool.value) : null;
+    const note = editMatchNote.value.trim() || null;
+
+    if (homeId && awayId && homeId === awayId) {
+        editMatchMessage.textConten = "A team can't play itself.";
+        return;
+    }
+
+    const { error } = await supabase
+        .from('matches').update({
+            start_time: startTime,
+            court: court,
+            home_team_id: homeId,
+            away_team_id: awayId,
+            stage: stage,
+            pool_id: poolId,
+            label: note,
+        })
+        .eq('id', currentMatch.id);
+
+    if (error) {
+        editMatchMessage.textContent = friendlyError(error);
+        console.error(error);
+    } else {
+        editMatchDialog.close();
+        editMatchMessage.textContent = "Match edited.";
+        await loadMatches(tournamentId);
+    }
+
+});
+
+editMatchCancel.addEventListener('click', () => editMatchDialog.close());
 
