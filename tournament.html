@@ -35,62 +35,66 @@
         </nav>
 
         <section id="scheduleSection">
-            <table id="tournamentMatches">
-                <colgroup>
-                    <col style="width: 100px"> <!-- Time -->
-                    <col style="width: 90px"> <!-- Court -->
-                    <col style="width: 100px"> <!-- Stage-->
-                    <col style="width: 200px"> <!-- Home -->
-                    <col style="width: 200px"> <!-- Away -->
-                    <col style="width: 210px"> <!-- Score: room for 3 sets -->
-                    <col style="width: 200px"> <!-- Note-->
-                </colgroup>
+            <div class="tableScroll">
+                <table id="tournamentMatches">
+                    <colgroup>
+                        <col style="width: 100px"> <!-- Time -->
+                        <col style="width: 90px"> <!-- Court -->
+                        <col style="width: 100px"> <!-- Stage-->
+                        <col style="width: 200px"> <!-- Home -->
+                        <col style="width: 200px"> <!-- Away -->
+                        <col style="width: 210px"> <!-- Score: room for 3 sets -->
+                        <col style="width: 200px"> <!-- Note-->
+                    </colgroup>
 
-                <thead>
-                    <tr>
-                        <th>Time</th>
-                        <th>Court</th>
-                        <th>Stage</th>
-                        <th>Home</th>
-                        <th>Away</th>
-                        <th>Score</th>
-                        <th>Note</th>
-                    </tr>
-                </thead>
-                <tbody id="tournamentBody">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Court</th>
+                            <th>Stage</th>
+                            <th>Home</th>
+                            <th>Away</th>
+                            <th>Score</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tournamentBody">
 
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section id="standingsSection" hidden>
-            <table id="standingsTable">
+            <div class="tableScroll">
+                <table id="standingsTable">
 
-                <colgroup>
-                    <col style="width: 40px"> <!-- # -->
-                    <col style="width: 200px"> <!-- Team -->
-                    <col style="Width: 60px"> <!-- Pool -->
-                    <col style="Width: 60px"> <!-- Pool Standing -->
-                    <col style="width: 60px"> <!-- Points -->
-                    <col style="width: 60px"> <!-- Sets -->
-                    <col style="width: 100px"> <!-- Set Ratio -->
-                    <col style="width: 100px"> <!-- Point ratio -->
-                </colgroup>
+                    <colgroup>
+                        <col style="width: 40px"> <!-- # -->
+                        <col style="width: 200px"> <!-- Team -->
+                        <col style="Width: 60px"> <!-- Pool -->
+                        <col style="Width: 60px"> <!-- Pool Standing -->
+                        <col style="width: 60px"> <!-- Points -->
+                        <col style="width: 60px"> <!-- Sets -->
+                        <col style="width: 100px"> <!-- Set Ratio -->
+                        <col style="width: 100px"> <!-- Point ratio -->
+                    </colgroup>
 
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Team</th>
-                        <th>Pool</th>
-                        <th>Pool Standing</th>
-                        <th>Points</th>
-                        <th>Sets</th>
-                        <th>Set Ratio</th>
-                        <th>Point ratio</th>
-                    </tr>
-                </thead>
-                <tbody id="standingsBody"></tbody>
-            </table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Team</th>
+                            <th>Pool</th>
+                            <th>Pool Standing</th>
+                            <th>Points</th>
+                            <th>Sets</th>
+                            <th>Set Ratio</th>
+                            <th>Point ratio</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standingsBody"></tbody>
+                </table>
+            </div>
 
         </section>
 
