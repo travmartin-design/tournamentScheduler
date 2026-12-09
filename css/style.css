@@ -342,3 +342,7 @@ summary {
     align-items: baseline;
     gap: 16px;
 }
+
+form p:empty {
+    display: none;
+}
