@@ -1,3 +1,9 @@
+// 1. module-wide variables
+
+const show = (x) => Number.isFinite(x) ? (x * 100).toFixed(2) + '%' : '—';
+
+// 2. functions
+
 export function computeStandings(matches) {
     const tally = {};
     const headToHead = {};
@@ -78,7 +84,7 @@ export function computeStandings(matches) {
 
 export function renderStandings(rows, tableBody) {
 
-    const show = (x) => Number.isFinite(x) ? x.toFixed(3) : '—';
+
 
     tableBody.replaceChildren();
     rows.forEach((r, i) => {
