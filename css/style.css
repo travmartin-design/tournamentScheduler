@@ -344,3 +344,9 @@ summary {
     align-items: baseline;
     gap: 16px;
 }
+button.iconButton {
+    background: none;
+    padding: 4px;
+    font-size: 1.2em;
+    line-height: 1;
+}

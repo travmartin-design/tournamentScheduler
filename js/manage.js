@@ -192,8 +192,18 @@ async function loadMatches(tournamentId) {
 
         const actionCell = document.createElement('td');
         const scoreButton = document.createElement('button');
-        scoreButton.textContent = 'Score';
-        actionCell.append(scoreButton);
+        scoreButton.className = 'iconButton';
+        scoreButton.textContent = '🏁';
+        scoreButton.title = 'Input score';
+        scoreButton.setAttribute('aria-label', 'Input score');
+        
+        const editButton = document.createElement('button');
+        editButton.className = 'iconButton';
+        editButton.textContent = '✏️';
+        editButton.title = 'Edit match';
+        editButton.setAttribute('aria-label', 'Edit match');
+        
+        actionCell.append(scoreButton, editButton);
         tableRow.append(actionCell);
 
         scoreButton.addEventListener('click', () => {
