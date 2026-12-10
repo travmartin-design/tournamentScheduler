@@ -97,3 +97,47 @@ export function renderStandings(rows, tableBody) {
         tableBody.append(tableRow);
     });
 }
+
+export function renderPoolStandings(rows, container) {
+    container.replaceChildren();
+
+    const poolNames = [...new Set(rows.map(r => r.pool))].sort();
+
+    for (const poolName of poolNames) {
+        const heading = document.createElement('h3');
+        heading.textContent = 'Pool ' + poolName;
+        container.append(heading);
+
+        const table = document.createElement('table');
+        table.className = 'standingsTable';
+
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        for (const label of ['#', 'Team', 'Points', 'Sets', 'Set ratio', 'Point ratio']) {
+            const th = document.createElement('th');
+            th.textContent = label;
+            headRow.append(th);
+        }
+        thead.append(headRow);
+
+        const tbody = document.createElement('tbody');
+        table.append(thead, tbody);
+        container.append(table);
+
+        const poolRows = rows
+            .filter(r => r.pool === poolName)
+            .sort((a, b) => a.poolPosition - b.poolPosition);
+
+        for (const r of poolRows) {
+            const tableRow = document.createElement('tr');
+            for (const value of [r.poolPosition, r.name, r.setsWon, r.setsWon + '-' + r.setsLost, show(r.setRatio), show(r.pointRatio)]) {
+                const cell = document.createElement('td');
+                cell.textContent = value;
+                tableRow.append(cell);
+            }
+            tbody.append(tableRow);
+        }
+
+    }
+
+}

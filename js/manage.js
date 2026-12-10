@@ -3,6 +3,7 @@
 import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
 import { renderStandings, computeStandings } from './standings.js';
+import { renderPoolStandings} from './standings.js';
 
 
 // 2. Page elements
@@ -56,8 +57,9 @@ const editMatchNote = document.querySelector('#editMatchNote');
 const editMatchMessage = document.querySelector('#editMatchMessage');
 const editMatchCancel = document.querySelector('#editMatchCancel');
 
-
 let currentMatch = null;
+
+const poolStandingsContainer = document.querySelector('#poolStandingsContainer');
 
 
 // 3. Functions
@@ -250,6 +252,7 @@ async function loadMatches(tournamentId) {
     }
     const rows = computeStandings(data);
     renderStandings(rows, standingsBody);
+    renderPoolStandings(rows, poolStandingsContainer);
 }
 
 async function loadRegistrations(tournamentId) {

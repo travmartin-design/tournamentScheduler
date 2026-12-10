@@ -214,6 +214,15 @@ summary {
     text-align: center;
 }
 
+.standingsTable {
+    & th {
+        font-weight: 500;
+    }
+    & tr > :nth-child(n+3) {
+        text-align: center;
+    }
+}
+
 #matchesTable tr> :nth-child(2),
 #tournamentMatches tr> :nth-child(2) {
     text-align: center;
