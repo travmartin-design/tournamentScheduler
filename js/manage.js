@@ -61,7 +61,7 @@ let currentMatch = null;
 
 const poolStandingsContainer = document.querySelector('#poolStandingsContainer');
 
-
+let rankingRules = undefined;
 
 // 3. Functions
 
@@ -251,7 +251,8 @@ async function loadMatches(tournamentId) {
 
         matchesTableBody.append(tableRow);
     }
-    const rows = computeStandings(data);
+
+    const rows = computeStandings(data, rankingRules);
     renderStandings(rows, standingsBody);
     renderPoolStandings(rows, poolStandingsContainer);
 }
@@ -362,12 +363,13 @@ async function loadTournamentData() {
 }
 
 async function loadTournamentHeader() {
-    const { data, error } = await supabase.from('tournaments').select('date, public_id, cohorts(name), locations(name)').eq('id', tournamentId).single();
+    const { data, error } = await supabase.from('tournaments').select('date, public_id, standings_rules, cohorts(name), locations(name)').eq('id', tournamentId).single();
     if (error) {
         manageTitle.textContent = 'Tournament not found.';
         console.error(error);
         return;
     }
+    rankingRules = data.standings_rules?.ranking;
     manageTitle.textContent = data.date + ' – ' + data.cohorts.name + ' @ ' + data.locations.name;
     publicLink.href = 'tournament.html?id=' + data.public_id;
 }
