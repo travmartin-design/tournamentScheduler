@@ -162,12 +162,31 @@
                             <th>Cohort</th>
                             <th>Season</th>
                             <th>Club</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="teamsTableBody"></tbody>
                 </table>
             </div>
         </section>
+
+        <dialog id="editTeamDialog">
+            <form id="editTeamForm" class="gridForm">
+                <label>Name<input id="editTeamName" required></label>
+                <label>Season<select id="editTeamSeason" required></select></label>
+                <label>Cohort<select id="editTeamCohort"></select></label>
+                <label>Club<input id="editTeamClub"></label>
+                <label>Coach<input id="editTeamCoach"></label>
+                <label>Assistant Coach<input id="editTeamAssistantCoach"></label>
+                <label>Administrator<input id="editTeamAdministrator"></label>
+                <p id="editTeamMessage"></p>
+                <div class="dialogButtons">
+                    <button type="submit">Save</button>
+                    <button type="button" id="editTeamCancel" class="secondary">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+
 
     </main>
 

@@ -49,6 +49,20 @@ const addTeamMessage = document.querySelector('#addTeamMessage');
 const tabButtons = document.querySelectorAll('.tabs button');
 const tabSections = document.querySelectorAll('main > section');
 
+const editTeamDialog = document.querySelector('#editTeamDialog');
+const editTeamForm = document.querySelector('#editTeamForm');
+const editTeamName = document.querySelector('#editTeamName');
+const editTeamSeason = document.querySelector('#editTeamSeason');
+const editTeamCohort = document.querySelector('#editTeamCohort');
+const editTeamClub = document.querySelector('#editTeamClub');
+const editTeamCoach = document.querySelector('#editTeamCoach');
+const editTeamAssistantCoach = document.querySelector('#editTeamAssistantCoach');
+const editTeamAdministrator = document.querySelector('#editTeamAdministrator');
+const editTeamMessage = document.querySelector('#editTeamMessage');
+const editTeamCancel = document.querySelector('#editTeamCancel');
+
+let currentTeam = null;
+
 
 // 3. Functions
 
@@ -90,6 +104,31 @@ async function loadTeams() {
         const clubCell = document.createElement('td');
         clubCell.textContent = team.club_name;
         tableRow.append(clubCell);
+
+        const actionsCell = document.createElement('td');
+        const editButton = document.createElement('button');
+        editButton.className = 'iconButton';
+        editButton.textContent = '✏️';
+        editButton.title = 'Edit team';
+        editButton.setAttribute('aria-label', 'Edit team');
+
+        editButton.addEventListener('click', () => {
+            currentTeam = team;
+            editTeamMessage.textContent = '';
+
+            editTeamName.value = team.name;
+            editTeamSeason.value = team.season_id;
+            editTeamCohort.value = team.cohort_id;
+            editTeamClub.value = team.club_name ?? '';
+            editTeamCoach.value = team.coach ?? '';
+            editTeamAssistantCoach.value = team.assistant_coach ?? '';
+            editTeamAdministrator.value = team.administrator ?? '';
+
+            editTeamDialog.showModal();
+        });
+
+        actionsCell.append(editButton);
+        tableRow.append(actionsCell);
 
         teamsTableBody.append(tableRow);
     }
@@ -297,6 +336,8 @@ if (!session) {
     await fillSelect(addTournamentLocation, 'locations');
     await fillSelect(addTeamSeason, 'seasons');
     await fillSelect(addTeamCohort, 'cohorts');
+    await fillSelect(editTeamSeason, 'seasons');
+    await fillSelect(editTeamCohort, 'cohorts');
     await loadSeasons();
     await loadLocations();
     await loadTournaments();
@@ -450,4 +491,37 @@ addTeamForm.addEventListener('submit', async (event) => {
 
 });
 
+editTeamForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    editTeamMessage.textContent = '';
 
+    const teamName = editTeamName.value.trim();
+    if (teamName === '') {
+        editTeamMessage.textContent = 'You cannot save a team without a name.';
+        return;
+    }
+
+    const { error } = await supabase
+        .from('teams')
+        .update({
+            name: teamName,
+            season_id: Number(editTeamSeason.value),
+            cohort_id: Number(editTeamCohort.value),
+            club_name: editTeamClub.value || null,
+            coach: editTeamCoach.value || null,
+            assistant_coach: editTeamAssistantCoach.value || null,
+            administrator: editTeamAdministrator.value || null
+        })
+        .eq('id', currentTeam.id);
+
+    if (error) {
+        editTeamMessage.textContent = friendlyError(error);
+        console.error(error);
+        return;
+    }
+
+    editTeamDialog.close();
+    await loadTeams();
+});
+
+editTeamCancel.addEventListener('click', () => editTeamDialog.close());
