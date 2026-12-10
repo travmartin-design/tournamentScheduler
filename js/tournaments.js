@@ -25,6 +25,8 @@ const poolStandingsTab = document.querySelector('#poolStandingsTab');
 const poolStandingsSection = document.querySelector('#poolStandingsSection');
 const poolStandingsContainer = document.querySelector('#poolStandingsContainer');
 
+let rankingRules = undefined;
+
 
 // 3. Functions
 
@@ -87,13 +89,15 @@ async function loadMatches(tournamentId) {
 
         tournamentBody.append(tableRow);
     }
-    const rows = computeStandings(data);
+
+    const rows = computeStandings(data, rankingRules);
+
     renderStandings(rows, standingsBody);
     renderPoolStandings(rows, poolStandingsContainer);
 }
 
 function showTab(tab) {
-    
+
     scheduleSection.hidden = tab !== 'schedule';
     standingsSection.hidden = tab !== 'standings';
     poolStandingsSection.hidden = tab !== 'pools'
@@ -128,6 +132,8 @@ if (error) {
     console.error(error);
 } else {
 
+    rankingRules = data.standings_rules?.ranking;
+
     showTab('schedule');
 
     const date = new Date(data.date + 'T00:00');
@@ -140,6 +146,8 @@ if (error) {
 
     tournamentLocation.textContent = '📍 ' + data.locations.name + ', ' + data.locations.address + ', ' + data.locations.city;
     tournamentLocation.href = data.locations.map;
+    
+   
     await loadMatches(data.id);
     supabase.channel('tournament-updates')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'sets' }, () => loadMatches(data.id))
