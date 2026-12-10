@@ -1,7 +1,7 @@
 // 1. Imports
 
 import { supabase } from './supabaseClient.js';
-import { renderStandings, computeStandings } from './standings.js';
+import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
 
 
 // 2. Reading the link + page elements
@@ -20,6 +20,10 @@ const standingsTab = document.querySelector('#standingsTab');
 const scheduleSection = document.querySelector('#scheduleSection');
 const standingsSection = document.querySelector('#standingsSection');
 const standingsBody = document.querySelector('#standingsBody');
+
+const poolStandingsTab = document.querySelector('#poolStandingsTab');
+const poolStandingsSection = document.querySelector('#poolStandingsSection');
+const poolStandingsContainer = document.querySelector('#poolStandingsContainer');
 
 
 // 3. Functions
@@ -85,19 +89,24 @@ async function loadMatches(tournamentId) {
     }
     const rows = computeStandings(data);
     renderStandings(rows, standingsBody);
+    renderPoolStandings(rows, poolStandingsContainer);
 }
 
 function showTab(tab) {
-    const showSchedule = tab === 'schedule';
-    scheduleSection.hidden = !showSchedule;
-    standingsSection.hidden = showSchedule;
-    scheduleTab.classList.toggle('active', showSchedule);
-    standingsTab.classList.toggle('active', !showSchedule);
+    
+    scheduleSection.hidden = tab !== 'schedule';
+    standingsSection.hidden = tab !== 'standings';
+    poolStandingsSection.hidden = tab !== 'pools'
+
+    scheduleTab.classList.toggle('active', tab === 'schedule');
+    standingsTab.classList.toggle('active', tab === 'standings');
+    poolStandingsTab.classList.toggle('active', tab === 'pools');
 
     const activeButton = document.querySelector('.tabs button.active');
     const indicator = document.querySelector('.tabIndicator');
     indicator.style.left = activeButton.offsetLeft + 'px';
     indicator.style.width = activeButton.offsetWidth + 'px';
+
 
 }
 
@@ -118,9 +127,9 @@ if (error) {
     tournamentTitle.textContent = 'Tournament not found.';
     console.error(error);
 } else {
-    
+
     showTab('schedule');
-    
+
     const date = new Date(data.date + 'T00:00');
     tournamentTitle.textContent = 'Maverick RTC Invitational – ' + data.cohorts.name;
     tournamentDate.textContent = '📅 ' + date.toLocaleDateString('en-CA', {
@@ -144,6 +153,8 @@ if (error) {
 scheduleTab.addEventListener('click', () => showTab('schedule'));
 
 standingsTab.addEventListener('click', () => showTab('standings'));
+
+poolStandingsTab.addEventListener('click', () => showTab('pools'));
 
 document.addEventListener('click', (event) => {
     if (!adminMenu.contains(event.target)) {
