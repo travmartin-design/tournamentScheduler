@@ -215,6 +215,9 @@ summary {
 }
 
 .standingsTable {
+    table-layout: fixed;
+    & th:nth-child(1) { width: 40px; }
+    & th:nth-child(2) { width: 200px; }
     & th {
         font-weight: 500;
     }
