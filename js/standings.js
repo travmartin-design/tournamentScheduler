@@ -50,9 +50,9 @@ export function computeStandings(matches) {
     const rows = Object.values(tally);
     for (const r of rows) {
         const setsPlayed = r.setsWon + r.setsLost;
-        r.setRatio = setsPlayed === 0 ? 0 : r.setsWon / setsPlayed;
+        r.setRatio = setsPlayed === 0 ? null : r.setsWon / setsPlayed;
         const pointsPlayed = r.pointsFor + r.pointsAgainst;
-        r.pointRatio = pointsPlayed === 0 ? 0 : r.pointsFor / pointsPlayed;
+        r.pointRatio = pointsPlayed === 0 ? null : r.pointsFor / pointsPlayed;
     }
 
     function compareHeadToHead(a, b) {
