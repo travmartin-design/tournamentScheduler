@@ -36,6 +36,7 @@
             <button data-tab="tabMatches" class="active">Matches</button>
             <button data-tab="tabStandings">Standings</button>
             <button data-tab="tabPoolStandings">Pool Standings</button>
+            <button data-tab="tabSeedingRules">Seeding Rules</button>
             <span class="tabIndicator"></span>
 
 
@@ -166,6 +167,14 @@
             <div class="tableScroll">
                 <div id="poolStandingsContainer"></div>
             </div>
+        </section>
+
+        <section id="tabSeedingRules" hidden>
+            <h3>Ranking tiebreakers</h3>
+            <p>Teams are ranked by these, top to bottom. The next one is used only when teams are tied.</p>
+            <ol id="tiebreakerList"></ol>
+            <button id="saveRulesButton">Save rules</button>
+            <p id="rulesMessage"></p>
         </section>
 
         <dialog id="scoreDialog">

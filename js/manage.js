@@ -3,7 +3,7 @@
 import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
 import { renderStandings, computeStandings } from './standings.js';
-import { renderPoolStandings} from './standings.js';
+import { renderPoolStandings } from './standings.js';
 
 
 // 2. Page elements
@@ -62,6 +62,15 @@ let currentMatch = null;
 const poolStandingsContainer = document.querySelector('#poolStandingsContainer');
 
 let rankingRules = undefined;
+
+const tiebreakerList = document.getElementById('tiebreakerList');
+
+const TIEBREAKER_LABELS = {
+    setsWon: 'Sets won',
+    headToHead: 'Head-to-head (2 tied teams only)',
+    setRatio: 'Set ratio',
+    pointRatio: 'Point ratio'
+};
 
 // 3. Functions
 
