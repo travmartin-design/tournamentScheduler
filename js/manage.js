@@ -62,6 +62,7 @@ let currentMatch = null;
 const poolStandingsContainer = document.querySelector('#poolStandingsContainer');
 
 
+
 // 3. Functions
 
 function formatTime(time) {

@@ -1,10 +1,11 @@
 // 1. module-wide variables
 
 const show = (x) => Number.isFinite(x) ? (x * 100).toFixed(2) + '%' : '—';
+const DEFAULT_RANKING = { tiebreakers: ['setsWon', 'headToHead', 'setRatio', 'pointRatio'] };
 
 // 2. functions
 
-export function computeStandings(matches) {
+export function computeStandings(matches, rules = DEFAULT_RANKING) {
     const tally = {};
     const headToHead = {};
     const pairKey = (x, y) => Math.min(x, y) + '-' + Math.max(x, y);
@@ -64,11 +65,19 @@ export function computeStandings(matches) {
         return 0;
     }
 
+    const comparators = {
+        setsWon: (a, b) => b.setsWon - a.setsWon,
+        headToHead: compareHeadToHead,
+        setRatio: (a, b) => b.setRatio - a.setRatio,
+        pointRatio: (a, b) => b.pointRatio - a.pointRatio
+    };
+
     function compareTeams(a, b) {
-        return (b.setsWon - a.setsWon) ||
-            compareHeadToHead(a, b) ||
-            (b.setRatio - a.setRatio) ||
-            (b.pointRatio - a.pointRatio);
+        for (const name of rules.tiebreakers) {
+            const result = comparators[name](a, b);
+            if (result !== 0) return result;
+        }
+        return 0;
     }
 
     const poolNames = [...new Set(rows.map(r => r.pool))];
