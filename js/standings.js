@@ -42,8 +42,8 @@ export function computeStandings(matches) {
         }
 
         const key = pairKey(m.home_team_id, m.away_team_id);
-        if (homeSets === 2 && awaySets === 0) headToHead[key] = m.home_team_id;
-        if (awaySets === 2 && homeSets === 0) headToHead[key] = m.away_team_id;
+        if (homeSets > awaySets) headToHead[key] = m.home_team_id;
+        if (awaySets > homeSets) headToHead[key] = m.away_team_id;
 
     }
 
