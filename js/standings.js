@@ -8,7 +8,7 @@ const DEFAULT_RANKING = { tiebreakers: ['setsWon', 'headToHead', 'setRatio', 'po
 export function computeStandings(matches, rules = DEFAULT_RANKING) {
     const tally = {};
     const headToHead = {};
-    const pairKey = (x, y) => Math.min(x, y) + '-' + Math.max(x, y);
+    const headToHeadPairKey = (x, y) => Math.min(x, y) + '-' + Math.max(x, y);
 
     function getTeam(id, name, pool) {
         if (!tally[id]) {
@@ -42,7 +42,7 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
             }
         }
 
-        const key = pairKey(m.home_team_id, m.away_team_id);
+        const key = headToHeadPairKey(m.home_team_id, m.away_team_id);
         if (homeSets > awaySets) headToHead[key] = m.home_team_id;
         if (awaySets > homeSets) headToHead[key] = m.away_team_id;
 
@@ -59,7 +59,7 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
     function compareHeadToHead(a, b) {
         const tiedTeams = rows.filter(r => r.pool === a.pool && r.setsWon === a.setsWon).length;
         if (tiedTeams !== 2) return 0;
-        const winner = headToHead[pairKey(a.id, b.id)];
+        const winner = headToHead[headToHeadPairKey(a.id, b.id)];
         if (winner === a.id) return -1;
         if (winner === b.id) return 1;
         return 0;
