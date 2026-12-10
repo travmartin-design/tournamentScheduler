@@ -2,9 +2,7 @@
 
 import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
-import { renderStandings, computeStandings } from './standings.js';
-import { renderPoolStandings } from './standings.js';
-
+import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
 
 // 2. Page elements
 
@@ -72,16 +70,43 @@ const TIEBREAKER_LABELS = {
     pointRatio: 'Point ratio'
 };
 
+const saveRulesButton = document.querySelector('#saveRulesButton');
+const rulesMessage = document.querySelector('#rulesMessage');
+
 // 3. Functions
+
+function moveTiebreaker(index, direction) {
+    const list = rankingRules.tiebreakers;
+    const target = index + direction;          // -1 = up, +1 = down
+    if (target < 0 || target >= list.length) return;
+    [list[index], list[target]] = [list[target], list[index]];   // swap
+    renderRules();
+}
 
 function renderRules() {
     tiebreakerList.replaceChildren();
-    for (const name of rankingRules.tiebreakers) {
+
+    rankingRules.tiebreakers.forEach((name, i) => {
         const li = document.createElement('li');
         li.textContent = TIEBREAKER_LABELS[name] ?? name;
+
+        const up = document.createElement('button');
+        up.textContent = '⬆️';
+        up.className = 'iconButton';
+        up.disabled = i === 0;
+        up.addEventListener('click', () => moveTiebreaker(i, -1));
+
+        const down = document.createElement('button');
+        down.textContent = '⬇️';
+        down.className = 'iconButton';
+        down.disabled = i === rankingRules.tiebreakers.length - 1;
+        down.addEventListener('click', () => moveTiebreaker(i, 1));
+
+        li.append(up, down);
         tiebreakerList.append(li);
-    }
+    });
 }
+
 
 function formatTime(time) {
     if (!time) return '';
@@ -698,3 +723,16 @@ editMatchForm.addEventListener('submit', async (event) => {
 
 editMatchCancel.addEventListener('click', () => editMatchDialog.close());
 
+saveRulesButton.addEventListener('click', async () => {
+    const { error } = await supabase
+        .from('tournaments')
+        .update({ standings_rules: { ranking: rankingRules } })
+        .eq('id', tournamentId);
+
+    if (error) {
+        rulesMessage.textContent = friendlyError(error);
+        return;
+    }
+    rulesMessage.textContent = 'Rules saved.';
+    await loadMatches(tournamentId);
+});

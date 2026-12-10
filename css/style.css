@@ -361,4 +361,9 @@ button.iconButton {
     padding: 4px;
     font-size: 1.2em;
     line-height: 1;
+    
+    &:disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
 }
