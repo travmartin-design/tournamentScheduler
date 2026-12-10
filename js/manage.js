@@ -63,7 +63,7 @@ const poolStandingsContainer = document.querySelector('#poolStandingsContainer')
 
 let rankingRules = undefined;
 
-const tiebreakerList = document.getElementById('tiebreakerList');
+const tiebreakerList = document.querySelector('#tiebreakerList');
 
 const TIEBREAKER_LABELS = {
     setsWon: 'Sets won',
@@ -73,6 +73,15 @@ const TIEBREAKER_LABELS = {
 };
 
 // 3. Functions
+
+function renderRules() {
+    tiebreakerList.replaceChildren();
+    for (const name of rankingRules.tiebreakers) {
+        const li = document.createElement('li');
+        li.textContent = TIEBREAKER_LABELS[name] ?? name;
+        tiebreakerList.append(li);
+    }
+}
 
 function formatTime(time) {
     if (!time) return '';
@@ -379,6 +388,7 @@ async function loadTournamentHeader() {
         return;
     }
     rankingRules = data.standings_rules?.ranking;
+    renderRules();
     manageTitle.textContent = data.date + ' – ' + data.cohorts.name + ' @ ' + data.locations.name;
     publicLink.href = 'tournament.html?id=' + data.public_id;
 }
