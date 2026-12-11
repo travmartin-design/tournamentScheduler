@@ -3,6 +3,7 @@
 import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
 import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
+import { assignPlayoffBrackets } from './playoffs.js';
 
 // 2. Page elements
 
@@ -297,6 +298,12 @@ async function loadMatches(tournamentId) {
     }
 
     const rows = computeStandings(data, rankingRules);
+
+    if (standingsRules.playoffs) {
+        const { brackets, leftovers } = assignPlayoffBrackets(rows, standingsRules.playoffs);
+        for (const b of brackets) console.log(b.name + ':', b.teams.map(t => t.name).join(', '));
+        console.log('Leftovers:', leftovers.map(t => t.name).join(', '));
+    }
     renderStandings(rows, standingsBody);
     renderPoolStandings(rows, poolStandingsContainer);
 }
