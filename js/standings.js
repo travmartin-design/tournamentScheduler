@@ -60,7 +60,8 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
     }
 
     function compareHeadToHead(a, b) {
-        const tiedTeams = rows.filter(r => r.pool === a.pool && r.setsWon === a.setsWon).length;
+        const above = rules.tiebreakers.slice(0, rules.tiebreakers.indexOf('headToHead'));
+        const tiedTeams = rows.filter(r =>r.pool === a.pool && above.every(name => comparators[name](a, r) === 0)).length;
         if (tiedTeams !== 2) return 0;
         const winner = headToHead[headToHeadPairKey(a.id, b.id)];
         if (winner === a.id) return -1;
