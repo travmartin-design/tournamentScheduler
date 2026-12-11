@@ -17,7 +17,9 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
         return tally[id];
     }
 
-    for (const m of matches) {
+
+
+    for (const m of matches) { // This loop loads each match's data set and point data into tally
         if (m.stage !== 'pool' || !m.home || !m.away) continue;
 
         const home = getTeam(m.home_team_id, m.home.name, m.pools?.name ?? '');
@@ -49,6 +51,7 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
     }
 
     const rows = Object.values(tally);
+
     for (const r of rows) {
         const setsPlayed = r.setsWon + r.setsLost;
         r.setRatio = setsPlayed === 0 ? null : r.setsWon / setsPlayed;
