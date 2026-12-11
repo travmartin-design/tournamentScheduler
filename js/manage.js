@@ -60,6 +60,7 @@ let currentMatch = null;
 const poolStandingsContainer = document.querySelector('#poolStandingsContainer');
 
 let rankingRules = undefined;
+let standingsRules = {};
 
 const tiebreakerList = document.querySelector('#tiebreakerList');
 
@@ -412,7 +413,9 @@ async function loadTournamentHeader() {
         console.error(error);
         return;
     }
-    rankingRules = data.standings_rules?.ranking;
+
+    standingsRules = data.standings_rules ?? {};
+    rankingRules = standingsRules.ranking;
     renderRules();
     manageTitle.textContent = data.date + ' – ' + data.cohorts.name + ' @ ' + data.locations.name;
     publicLink.href = 'tournament.html?id=' + data.public_id;
@@ -726,7 +729,7 @@ editMatchCancel.addEventListener('click', () => editMatchDialog.close());
 saveRulesButton.addEventListener('click', async () => {
     const { error } = await supabase
         .from('tournaments')
-        .update({ standings_rules: { ranking: rankingRules } })
+        .update({ standings_rules: standingsRules })
         .eq('id', tournamentId);
 
     if (error) {
