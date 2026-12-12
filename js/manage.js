@@ -75,6 +75,8 @@ const TIEBREAKER_LABELS = {
 const saveRulesButton = document.querySelector('#saveRulesButton');
 const rulesMessage = document.querySelector('#rulesMessage');
 
+const playoffsContainer = document.querySelector('#playoffsContainer');
+
 // 3. Functions
 
 function moveTiebreaker(index, direction) {

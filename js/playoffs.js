@@ -37,3 +37,4 @@ export function buildMatchups(teams, matchupRules = {}) {
 
     return matchups;
 }
+
