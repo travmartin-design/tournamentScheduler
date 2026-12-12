@@ -28,6 +28,7 @@ const addLocationMessage = document.querySelector('#addLocationMessage');
 
 const tournamentsTableBody = document.querySelector('#tournamentsTableBody')
 const addTournamentForm = document.querySelector('#addTournamentForm');
+const addTournamentKind = document.querySelector('#addTournamentKind');
 const addTournamentSeason = document.querySelector('#addTournamentSeason');
 const addTournamentDate = document.querySelector('#addTournamentDate');
 const addTournamentCohort = document.querySelector('#addTournamentCohort');
@@ -343,6 +344,7 @@ if (!session) {
     await loadLocations();
     await loadTournaments();
     await loadTeams();
+    document.body.classList.remove('loading');
     showTab('tabTournaments');
 }
 

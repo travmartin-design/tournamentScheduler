@@ -26,6 +26,15 @@ body {
     height: 100vh;
     display: flex;
     flex-direction: column;
+    & #loadingMessage {
+        display: none;
+        padding: 20px;
+    }
+
+    &.loading {
+        & main {display: none;}
+        & #loadingMessage { display: block; }
+    }
 }
 
 h1 {

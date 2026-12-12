@@ -10,7 +10,7 @@
 
 </head>
 
-<body>
+<body class="loading">
 
     <header class="topbar">
         <h1>Maverick Volleyball Tournament Scheduler - Admin</h1>
@@ -22,6 +22,8 @@
             </div>
         </details>
     </header>
+
+    <p id="loadingMessage">Loading...</p>
 
     <main>
 
@@ -104,6 +106,12 @@
             <details>
                 <summary>Add tournament</summary>
                 <form id="addTournamentForm" class="gridForm">
+                    <label>Type
+                        <select id="addTournamentKind">
+                            <option value="tournament">Tournament</option>
+                            <option value="season">Season</option>
+                        </select>
+                    </label>
                     <label>Season <select id="addTournamentSeason" required></select></label>
                     <label>Date <input id="addTournamentDate" type="date" required></label>
                     <label>Cohort <select id="addTournamentCohort" required></select></label>
