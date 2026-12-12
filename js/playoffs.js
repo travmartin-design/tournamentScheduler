@@ -21,3 +21,14 @@ export function assignPlayoffBrackets(rows, playoffRules) {
     const leftovers = rows.filter(r => !taken.has(r.id));
     return { brackets, leftovers };
 }
+
+export function buildMatchups(teams) {
+    const matchups = [];
+    const teamCount = teams.length;
+
+    for (let i = 0; i < teamCount/2; i++) {
+        matchups.push([teams[i], teams[teamCount - 1 - i]]);
+    }
+
+    return matchups;
+}
