@@ -15,18 +15,23 @@ export function assignPlayoffBrackets(rows, playoffRules) {
             }
         }
 
-        brackets.push({ name: bracketRule.name, teams });
+        brackets.push({ name: bracketRule.name, teams, matchupRules: bracketRule.matchups ?? {} });
     }
 
     const leftovers = rows.filter(r => !taken.has(r.id));
     return { brackets, leftovers };
 }
 
-export function buildMatchups(teams) {
-    const matchups = [];
+export function buildMatchups(teams, matchupRules = {}) {
     const teamCount = teams.length;
 
-    for (let i = 0; i < teamCount/2; i++) {
+    if (matchupRules.avoidSamePool && teamCount === 4 && teams[0].pool === teams[3].pool){
+        return [[teams[0],teams[2]], [teams[1], teams[3]]];
+    }
+
+    const matchups = [];
+
+    for (let i = 0; i < Math.floor(teamCount/2); i++) {
         matchups.push([teams[i], teams[teamCount - 1 - i]]);
     }
 

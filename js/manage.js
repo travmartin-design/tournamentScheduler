@@ -303,9 +303,10 @@ async function loadMatches(tournamentId) {
         const { brackets, leftovers } = assignPlayoffBrackets(rows, standingsRules.playoffs);
         for (const b of brackets) {
             console.log(b.name + ':', b.teams.map(t => t.name).join(', '));
-            for (const [a, c] of buildMatchups(b.teams)) console.log('  ', a.name, 'vs', c.name);
+            for (const [a, c] of buildMatchups(b.teams, b.matchupRules)) console.log('  ', a.name, 'vs', c.name);
         }
         console.log('Leftovers:', leftovers.map(t => t.name).join(', '));
+
     }
     renderStandings(rows, standingsBody);
     renderPoolStandings(rows, poolStandingsContainer);
