@@ -262,6 +262,7 @@ async function loadTournaments() {
         const manageLink = document.createElement('a');
         manageLink.href = 'manage.html?id=' + tournament.id;
         manageLink.textContent = 'Manage';
+        manageLink.target = '_blank';
 
         linksCell.append(manageLink, ' | ', viewLink);
         tableRow.append(linksCell);
