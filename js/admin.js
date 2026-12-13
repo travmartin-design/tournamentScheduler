@@ -321,7 +321,7 @@ async function loadTournaments() {
             editTournamentLocation.value = tournament.location_id ?? '';
             editTournamentStartTime.value = tournament.start_time.slice(0, 5);
             editTournamentEndTime.value = tournament.end_time.slice(0, 5);
-
+            editTournamentDate.disabled = tournament.kind === 'season';
             editTournamentDialog.showModal();
         });
 
@@ -583,7 +583,7 @@ editTournamentForm.addEventListener('submit', async (event) => {
     const tournamentKind = editTournamentKind.value;
     const tournamentMaxSets = Number(editTournamentMaxSets.value);
     const tournamentSeason = Number(editTournamentSeason.value);
-    const tournamentDate = editTournamentDate.value || null;
+    const tournamentDate = tournamentKind === 'season' ? null : (editTournamentDate.value || null);
     const tournamentCohort = Number(editTournamentCohort.value);
     const tournamentLocation = editTournamentLocation.value ? Number(editTournamentLocation.value) : null;
     const tournamentStartTime = editTournamentStartTime.value;
@@ -616,6 +616,12 @@ editTournamentForm.addEventListener('submit', async (event) => {
 });
 
 editTournamentCancel.addEventListener('click', () => editTournamentDialog.close());
+
+editTournamentKind.addEventListener('change', () => {
+    const isSeason = editTournamentKind.value === 'season';
+    editTournamentDate.disabled = isSeason;
+    if (isSeason) editTournamentDate.value = '';
+});
 
 addTournamentKind.addEventListener('change', () => {
     const isSeason = addTournamentKind.value === 'season';
