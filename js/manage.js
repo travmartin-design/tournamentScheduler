@@ -4,6 +4,7 @@ import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
 import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
 import { assignPlayoffBrackets, buildMatchups, renderPlayoffs } from './playoffs.js';
+import { formatDate, formatTime } from './format.js';
 
 // 2. Page elements
 
@@ -114,14 +115,6 @@ function renderRules() {
     });
 }
 
-function formatTime(time) {
-    if (!time) return '';
-    const [hours, minutes] = time.split(':').map(Number);
-    const date = new Date();
-    date.setHours(hours, minutes);
-    return date.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
-}
-
 function showTab(sectionId) {
     for (const section of tabSections) {
         section.hidden = section.id !== sectionId;
@@ -221,7 +214,7 @@ async function loadMatches(tournamentId) {
 
         const dateCell = document.createElement('td');
         dateCell.className = 'seasonOnly';
-        dateCell.textContent = match.match_date ?? '';
+        dateCell.textContent = formatDate(match.match_date ?? '');
         tableRow.append(dateCell);
 
         const timeCell = document.createElement('td');

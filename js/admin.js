@@ -2,6 +2,7 @@
 
 import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
+import { formatDate, formatTime } from './format.js';
 
 // 2. Page elements
 
@@ -82,15 +83,6 @@ let currentTournament = null;
 
 
 // 3. Functions
-
-function formatTime(time) {
-    if (!time) return '';
-    const [hours, minutes] = time.split(':').map(Number);
-    const date = new Date();
-    date.setHours(hours, minutes);
-    return date.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
-}
-
 
 async function loadTeams() {
     const { data, error } = await supabase.from('teams').select('*, seasons(name), cohorts(name, sort_order)').order('name');
@@ -255,7 +247,7 @@ async function loadTournaments() {
         tableRow.append(kindCell);
 
         const dateCell = document.createElement('td');
-        dateCell.textContent = tournament.date;
+        dateCell.textContent = formatDate(tournament.date);
         tableRow.append(dateCell);
 
         const cohortCell = document.createElement('td');
@@ -267,11 +259,11 @@ async function loadTournaments() {
         tableRow.append(locationCell);
 
         const startTimeCell = document.createElement('td');
-        startTimeCell.textContent = tournament.start_time.slice(0, 5);
+        startTimeCell.textContent = formatTime(tournament.start_time);
         tableRow.append(startTimeCell);
 
         const endTimeCell = document.createElement('td');
-        endTimeCell.textContent = tournament.end_time.slice(0, 5);
+        endTimeCell.textContent = formatTime(tournament.end_time);
         tableRow.append(endTimeCell);
 
         const linksCell = document.createElement('td');

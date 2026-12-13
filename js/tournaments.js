@@ -2,6 +2,7 @@
 
 import { supabase } from './supabaseClient.js';
 import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
+import { formatDate, formatTime } from './format.js';
 
 
 // 2. Reading the link + page elements
@@ -30,14 +31,6 @@ let rankingRules = undefined;
 
 // 3. Functions
 
-function formatTime(time) {
-    if (!time) return '';
-    const [hours, minutes] = time.split(':').map(Number);
-    const date = new Date();
-    date.setHours(hours, minutes);
-    return date.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
-}
-
 async function loadMatches(tournamentId) {
     const { data, error } = await supabase
         .from('matches')
@@ -59,7 +52,7 @@ async function loadMatches(tournamentId) {
 
         const dateCell = document.createElement('td');
         dateCell.className = 'seasonOnly';
-        dateCell.textContent = m.match_date ?? '';
+        dateCell.textContent = formatDate(m.match_date ?? '');
         tableRow.append(dateCell);
         
         const timeCell = document.createElement('td');
