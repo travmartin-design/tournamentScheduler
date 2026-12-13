@@ -123,7 +123,7 @@ if (session) {
 
 const { data, error } = await supabase
     .from('tournaments')
-    .select('*, cohorts(name), locations(name, address, city, map)')
+    .select('*, seasons(name), cohorts(name), locations(name, address, city, map)')
     .eq('public_id', publicId)
     .single();
 
@@ -136,13 +136,20 @@ if (error) {
 
     showTab('schedule');
 
-    const date = new Date(data.date + 'T00:00');
-    tournamentTitle.textContent = 'Maverick RTC Invitational – ' + data.cohorts.name;
-    tournamentDate.textContent = '📅 ' + date.toLocaleDateString('en-CA', {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-    });
+    if (data.kind === 'season') {
+        tournamentTitle.textContent = data.seasons.name + ' Season – ' + data.cohorts.name;
+        tournamentDate.hidden = true;
+        tournamentTime.hidden = true;
+    } else {
 
-    tournamentTime.textContent = '🕗 ' + formatTime(data.start_time) + ' – ' + formatTime(data.end_time);
+        const date = new Date(data.date + 'T00:00');
+        tournamentTitle.textContent = 'Maverick RTC Invitational – ' + data.cohorts.name;
+        tournamentDate.textContent = '📅 ' + date.toLocaleDateString('en-CA', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+
+        tournamentTime.textContent = '🕗 ' + formatTime(data.start_time) + ' – ' + formatTime(data.end_time);
+    }
 
     if (data.locations) {
         tournamentLocation.textContent = '📍 ' + data.locations.name + ', ' + data.locations.address + ', ' + data.locations.city;
