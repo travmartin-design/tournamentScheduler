@@ -64,6 +64,7 @@ const poolStandingsContainer = document.querySelector('#poolStandingsContainer')
 
 let rankingRules = undefined;
 let standingsRules = {};
+let maxSets = 3;
 
 const tiebreakerList = document.querySelector('#tiebreakerList');
 
@@ -223,7 +224,7 @@ async function loadMatches(tournamentId) {
         dateCell.className = 'seasonOnly';
         dateCell.textContent = match.match_date ?? '';
         tableRow.append(dateCell);
-        
+
         const timeCell = document.createElement('td');
         timeCell.textContent = formatTime(match.start_time);
         tableRow.append(timeCell);
@@ -286,6 +287,11 @@ async function loadMatches(tournamentId) {
                 scoreForm.elements['h' + set.set_number].value = set.points_home;
                 scoreForm.elements['a' + set.set_number].value = set.points_away;
             }
+
+            for (let n = 1; n <= 5; n++) {
+                scoreForm.elements['h' + n].closest('tr').hidden = n > maxSets;
+            }
+
             scoreDialog.showModal();
         });
 
@@ -424,7 +430,7 @@ async function loadTournamentData() {
 }
 
 async function loadTournamentHeader() {
-    const { data, error } = await supabase.from('tournaments').select('kind, date, public_id, standings_rules, cohorts(name), locations(name)').eq('id', tournamentId).single();
+    const { data, error } = await supabase.from('tournaments').select('kind, max_sets, date, public_id, standings_rules, cohorts(name), locations(name)').eq('id', tournamentId).single();
     if (error) {
         manageTitle.textContent = 'Tournament not found.';
         console.error(error);
@@ -434,6 +440,7 @@ async function loadTournamentHeader() {
     document.body.classList.toggle('season', data.kind === 'season');
     standingsRules = data.standings_rules ?? {};
     rankingRules = standingsRules.ranking;
+    maxSets = data.max_sets;
     renderRules();
     manageTitle.textContent = data.date + ' – ' + data.cohorts.name + ' @ ' + data.locations.name;
     publicLink.href = 'tournament.html?id=' + data.public_id;
@@ -617,7 +624,7 @@ scoreForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const sets = [];
 
-    for (let n = 1; n <= 3; n++) {
+    for (let n = 1; n <= maxSets; n++) {
         const h = scoreForm.elements['h' + n].value;
         const a = scoreForm.elements['a' + n].value;
         if (h === '' && a === '') {

@@ -29,6 +29,7 @@ const addLocationMessage = document.querySelector('#addLocationMessage');
 const tournamentsTableBody = document.querySelector('#tournamentsTableBody')
 const addTournamentForm = document.querySelector('#addTournamentForm');
 const addTournamentKind = document.querySelector('#addTournamentKind');
+const addTournamentMaxSets = document.querySelector('#addTournamentMaxSets');
 const addTournamentSeason = document.querySelector('#addTournamentSeason');
 const addTournamentDate = document.querySelector('#addTournamentDate');
 const addTournamentCohort = document.querySelector('#addTournamentCohort');
@@ -426,6 +427,7 @@ addLocationForm.addEventListener('submit', async (event) => {
 addTournamentForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const tournamentKind = addTournamentKind.value;
+    const tournamentMaxSets = Number(addTournamentMaxSets.value);
     const tournamentSeason = Number(addTournamentSeason.value);
     const tournamentDate = addTournamentDate.value;
     const tournamentCohort = Number(addTournamentCohort.value);
@@ -440,6 +442,7 @@ addTournamentForm.addEventListener('submit', async (event) => {
 
     const { error } = await supabase.from('tournaments').insert({
         kind: tournamentKind,
+        max_sets: tournamentMaxSets,
         season_id: tournamentSeason,
         date: tournamentDate,
         cohort_id: tournamentCohort,
