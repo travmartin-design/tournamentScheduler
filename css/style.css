@@ -233,20 +233,6 @@ summary {
 #tournamentMatches,
 #standingsTable {
     width: auto;
-
-    @media (max-width: 600px) {
-        table-layout: auto;
-        font-size: 0.85em;
-
-        & th:nth-child(2) {
-            width: auto;
-        }
-
-        & th,
-        & td {
-            padding: 6px 4px;
-        }
-    }
 }
 
 #standingsTable tr> :nth-child(n+3) {
@@ -270,6 +256,20 @@ summary {
 
     & tr> :nth-child(n+3) {
         text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        table-layout: auto;
+        font-size: 0.85em;
+
+        & th:nth-child(2) {
+            width: auto;
+        }
+
+        & th,
+        & td {
+            padding: 6px 4px;
+        }
     }
 }
 
