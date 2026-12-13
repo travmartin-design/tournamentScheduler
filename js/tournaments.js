@@ -43,6 +43,7 @@ async function loadMatches(tournamentId) {
         .from('matches')
         .select('*, home:teams!home_team_id(name), away:teams!away_team_id(name), sets(set_number, points_home, points_away), pools(name)')
         .eq('tournament_id', tournamentId)
+        .order('match_date')
         .order('start_time')
         .order('court');
 
@@ -56,6 +57,11 @@ async function loadMatches(tournamentId) {
     for (const m of data) {
         const tableRow = document.createElement('tr');
 
+        const dateCell = document.createElement('td');
+        dateCell.className = 'seasonOnly';
+        dateCell.textContent = m.match_date ?? '';
+        tableRow.append(dateCell);
+        
         const timeCell = document.createElement('td');
         timeCell.textContent = m.start_time ? formatTime(m.start_time) : '';
         tableRow.append(timeCell);
@@ -142,6 +148,7 @@ if (error) {
         tournamentTitle.textContent = data.seasons.name + ' Season – ' + data.cohorts.name;
         tournamentDate.hidden = true;
         tournamentTime.hidden = true;
+        document.body.classList.toggle('season', data.kind === 'season');
     } else {
 
         const date = new Date(data.date + 'T00:00');
