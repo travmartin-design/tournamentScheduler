@@ -229,10 +229,12 @@ async function loadMatches(tournamentId) {
         tableRow.append(timeCell);
 
         const courtCell = document.createElement('td');
+        courtCell.className = 'center';
         courtCell.textContent = match.court ?? '';
         tableRow.append(courtCell);
 
         const poolCell = document.createElement('td');
+        poolCell.className = 'center';
         poolCell.textContent = match.pools?.name ?? '';
         tableRow.append(poolCell);
 
