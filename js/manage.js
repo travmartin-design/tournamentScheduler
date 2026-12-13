@@ -114,7 +114,6 @@ function renderRules() {
     });
 }
 
-
 function formatTime(time) {
     if (!time) return '';
     const [hours, minutes] = time.split(':').map(Number);
@@ -442,8 +441,8 @@ async function loadTournamentHeader() {
     rankingRules = standingsRules.ranking;
     maxSets = data.max_sets;
     renderRules();
-    manageTitle.textContent = data.date + ' – ' + data.cohorts.name + ' @ ' + data.locations.name;
-    publicLink.href = 'tournament.html?id=' + data.public_id;
+    const place = data.locations?.name;
+    manageTitle.textContent = (data.date ?? 'Season') + ' – ' + data.cohorts.name + (place ? ' @ ' + place : '');    publicLink.href = 'tournament.html?id=' + data.public_id;
 }
 
 async function loadPools(tournamentId) {

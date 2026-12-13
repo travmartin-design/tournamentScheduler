@@ -144,10 +144,14 @@ if (error) {
 
     tournamentTime.textContent = '🕗 ' + formatTime(data.start_time) + ' – ' + formatTime(data.end_time);
 
-    tournamentLocation.textContent = '📍 ' + data.locations.name + ', ' + data.locations.address + ', ' + data.locations.city;
-    tournamentLocation.href = data.locations.map;
-    
-   
+    if (data.locations) {
+        tournamentLocation.textContent = '📍 ' + data.locations.name + ', ' + data.locations.address + ', ' + data.locations.city;
+        tournamentLocation.href = data.locations.map;
+    } else {
+        tournamentLocation.hidden = true;
+    }
+
+
     await loadMatches(data.id);
     supabase.channel('tournament-updates')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'sets' }, () => loadMatches(data.id))

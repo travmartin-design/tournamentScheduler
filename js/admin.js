@@ -248,7 +248,7 @@ async function loadTournaments() {
         tableRow.append(cohortCell);
 
         const locationCell = document.createElement('td');
-        locationCell.textContent = tournament.locations.name;
+        locationCell.textContent = tournament.locations?.name ?? '';
         tableRow.append(locationCell);
 
         const startTimeCell = document.createElement('td');
