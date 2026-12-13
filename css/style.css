@@ -1,4 +1,6 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -7,7 +9,7 @@
 }
 
 main {
-    
+
     margin: 0 auto;
     padding: 0 12px;
     flex: 1;
@@ -16,7 +18,7 @@ main {
     flex-direction: column;
     width: 100%;
 
-    & > section:not([hidden]) {
+    &>section:not([hidden]) {
         flex: 1;
         min-height: 0;
         display: flex;
@@ -30,14 +32,20 @@ body {
     height: 100vh;
     display: flex;
     flex-direction: column;
+
     & #loadingMessage {
         display: none;
         padding: 20px;
     }
 
     &.loading {
-        & main {display: none;}
-        & #loadingMessage { display: block; }
+        & main {
+            display: none;
+        }
+
+        & #loadingMessage {
+            display: block;
+        }
     }
 
     &:not(.season) .seasonOnly {
@@ -225,6 +233,20 @@ summary {
 #tournamentMatches,
 #standingsTable {
     width: auto;
+
+    @media (max-width: 600px) {
+        table-layout: auto;
+        font-size: 0.85em;
+
+        & th:nth-child(2) {
+            width: auto;
+        }
+
+        & th,
+        & td {
+            padding: 6px 4px;
+        }
+    }
 }
 
 #standingsTable tr> :nth-child(n+3) {
@@ -233,12 +255,20 @@ summary {
 
 .standingsTable {
     table-layout: fixed;
-    & th:nth-child(1) { width: 40px; }
-    & th:nth-child(2) { width: 200px; }
+
+    & th:nth-child(1) {
+        width: 40px;
+    }
+
+    & th:nth-child(2) {
+        width: 200px;
+    }
+
     & th {
         font-weight: 500;
     }
-    & tr > :nth-child(n+3) {
+
+    & tr> :nth-child(n+3) {
         text-align: center;
     }
 }
@@ -358,9 +388,11 @@ summary {
     flex: 1;
     min-height: 0;
     overflow: auto;
+
     & table {
         margin-top: 0;
     }
+
     & th {
         position: sticky;
         top: 0;
@@ -372,12 +404,13 @@ summary {
     align-items: baseline;
     gap: 16px;
 }
+
 button.iconButton {
     background: none;
     padding: 4px;
     font-size: 1.2em;
     line-height: 1;
-    
+
     &:disabled {
         opacity: 0.3;
         cursor: default;
