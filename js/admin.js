@@ -63,7 +63,21 @@ const editTeamAdministrator = document.querySelector('#editTeamAdministrator');
 const editTeamMessage = document.querySelector('#editTeamMessage');
 const editTeamCancel = document.querySelector('#editTeamCancel');
 
+const editTournamentDialog = document.querySelector('#editTournamentDialog');
+const editTournamentForm = document.querySelector('#editTournamentForm');
+const editTournamentKind = document.querySelector('#editTournamentKind');
+const editTournamentMaxSets = document.querySelector('#editTournamentMaxSets');
+const editTournamentSeason = document.querySelector('#editTournamentSeason');
+const editTournamentDate = document.querySelector('#editTournamentDate');
+const editTournamentCohort = document.querySelector('#editTournamentCohort');
+const editTournamentLocation = document.querySelector('#editTournamentLocation');
+const editTournamentStartTime = document.querySelector('#editTournamentStartTime');
+const editTournamentEndTime = document.querySelector('#editTournamentEndTime');
+const editTournamentMessage = document.querySelector('#editTournamentMessage');
+const editTournamentCancel = document.querySelector('#editTournamentCancel');
+
 let currentTeam = null;
+let currentTournament = null;
 
 
 // 3. Functions
@@ -273,11 +287,21 @@ async function loadTournaments() {
         linksCell.append(manageLink, ' | ', viewLink);
         tableRow.append(linksCell);
 
-        const deleteCell = document.createElement('td');
+        const actionsCell = document.createElement('td');
+
         const deleteButton = document.createElement('button');
-        deleteButton.textContent = "Delete";
-        deleteCell.append(deleteButton);
-        tableRow.append(deleteCell);
+        deleteButton.className = 'iconButton';
+        deleteButton.textContent = "🗑️";
+        deleteButton.title = 'Delete tournament';
+
+
+        const editButton = document.createElement('button');
+        editButton.className = 'iconButton';
+        editButton.textContent = '✏️';
+        editButton.title = 'Edit tournament';
+
+        actionsCell.append(editButton, deleteButton);
+        tableRow.append(actionsCell);
 
         deleteButton.addEventListener('click', async () => {
             if (!confirm('Delete ' + tournament.id + '?')) return;
@@ -289,6 +313,23 @@ async function loadTournaments() {
                 await loadTournaments();
                 addTournamentMessage.textContent = "Tournament deleted.";
             }
+        });
+
+        editButton.addEventListener('click', () => {
+
+            currentTournament = tournament;
+            editTournamentMessage.textContent = '';
+
+            editTournamentKind.value = tournament.kind;
+            editTournamentMaxSets.value = tournament.max_sets;
+            editTournamentSeason.value = tournament.season_id;
+            editTournamentDate.value = tournament.date ?? '';
+            editTournamentCohort.value = tournament.cohort_id;
+            editTournamentLocation.value = tournament.location_id ?? '';
+            editTournamentStartTime.value = tournament.start_time.slice(0, 5);
+            editTournamentEndTime.value = tournament.end_time.slice(0, 5);
+
+            editTournamentDialog.showModal();
         });
 
         tournamentsTableBody.append(tableRow);
@@ -345,6 +386,9 @@ if (!session) {
     await fillSelect(addTeamCohort, 'cohorts');
     await fillSelect(editTeamSeason, 'seasons');
     await fillSelect(editTeamCohort, 'cohorts');
+    await fillSelect(editTournamentSeason, 'seasons');
+    await fillSelect(editTournamentCohort, 'cohorts');
+    await fillSelect(editTournamentLocation, 'locations');
     await loadSeasons();
     await loadLocations();
     await loadTournaments();
@@ -537,3 +581,44 @@ editTeamForm.addEventListener('submit', async (event) => {
 });
 
 editTeamCancel.addEventListener('click', () => editTeamDialog.close());
+
+editTournamentForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    editTournamentMessage.textContent = '';
+
+    const tournamentKind = editTournamentKind.value;
+    const tournamentMaxSets = Number(editTournamentMaxSets.value);
+    const tournamentSeason = Number(editTournamentSeason.value);
+    const tournamentDate = editTournamentDate.value || null;
+    const tournamentCohort = Number(editTournamentCohort.value);
+    const tournamentLocation = editTournamentLocation.value ? Number(editTournamentLocation.value) : null;
+    const tournamentStartTime = editTournamentStartTime.value;
+    const tournamentEndTime = editTournamentEndTime.value;
+
+    if (tournamentEndTime <= tournamentStartTime) {
+        editTournamentMessage.textContent = 'End time must be later than start time.';
+        return;
+    }
+
+    const { error } = await supabase.from('tournaments').update({
+        kind: tournamentKind,
+        max_sets: tournamentMaxSets,
+        season_id: tournamentSeason,
+        date: tournamentDate,
+        cohort_id: tournamentCohort,
+        location_id: tournamentLocation,
+        start_time: tournamentStartTime,
+        end_time: tournamentEndTime,
+    }).eq('id', currentTournament.id);
+
+    if (error) {
+        editTournamentMessage.textContent = friendlyError(error);
+        console.error(error);
+        return;
+    }
+
+    editTournamentDialog.close();
+    await loadTournaments();
+});
+
+editTournamentCancel.addEventListener('click', () => editTournamentDialog.close());

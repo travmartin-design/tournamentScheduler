@@ -112,7 +112,8 @@
                             <option value="season">Season</option>
                         </select>
                     </label>
-                    <label>Sets per match <input id="addTournamentMaxSets" type="number" min="1" max="5" value="3" required></label>
+                    <label>Sets per match <input id="addTournamentMaxSets" type="number" min="1" max="5" value="3"
+                            required></label>
                     <label>Season <select id="addTournamentSeason" required></select></label>
                     <label>Date <input id="addTournamentDate" type="date" required></label>
                     <label>Cohort <select id="addTournamentCohort" required></select></label>
@@ -193,6 +194,29 @@
                 <div class="dialogButtons">
                     <button type="submit">Save</button>
                     <button type="button" id="editTeamCancel" class="secondary">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="editTournamentDialog">
+            <form id="editTournamentForm" class="gridForm">
+                <label>Type
+                    <select id="editTournamentKind">
+                        <option value="tournament">Tournament</option>
+                        <option value="season">Season</option>
+                    </select>
+                </label>
+                <label>Sets per match <input id="editTournamentMaxSets" type="number" min="1" max="5" required></label>
+                <label>Season <select id="editTournamentSeason" required></select></label>
+                <label>Date <input id="editTournamentDate" type="date"></label>
+                <label>Cohort <select id="editTournamentCohort" required></select></label>
+                <label>Location <select id="editTournamentLocation"></select></label>
+                <label>Start Time <input id="editTournamentStartTime" type="time" required></label>
+                <label>End Time <input id="editTournamentEndTime" type="time" required></label>
+                <p id="editTournamentMessage"></p>
+                <div class="dialogButtons">
+                    <button type="submit">Save</button>
+                    <button type="button" id="editTournamentCancel" class="secondary">Cancel</button>
                 </div>
             </form>
         </dialog>
