@@ -81,6 +81,7 @@
             <details>
                 <summary>Add match</summary>
                 <form id="addMatchForm" class="gridForm">
+                    <label class="seasonOnly">Date <input id="addMatchDate" type="date"></label>
                     <label>Time <input id="addMatchTime" type="time" required></label>
                     <label>Court <input id="addMatchCourt" required type="number" min="1"></label>
                     <label>Home <select id="addMatchHome"></select></label>
@@ -100,6 +101,7 @@
             <div class="tableScroll">
                 <table id="matchesTable">
                     <colgroup>
+                        <col class="seasonOnly" style="width: 110px"> <!-- Date -->
                         <col style="width: 120px"> <!-- Time -->
                         <col style="width: 100px"> <!-- Court -->
                         <col style="width: 100px"> <!-- Pool -->
@@ -112,6 +114,7 @@
                     </colgroup>
                     <thead>
                         <tr>
+                            <th class="seasonOnly">Date</th>
                             <th>Time</th>
                             <th>Court</th>
                             <th>Pool</th>
@@ -221,6 +224,7 @@
 
         <dialog id="editMatchDialog">
             <form id="editMatchForm" class="gridForm">
+                <label class="seasonOnly">Date <input id="editMatchDate" type="date"></label>
                 <label>Time <input id="editMatchTime" type="time" required></label>
                 <label>Court <input id="editMatchCourt" type="number" min="1" required></label>
                 <label>Pool <select id="editMatchPool"></select></label>

@@ -234,6 +234,10 @@ async function loadTournaments() {
         seasonCell.textContent = tournament.seasons.name;
         tableRow.append(seasonCell);
 
+        const kindCell = document.createElement('td');
+        kindCell.textContent = tournament.kind === 'season' ? 'Season' : 'Tournament';
+        tableRow.append(kindCell);
+
         const dateCell = document.createElement('td');
         dateCell.textContent = tournament.date;
         tableRow.append(dateCell);
@@ -421,6 +425,7 @@ addLocationForm.addEventListener('submit', async (event) => {
 
 addTournamentForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const tournamentKind = addTournamentKind.value;
     const tournamentSeason = Number(addTournamentSeason.value);
     const tournamentDate = addTournamentDate.value;
     const tournamentCohort = Number(addTournamentCohort.value);
@@ -434,6 +439,7 @@ addTournamentForm.addEventListener('submit', async (event) => {
     }
 
     const { error } = await supabase.from('tournaments').insert({
+        kind: tournamentKind,
         season_id: tournamentSeason,
         date: tournamentDate,
         cohort_id: tournamentCohort,

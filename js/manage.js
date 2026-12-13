@@ -17,6 +17,7 @@ const addMatchForm = document.querySelector('#addMatchForm');
 const addMatchHome = document.querySelector('#addMatchHome');
 const addMatchAway = document.querySelector('#addMatchAway');
 const addMatchPool = document.querySelector('#addMatchPool');
+const addMatchDate = document.querySelector('#addMatchDate');
 const addMatchTime = document.querySelector('#addMatchTime');
 const addMatchCourt = document.querySelector('#addMatchCourt');
 const addMatchStage = document.querySelector('#addMatchStage');
@@ -46,6 +47,7 @@ const standingsBody = document.querySelector('#standingsBody');
 
 const editMatchDialog = document.querySelector('#editMatchDialog');
 const editMatchForm = document.querySelector('#editMatchForm');
+const editMatchDate = document.querySelector('#editMatchDate');
 const editMatchTime = document.querySelector('#editMatchTime');
 const editMatchCourt = document.querySelector('#editMatchCourt');
 const editMatchHome = document.querySelector('#editMatchHome');
@@ -202,6 +204,7 @@ async function loadMatches(tournamentId) {
         .from('matches')
         .select('*, home:teams!home_team_id(name), away:teams!away_team_id(name), sets(set_number, points_home, points_away),pools(name)')
         .eq('tournament_id', tournamentId)
+        .order('match_date')
         .order('start_time')
         .order('court');
 
@@ -216,6 +219,11 @@ async function loadMatches(tournamentId) {
     for (const match of data) {
         const tableRow = document.createElement('tr');
 
+        const dateCell = document.createElement('td');
+        dateCell.className = 'seasonOnly';
+        dateCell.textContent = match.match_date ?? '';
+        tableRow.append(dateCell);
+        
         const timeCell = document.createElement('td');
         timeCell.textContent = formatTime(match.start_time);
         tableRow.append(timeCell);
@@ -285,6 +293,7 @@ async function loadMatches(tournamentId) {
             currentMatch = match;
             editMatchMessage.textContent = '';
 
+            editMatchDate.value = currentMatch.match_date ?? '';
             editMatchTime.value = match.start_time;
             editMatchCourt.value = match.court;
             editMatchHome.value = match.home_team_id ?? '';
@@ -415,13 +424,14 @@ async function loadTournamentData() {
 }
 
 async function loadTournamentHeader() {
-    const { data, error } = await supabase.from('tournaments').select('date, public_id, standings_rules, cohorts(name), locations(name)').eq('id', tournamentId).single();
+    const { data, error } = await supabase.from('tournaments').select('kind, date, public_id, standings_rules, cohorts(name), locations(name)').eq('id', tournamentId).single();
     if (error) {
         manageTitle.textContent = 'Tournament not found.';
         console.error(error);
         return;
     }
 
+    document.body.classList.toggle('season', data.kind === 'season');
     standingsRules = data.standings_rules ?? {};
     rankingRules = standingsRules.ranking;
     renderRules();
@@ -559,6 +569,7 @@ logoutButton.addEventListener('click', async () => {
 
 addMatchForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const matchDate = addMatchDate.value || null;
     const startTime = addMatchTime.value;
     const court = Number(addMatchCourt.value);
     const homeId = addMatchHome.value ? Number(addMatchHome.value) : null;
@@ -568,12 +579,13 @@ addMatchForm.addEventListener('submit', async (event) => {
     const note = addMatchNote.value.trim() || null;
 
     if (homeId && awayId && homeId === awayId) {
-        addMatchMessage.textConten = "A team can't play itself.";
+        addMatchMessage.textContent = "A team can't play itself.";
         return;
     }
 
     const { error } = await supabase.from('matches').insert({
         tournament_id: tournamentId,
+        match_date: matchDate,
         start_time: startTime,
         court: court,
         home_team_id: homeId,
@@ -696,6 +708,7 @@ addPoolForm.addEventListener('submit', async (event) => {
 
 editMatchForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const matchDate = editMatchDate.value || null;
     const startTime = editMatchTime.value;
     const court = Number(editMatchCourt.value);
     const homeId = editMatchHome.value ? Number(editMatchHome.value) : null;
@@ -711,6 +724,7 @@ editMatchForm.addEventListener('submit', async (event) => {
 
     const { error } = await supabase
         .from('matches').update({
+            match_date: matchDate,
             start_time: startTime,
             court: court,
             home_team_id: homeId,

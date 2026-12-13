@@ -35,6 +35,10 @@ body {
         & main {display: none;}
         & #loadingMessage { display: block; }
     }
+
+    &:not(.season) .seasonOnly {
+        display: none;
+    }
 }
 
 h1 {
