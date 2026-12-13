@@ -32,6 +32,7 @@ const addTournamentKind = document.querySelector('#addTournamentKind');
 const addTournamentMaxSets = document.querySelector('#addTournamentMaxSets');
 const addTournamentSeason = document.querySelector('#addTournamentSeason');
 const addTournamentDate = document.querySelector('#addTournamentDate');
+const addTournamentDateLabel = document.querySelector('#addTournamentDateLabel');
 const addTournamentCohort = document.querySelector('#addTournamentCohort');
 const addTournamentLocation = document.querySelector('#addTournamentLocation');
 const addTournamentStartTime = document.querySelector('#addTournamentStartTime');
@@ -501,6 +502,7 @@ addTournamentForm.addEventListener('submit', async (event) => {
     } else {
         addTournamentMessage.textContent = "Tournament added.";
         addTournamentForm.reset();
+        addTournamentDate.disabled = false;
         await loadTournaments();
     }
 
@@ -622,3 +624,9 @@ editTournamentForm.addEventListener('submit', async (event) => {
 });
 
 editTournamentCancel.addEventListener('click', () => editTournamentDialog.close());
+
+addTournamentKind.addEventListener('change', () => {
+    const isSeason = addTournamentKind.value === 'season';
+    addTournamentDate.disabled = isSeason;
+    if (isSeason) addTournamentDate.value = '';
+});
