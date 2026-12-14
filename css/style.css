@@ -413,3 +413,61 @@ button.iconButton {
         cursor: default;
     }
 }
+
+#scheduleCards {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .tableScroll:has(#tournamentMatches) {
+        display: none;
+    }
+
+    #scheduleCards {
+        display: block;
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+    }
+}
+
+.matchCard{
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+
+    & .matchMeta{
+        font-size: 0.85em;
+        color: #666;
+        margin-bottom: 6px;
+    }
+
+    & .matchTeam{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2px 0;
+
+        &.winner {
+            font-weight: 600;
+        }
+    }
+
+    & .setScores {
+        display: flex;
+        gap: 4 px;
+
+        & span {
+            width: 28px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    & .matchNote {
+        font-size: 0.85em;
+        color: #666;
+        margin-top: 6px;
+    }
+}
