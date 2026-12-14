@@ -3,6 +3,7 @@
 import { supabase } from './supabaseClient.js';
 import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
 import { formatDate, formatTime } from './format.js';
+import { buildMatchCard } from './cards.js';
 
 
 // 2. Reading the link + page elements
@@ -92,42 +93,8 @@ async function loadMatches(tournamentId) {
         tableRow.append(noteCell);
 
         tournamentBody.append(tableRow);
-
-        const card = document.createElement('div');
-        card.className = 'matchCard';
-
-        const meta = document.createElement('div');
-        meta.className = 'matchMeta';
-
-        const metaParts = [
-            formatDate(m.match_date),
-            formatTime(m.start_time),
-            m.court ? 'Court ' + m.court : '',
-            m.pools?.name ? 'Pool ' + m.pools.name : ''
-        ];
-
-        meta.textContent = metaParts.filter(part => part !== '').join(' · ');
-        card.append(meta);
-
-        const homeScores = sets.map(s => s.points_home);
-        const awayScores = sets.map(s => s.points_away);
-
-        const homeSetsWon = sets.filter(s => s.points_home > s.points_away).length;
-        const awaySetsWon = sets.filter(s => s.points_away > s.points_home).length;
-
-        card.append(
-            buildTeamLine(m.home?.name ?? 'TBD', homeScores, homeSetsWon > awaySetsWon),
-            buildTeamLine(m.away?.name ?? 'TBD', awayScores, awaySetsWon > homeSetsWon)
-        );
-
-        if (m.label) {
-            const note = document.createElement('div');
-            note.className = 'matchNote';
-            note.textContent = m.label;
-            card.append(note);
-        }
-
-        scheduleCards.append(card);
+        
+        scheduleCards.append(buildMatchCard(m));
 
     }
 
@@ -155,29 +122,7 @@ function showTab(tab) {
 
 }
 
-function buildTeamLine(name, scores, isWinner) {
-    const line = document.createElement('div');
-    line.className = 'matchTeam';
-    if (isWinner) line.classList.add('winner');
-    
-    const nameSpan = document.createElement('span');
-    nameSpan.className = 'teamName';
-    nameSpan.textContent = name;
-    line.append(nameSpan);
 
-    const scoresSpan = document.createElement('span');
-    scoresSpan.className = 'setScores';
-
-    for (const score of scores) {
-        const scoreSpan = document.createElement('span');
-        scoreSpan.textContent = score;
-        scoresSpan.append(scoreSpan);
-    }
-
-    line.append(scoresSpan);
-
-    return line;
-}
 
 // 4. What runs when the page loads
 

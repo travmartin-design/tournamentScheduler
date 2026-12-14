@@ -414,16 +414,16 @@ button.iconButton {
     }
 }
 
-#scheduleCards {
+.cardList {
     display: none;
 }
 
 @media (max-width: 600px) {
-    .tableScroll:has(#tournamentMatches) {
+    .tableScroll:has(#tournamentMatches, #matchesTable) {
         display: none;
     }
 
-    #scheduleCards {
+    .cardList {
         display: block;
         flex: 1;
         min-height: 0;

@@ -81,6 +81,8 @@ const rulesMessage = document.querySelector('#rulesMessage');
 
 const playoffsContainer = document.querySelector('#playoffsContainer');
 
+const matchCards = document.querySelector('#matchCards');
+
 // 3. Functions
 
 function moveTiebreaker(index, direction) {
