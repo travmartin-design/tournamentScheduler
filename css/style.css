@@ -53,6 +53,29 @@ body {
     }
 }
 
+dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 20px;
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    & form {
+        background: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0 0 8px 8px;
+    }
+}
+
 h1 {
     background-color: black;
     color: white;
@@ -277,18 +300,6 @@ summary {
 }
 
 #scoreDialog {
-    border: none;
-    border-radius: 8px;
-    padding: 20px;
-
-    &::backdrop {
-        background: rgba(0, 0, 0, 0.5)
-    }
-
-    & form {
-        background: none;
-        padding: 0;
-    }
 
     & table {
         width: 100%;
@@ -325,12 +336,6 @@ summary {
         justify-content: center;
     }
 
-    @media (max-width: 600px) {
-        margin: 0;
-        width: 100%;
-        max-width: 100%;
-        border-radius: 0 0 8px 8px;
-    }
 }
 
 .tabs {
