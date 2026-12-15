@@ -74,6 +74,10 @@ dialog {
         max-width: 100%;
         border-radius: 0 0 8px 8px;
     }
+
+    & h3:focus {
+        outline: none;
+    }
 }
 
 h1 {
@@ -398,6 +402,11 @@ summary {
     }
 
     & label {
+        margin: 0;
+    }
+
+    & h3 {
+        grid-column: 1 / -1;
         margin: 0;
     }
 }
