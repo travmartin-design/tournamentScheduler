@@ -85,6 +85,42 @@ const matchCards = document.querySelector('#matchCards');
 
 // 3. Functions
 
+function openScoreDialog(match) {
+    currentMatch = match;
+    scoreForm.reset();
+    scoreMessage.textContent = "";
+    scoreHomeName.textContent = match.home?.name ?? 'Home';
+    scoreAwayName.textContent = match.away?.name ?? 'Away';
+
+    for (const set of match.sets) {
+        scoreForm.elements['h' + set.set_number].value = set.points_home;
+        scoreForm.elements['a' + set.set_number].value = set.points_away;
+    }
+
+    for (let n = 1; n <= 5; n++) {
+        scoreForm.elements['h' + n].closest('tr').hidden = n > maxSets;
+    }
+
+    scoreDialog.showModal();
+}
+
+function openEditMatchDialog(match) {
+    currentMatch = match;
+    editMatchMessage.textContent = '';
+
+    editMatchDate.value = match.match_date ?? '';
+    editMatchTime.value = match.start_time;
+    editMatchCourt.value = match.court;
+    editMatchHome.value = match.home_team_id ?? '';
+    editMatchAway.value = match.away_team_id ?? '';
+    editMatchStage.value = match.stage;
+    editMatchPool.value = match.pool_id ?? '';
+    editMatchNote.value = match.label ?? '';
+
+    editMatchDialog.showModal();
+}
+
+
 function moveTiebreaker(index, direction) {
     const list = rankingRules.tiebreakers;
     const target = index + direction;          // -1 = up, +1 = down
@@ -272,40 +308,9 @@ async function loadMatches(tournamentId) {
         actionCell.append(scoreButton, editButton);
         tableRow.append(actionCell);
 
-        scoreButton.addEventListener('click', () => {
-            currentMatch = match;
-            scoreForm.reset();
-            scoreMessage.textContent = "";
-            scoreHomeName.textContent = match.home?.name ?? 'Home';
-            scoreAwayName.textContent = match.away?.name ?? 'Away';
+        scoreButton.addEventListener('click', () => openScoreDialog(match));
 
-            for (const set of match.sets) {
-                scoreForm.elements['h' + set.set_number].value = set.points_home;
-                scoreForm.elements['a' + set.set_number].value = set.points_away;
-            }
-
-            for (let n = 1; n <= 5; n++) {
-                scoreForm.elements['h' + n].closest('tr').hidden = n > maxSets;
-            }
-
-            scoreDialog.showModal();
-        });
-
-        editButton.addEventListener('click', () => {
-            currentMatch = match;
-            editMatchMessage.textContent = '';
-
-            editMatchDate.value = currentMatch.match_date ?? '';
-            editMatchTime.value = match.start_time;
-            editMatchCourt.value = match.court;
-            editMatchHome.value = match.home_team_id ?? '';
-            editMatchAway.value = match.away_team_id ?? '';
-            editMatchStage.value = match.stage;
-            editMatchPool.value = match.pool_id ?? '';
-            editMatchNote.value = match.label ?? '';
-
-            editMatchDialog.showModal();
-        });
+        editButton.addEventListener('click', () => openEditMatchDialog(match));
 
         matchesTableBody.append(tableRow);
     }
