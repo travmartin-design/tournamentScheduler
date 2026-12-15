@@ -27,6 +27,7 @@ function buildTeamLine(name, scores, isWinner) {
 export function buildMatchCard(match) {
     const card = document.createElement('div');
     card.className = 'matchCard';
+    if (match.stage === 'playoff') card.classList.add('playoff');
     const sets = [...match.sets].sort((a, b) => a.set_number - b.set_number);
 
     const meta = document.createElement('div');

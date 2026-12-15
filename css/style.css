@@ -507,4 +507,8 @@ button.iconButton {
         margin-top: 6px;
     }
 
+    &.playoff {
+        border-left: 4px solid #cf2e2e;
+    }
+
 }
