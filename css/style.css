@@ -80,6 +80,44 @@ dialog {
     }
 }
 
+form {
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: 15px 0;
+
+    & label {
+        display: block;
+        margin-bottom: 12px;
+        font-weight: bold;
+        font-size: 0.9em;
+    }
+
+    & input,
+    & select,
+    & textarea {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        font-weight: normal;
+
+        @media (max-width: 600px) {
+            font-size: 16px;
+        }
+    }
+
+    & p:empty {
+        display: none;
+    }
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+}
+
 h1 {
     background-color: black;
     color: white;
@@ -113,39 +151,6 @@ h1 {
 }
 
 
-form {
-    background-color: #f5f5f5;
-    padding: 15px;
-    border-radius: 8px;
-    max-width: 400px;
-    margin: 15px 0;
-
-    & label {
-        display: block;
-        margin-bottom: 12px;
-        font-weight: bold;
-        font-size: 0.9em;
-    }
-
-    & input,
-    & select,
-    & textarea {
-        display: block;
-        width: 100%;
-        margin-top: 4px;
-        font-weight: normal;
-    }
-
-    & p:empty {
-        display: none;
-    }
-}
-
-table {
-    border-collapse: collapse;
-    width: 100%;
-    margin: 10px 0;
-}
 
 tbody tr:nth-child(even) {
     background: #f5f5f5
@@ -314,7 +319,6 @@ summary {
         width: 100%;
         text-align: center;
         appearance: textfield;
-        font-size: 16px;
 
         &::-webkit-inner-spin-button {
             -webkit-appearance: none;
