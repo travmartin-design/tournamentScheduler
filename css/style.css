@@ -114,7 +114,7 @@ form {
 
 table {
     border-collapse: collapse;
-    width: 100%;
+    width: auto;
     margin: 10px 0;
 }
 
@@ -262,11 +262,6 @@ summary {
     color: inherit;
 }
 
-#matchesTable,
-#tournamentMatches,
-#standingsTable {
-    width: auto;
-}
 
 #standingsTable tr> :nth-child(n+3) {
     text-align: center;
@@ -413,10 +408,6 @@ summary {
         grid-column: 1 / -1;
         margin: 0;
     }
-}
-
-.poolTable {
-    width: auto;
 }
 
 .tableScroll {
