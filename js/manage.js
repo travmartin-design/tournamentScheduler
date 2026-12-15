@@ -5,6 +5,7 @@ import { friendlyError } from './errors.js';
 import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
 import { assignPlayoffBrackets, buildMatchups, renderPlayoffs } from './playoffs.js';
 import { formatDate, formatTime } from './format.js';
+import { buildMatchCard } from './cards.js';
 
 // 2. Page elements
 
@@ -246,6 +247,7 @@ async function loadMatches(tournamentId) {
     }
 
     matchesTableBody.replaceChildren();
+    matchCards.replaceChildren();
 
     for (const match of data) {
         const tableRow = document.createElement('tr');
@@ -313,6 +315,28 @@ async function loadMatches(tournamentId) {
         editButton.addEventListener('click', () => openEditMatchDialog(match));
 
         matchesTableBody.append(tableRow);
+
+        const card = buildMatchCard(match);
+
+        const cardActions = document.createElement('div');
+        cardActions.className = 'matchActions';
+
+        const cardScoreButton = document.createElement('button');
+        cardScoreButton.className = 'iconButton';
+        cardScoreButton.textContent = '🏁';
+        cardScoreButton.title = 'Input score';
+        cardScoreButton.addEventListener('click', () => openScoreDialog(match));
+
+        const cardEditButton = document.createElement('button');
+        cardEditButton.className = 'iconButton';
+        cardEditButton.textContent = '✏️';
+        cardEditButton.title = 'Edit match';
+        cardEditButton.addEventListener('click', () => openEditMatchDialog(match));
+
+        cardActions.append(cardScoreButton, cardEditButton);
+        card.append(cardActions);
+
+        matchCards.append(card);
     }
 
     const rows = computeStandings(data, rankingRules);
@@ -444,7 +468,7 @@ async function loadTournamentHeader() {
     maxSets = data.max_sets;
     renderRules();
     const place = data.locations?.name;
-    manageTitle.textContent = (data.date ?? 'Season') + ' – ' + data.cohorts.name + (place ? ' @ ' + place : '');    publicLink.href = 'tournament.html?id=' + data.public_id;
+    manageTitle.textContent = (data.date ?? 'Season') + ' – ' + data.cohorts.name + (place ? ' @ ' + place : ''); publicLink.href = 'tournament.html?id=' + data.public_id;
 }
 
 async function loadPools(tournamentId) {

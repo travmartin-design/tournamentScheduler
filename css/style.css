@@ -431,19 +431,19 @@ button.iconButton {
     }
 }
 
-.matchCard{
+.matchCard {
     background: white;
     border: 1px solid #ddd;
     padding: 10px 12px;
     margin-bottom: 10px;
 
-    & .matchMeta{
+    & .matchMeta {
         font-size: 0.85em;
         color: #666;
         margin-bottom: 6px;
     }
 
-    & .matchTeam{
+    & .matchTeam {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -470,4 +470,12 @@ button.iconButton {
         color: #666;
         margin-top: 6px;
     }
+
+    & .matchActions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 6px;
+    }
+
 }
