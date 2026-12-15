@@ -36,7 +36,8 @@ export function buildMatchCard(match) {
         formatDate(match.match_date),
         formatTime(match.start_time),
         match.court ? 'Court ' + match.court : '',
-        match.pools?.name ? 'Pool ' + match.pools.name : ''
+        match.pools?.name ? 'Pool ' + match.pools.name : '',
+        match.stage === 'playoff' ? 'Playoff': ''
     ];
 
     meta.textContent = metaParts.filter(part => part !== '').join(' · ');
