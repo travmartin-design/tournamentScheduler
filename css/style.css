@@ -325,10 +325,12 @@ summary {
         justify-content: center;
     }
 
-        @media (max-width: 600px) {
-            margin-top: 12px;
-            width: 100%;
-        }
+    @media (max-width: 600px) {
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0 0 8px 8px;
+    }
 }
 
 .tabs {
@@ -336,6 +338,9 @@ summary {
     position: relative;
     border-bottom: 1px solid #ccc;
     margin-bottom: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
 
     & button {
         background: white;
