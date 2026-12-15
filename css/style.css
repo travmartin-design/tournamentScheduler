@@ -448,7 +448,7 @@ button.iconButton {
 }
 
 @media (max-width: 600px) {
-    .tableScroll:has(#tournamentMatches, #matchesTable) {
+    .tableScroll:has(#tournamentMatches, #matchesTable, #tournamentsTable) {
         display: none;
     }
 
@@ -460,11 +460,31 @@ button.iconButton {
     }
 }
 
-.matchCard {
+.card {
     background: white;
     border: 1px solid #ddd;
     padding: 10px 12px;
     margin-bottom: 10px;
+
+    & .cardTitle {
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    & .cardMuted {
+        font-size: 0.85em;
+        color: #666;
+    }
+
+    & .cardFooter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+    }
+}
+
+.matchCard {
 
     & .matchMeta {
         font-size: 0.85em;

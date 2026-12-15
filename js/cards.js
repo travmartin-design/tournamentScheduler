@@ -26,7 +26,7 @@ function buildTeamLine(name, scores, isWinner) {
 
 export function buildMatchCard(match) {
     const card = document.createElement('div');
-    card.className = 'matchCard';
+    card.className = 'card matchCard';
     if (match.stage === 'playoff') card.classList.add('playoff');
     const sets = [...match.sets].sort((a, b) => a.set_number - b.set_number);
 
@@ -61,6 +61,68 @@ export function buildMatchCard(match) {
         note.textContent = match.label;
         card.append(note);
     }
+
+    return card;
+}
+
+export function buildTournamentCard(tournament, onEdit, onDelete) {
+    const card = document.createElement('div');
+    card.className = 'card tournamentCard';
+
+    // 1. Title: cohort and type
+    const title = document.createElement('div');
+    title.className = 'cardTitle';
+    title.textContent = tournament.cohorts.name + ' · ' + (tournament.kind === 'season' ? 'Season' : 'Tournament');
+    card.append(title);
+
+    // 2. When: date (if any) and times
+    const when = document.createElement('div');
+    const whenParts = [
+        formatDate(tournament.date),
+        formatTime(tournament.start_time) + ' – ' + formatTime(tournament.end_time)
+    ];
+    when.textContent = whenParts.filter(part => part !== '').join(' · ');
+    card.append(when);
+
+    // 3. Where (only if there's a location) and the season
+    if (tournament.locations) {
+        const where = document.createElement('div');
+        where.textContent = tournament.locations.name;
+        card.append(where);
+    }
+    const season = document.createElement('div');
+    season.className = 'cardMuted';
+    season.textContent = tournament.seasons.name;
+    card.append(season);
+
+    // 4. Footer: links on the left, buttons on the right
+    const footer = document.createElement('div');
+    footer.className = 'cardFooter';
+
+    const links = document.createElement('div');
+    const manageLink = document.createElement('a');
+    manageLink.href = 'manage.html?id=' + tournament.id;
+    manageLink.textContent = 'Manage';
+    manageLink.target = '_blank';
+    const viewLink = document.createElement('a');
+    viewLink.href = 'tournament.html?id=' + tournament.public_id;
+    viewLink.textContent = 'View';
+    viewLink.target = '_blank';
+    links.append(manageLink, ' · ', viewLink);
+
+    const actions = document.createElement('div');
+    const editButton = document.createElement('button');
+    editButton.className = 'iconButton';
+    editButton.textContent = '✏️';
+    editButton.addEventListener('click', () => onEdit(tournament));
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'iconButton';
+    deleteButton.textContent = '🗑️';
+    deleteButton.addEventListener('click', () => onDelete(tournament));
+    actions.append(editButton, deleteButton);
+
+    footer.append(links, actions);
+    card.append(footer);
 
     return card;
 }

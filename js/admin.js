@@ -3,6 +3,7 @@
 import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
 import { formatDate, formatTime } from './format.js';
+import { buildTournamentCard } from './cards.js';
 
 // 2. Page elements
 
@@ -78,11 +79,44 @@ const editTournamentEndTime = document.querySelector('#editTournamentEndTime');
 const editTournamentMessage = document.querySelector('#editTournamentMessage');
 const editTournamentCancel = document.querySelector('#editTournamentCancel');
 
+const tournamentCards = document.querySelector('#tournamentCards');
+
 let currentTeam = null;
 let currentTournament = null;
 
 
 // 3. Functions
+
+function openEditTournamentDialog(tournament) {
+    currentTournament = tournament;
+    editTournamentMessage.textContent = '';
+
+    editTournamentKind.value = tournament.kind;
+    editTournamentMaxSets.value = tournament.max_sets;
+    editTournamentSeason.value = tournament.season_id;
+    editTournamentDate.value = tournament.date ?? '';
+    editTournamentCohort.value = tournament.cohort_id;
+    editTournamentLocation.value = tournament.location_id ?? '';
+    editTournamentStartTime.value = tournament.start_time.slice(0, 5);
+    editTournamentEndTime.value = tournament.end_time.slice(0, 5);
+    editTournamentDate.disabled = tournament.kind === 'season';
+    editTournamentDialog.showModal();
+
+
+}
+
+async function deleteTournament(tournament) {
+    if (!confirm('Delete ' + tournament.cohorts.name + ' on ' + (tournament.date ?? 'season') + '?')) return;
+    const { error } = await supabase.from('tournaments').delete().eq('id', tournament.id);
+    if (error) {
+        addTournamentMessage.textContent = friendlyError(error);
+        console.error(error);
+    } else {
+        await loadTournaments();
+        addTournamentMessage.textContent = "Tournament deleted.";
+    }
+}
+
 
 async function loadTeams() {
     const { data, error } = await supabase.from('teams').select('*, seasons(name), cohorts(name, sort_order)').order('name');
@@ -296,34 +330,7 @@ async function loadTournaments() {
         actionsCell.append(editButton, deleteButton);
         tableRow.append(actionsCell);
 
-        deleteButton.addEventListener('click', async () => {
-            if (!confirm('Delete ' + tournament.id + '?')) return;
-            const { error } = await supabase.from('tournaments').delete().eq('id', tournament.id);
-            if (error) {
-                addTournamentMessage.textContent = friendlyError(error);
-                console.error(error);
-            } else {
-                await loadTournaments();
-                addTournamentMessage.textContent = "Tournament deleted.";
-            }
-        });
-
-        editButton.addEventListener('click', () => {
-
-            currentTournament = tournament;
-            editTournamentMessage.textContent = '';
-
-            editTournamentKind.value = tournament.kind;
-            editTournamentMaxSets.value = tournament.max_sets;
-            editTournamentSeason.value = tournament.season_id;
-            editTournamentDate.value = tournament.date ?? '';
-            editTournamentCohort.value = tournament.cohort_id;
-            editTournamentLocation.value = tournament.location_id ?? '';
-            editTournamentStartTime.value = tournament.start_time.slice(0, 5);
-            editTournamentEndTime.value = tournament.end_time.slice(0, 5);
-            editTournamentDate.disabled = tournament.kind === 'season';
-            editTournamentDialog.showModal();
-        });
+        tournamentCards.append(buildTournamentCard(tournament, openEditTournamentDialog, deleteTournament));
 
         tournamentsTableBody.append(tableRow);
 
