@@ -120,7 +120,6 @@ function openEditMatchDialog(match) {
     editMatchNote.value = match.label ?? '';
 
     editMatchDialog.showModal();
-    document.activeElement.blur();
 }
 
 
