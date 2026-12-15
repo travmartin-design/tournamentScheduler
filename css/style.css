@@ -291,22 +291,32 @@ summary {
     }
 
     & table {
-        width: auto;
+        width: 100%;
+        table-layout: fixed;
     }
 
     & input {
-        width: 70px;
+        width: 100%;
         text-align: center;
         appearance: textfield;
+        font-size: 16px;
 
         &::-webkit-inner-spin-button {
             -webkit-appearance: none;
         }
     }
 
+    & th {
+        overflow-wrap: anywhere;
+    }
+
     & th,
     & td {
         text-align: center;
+    }
+
+    & th:first-child {
+        width: 44px;
     }
 
     & .dialogButtons {

@@ -100,6 +100,7 @@ function openScoreDialog(match) {
 
     for (let n = 1; n <= 5; n++) {
         scoreForm.elements['h' + n].closest('tr').hidden = n > maxSets;
+        scoreForm.elements['a' + n].enterKeyHint = n === maxSets ? 'done' : 'next';
     }
 
     scoreDialog.showModal();
@@ -792,4 +793,17 @@ saveRulesButton.addEventListener('click', async () => {
     }
     rulesMessage.textContent = 'Rules saved.';
     await loadMatches(tournamentId);
+});
+
+scoreForm.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+
+    const inputs = [...scoreForm.querySelectorAll('input')]
+        .filter(input => !input.closest('tr').hidden);
+    const index = inputs.indexOf(event.target);
+
+    if (index >= 0 && index < inputs.length - 1) {
+        event.preventDefault();
+        inputs[index + 1].focus();
+    }
 });
