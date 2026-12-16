@@ -2,13 +2,13 @@
 
 const show = (x) => Number.isFinite(x) ? (x * 100).toFixed(2) + '%' : '—';
 const DEFAULT_RANKING = { tiebreakers: ['setsWon', 'headToHead', 'setRatio', 'pointRatio'] };
-const DEFAULT_MATCH_POINTS = { '3-0': 3, '3-1': 3, '3-2': 2, '2-3': 1, '1-3': 0, '0-3': 0};
+const DEFAULT_MATCH_POINTS = { '3-0': 3, '3-1': 3, '3-2': 2, '2-3': 1, '1-3': 0, '0-3': 0 };
 const STAT_COLUMNS = {
-    setsWon:     { label: 'Sets won',    value: r => r.setsWon },
-    setRatio:    { label: 'Set ratio',   value: r => show(r.setRatio) },
-    pointRatio:  { label: 'Point ratio', value: r => show(r.pointRatio) },
-    matchPoints: { label: 'Match pts',   value: r => r.matchPoints },
-    pointDiff:   { label: 'Point diff',  value: r => (r.pointDiff > 0 ? '+' : '') + r.pointDiff }
+    setsWon: { label: 'Sets won', value: r => r.setsWon },
+    setRatio: { label: 'Set ratio', value: r => show(r.setRatio) },
+    pointRatio: { label: 'Point ratio', value: r => show(r.pointRatio) },
+    matchPoints: { label: 'Match pts', value: r => r.matchPoints },
+    pointDiff: { label: 'Point diff', value: r => (r.pointDiff > 0 ? '+' : '') + r.pointDiff }
 };
 
 
@@ -28,7 +28,7 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
 
     function getTeam(id, name, pool) {
         if (!tally[id]) {
-            tally[id] = { id: id, name: name, pool: pool, setsWon: 0, setsLost: 0, pointsFor: 0, pointsAgainst: 0, matchPoints: 0};
+            tally[id] = { id: id, name: name, pool: pool, setsWon: 0, setsLost: 0, pointsFor: 0, pointsAgainst: 0, matchPoints: 0 };
         }
         return tally[id];
     }
@@ -83,7 +83,7 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
 
     function compareHeadToHead(a, b) {
         const above = rules.tiebreakers.slice(0, rules.tiebreakers.indexOf('headToHead'));
-        const tiedTeams = rows.filter(r =>r.pool === a.pool && above.every(name => comparators[name](a, r) === 0)).length;
+        const tiedTeams = rows.filter(r => r.pool === a.pool && above.every(name => comparators[name](a, r) === 0)).length;
         if (tiedTeams !== 2) return 0;
         const winner = headToHead[headToHeadPairKey(a.id, b.id)];
         if (winner === a.id) return -1;
@@ -119,14 +119,22 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
 
 }
 
-export function renderStandings(rows, tableBody) {
+export function renderStandings(rows, tableBody, rules = DEFAULT_RANKING) {
 
+    const rankingColumns = statColumns(rules);
 
+    const headerRow = document.createElement('tr');
+    for (const label of ['#', 'Team', 'Pool', 'Pool standing', 'Sets', ...rankingColumns.map(column => column.label)]) {
+        const th = document.createElement('th');
+        th.textContent = label;
+        headerRow.append(th);
+    }
+    tableBody.closest('table').querySelector('thead').replaceChildren(headerRow);
 
     tableBody.replaceChildren();
     rows.forEach((r, i) => {
         const tableRow = document.createElement('tr');
-        for (const value of [i + 1, r.name, r.pool, r.poolPosition, r.setsWon, r.setsWon + '-' + r.setsLost, show(r.setRatio), show(r.pointRatio)]) {
+        for (const value of [i + 1, r.name, r.pool, r.poolPosition, r.setsWon + '-' + r.setsLost, ...rankingColumns.map(column => column.value(r))]) {
             const cell = document.createElement('td');
             cell.textContent = value;
             tableRow.append(cell);
@@ -135,7 +143,7 @@ export function renderStandings(rows, tableBody) {
     });
 }
 
-export function renderPoolStandings(rows, container, rules = DEFAULT_RANKING ) {
+export function renderPoolStandings(rows, container, rules = DEFAULT_RANKING) {
     container.replaceChildren();
     const rankingColumns = statColumns(rules);
 

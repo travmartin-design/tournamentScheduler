@@ -100,7 +100,7 @@ async function loadMatches(tournamentId) {
 
     const rows = computeStandings(data, rankingRules);
 
-    renderStandings(rows, standingsBody);
+    renderStandings(rows, standingsBody, rankingRules);
     renderPoolStandings(rows, poolStandingsContainer, rankingRules);
 }
 

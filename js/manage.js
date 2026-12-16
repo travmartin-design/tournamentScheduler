@@ -398,7 +398,7 @@ async function loadMatches(tournamentId) {
         const { brackets, leftovers } = assignPlayoffBrackets(rows, standingsRules.playoffs);
         renderPlayoffs(brackets, leftovers, playoffsContainer);
     }
-    renderStandings(rows, standingsBody);
+    renderStandings(rows, standingsBody, rankingRules);
     renderPoolStandings(rows, poolStandingsContainer, rankingRules);
 }
 
