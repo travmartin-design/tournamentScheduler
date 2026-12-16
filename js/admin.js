@@ -327,6 +327,9 @@ async function loadTournaments() {
         editButton.textContent = '✏️';
         editButton.title = 'Edit tournament';
 
+        editButton.addEventListener('click', () => openEditTournamentDialog(tournament));
+        deleteButton.addEventListener('click', () => deleteTournament(tournament));
+
         actionsCell.append(editButton, deleteButton);
         tableRow.append(actionsCell);
 
