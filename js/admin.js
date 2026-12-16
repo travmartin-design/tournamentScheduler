@@ -473,9 +473,9 @@ addTournamentForm.addEventListener('submit', async (event) => {
     const tournamentKind = addTournamentKind.value;
     const tournamentMaxSets = Number(addTournamentMaxSets.value);
     const tournamentSeason = Number(addTournamentSeason.value);
-    const tournamentDate = addTournamentDate.value;
+    const tournamentDate = addTournamentDate.value || null;
     const tournamentCohort = Number(addTournamentCohort.value);
-    const tournamentLocation = Number(addTournamentLocation.value);
+    const tournamentLocation = Number(addTournamentLocation.value) || null;
     const tournamentStartTime = addTournamentStartTime.value;
     const tournamentEndTime = addTournamentEndTime.value;
 
