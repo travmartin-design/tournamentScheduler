@@ -140,6 +140,7 @@ function addTiebreaker(name) {
 }
 
 function removeTiebreaker(index) {
+    if (rankingRules.tiebreakers.length === 1) return;
     rankingRules.tiebreakers.splice(index, 1);
     renderRules();
 }
