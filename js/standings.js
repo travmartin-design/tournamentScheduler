@@ -64,6 +64,7 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
         r.setRatio = setsPlayed === 0 ? null : r.setsWon / setsPlayed;
         const pointsPlayed = r.pointsFor + r.pointsAgainst;
         r.pointRatio = pointsPlayed === 0 ? null : r.pointsFor / pointsPlayed;
+        r.pointDiff = r.pointsFor - r.pointsAgainst;
     }
 
     function compareHeadToHead(a, b) {
@@ -81,7 +82,8 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
         headToHead: compareHeadToHead,
         setRatio: (a, b) => b.setRatio - a.setRatio,
         pointRatio: (a, b) => b.pointRatio - a.pointRatio,
-        matchPoints: (a, b) => b.matchPoints - a.matchPoints
+        matchPoints: (a, b) => b.matchPoints - a.matchPoints,
+        pointDiff: (a, b) => b.pointDiff - a.pointDiff
     };
 
     function compareTeams(a, b) {
