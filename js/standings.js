@@ -3,8 +3,22 @@
 const show = (x) => Number.isFinite(x) ? (x * 100).toFixed(2) + '%' : '—';
 const DEFAULT_RANKING = { tiebreakers: ['setsWon', 'headToHead', 'setRatio', 'pointRatio'] };
 const DEFAULT_MATCH_POINTS = { '3-0': 3, '3-1': 3, '3-2': 2, '2-3': 1, '1-3': 0, '0-3': 0};
+const STAT_COLUMNS = {
+    setsWon:     { label: 'Sets won',    value: r => r.setsWon },
+    setRatio:    { label: 'Set ratio',   value: r => show(r.setRatio) },
+    pointRatio:  { label: 'Point ratio', value: r => show(r.pointRatio) },
+    matchPoints: { label: 'Match pts',   value: r => r.matchPoints },
+    pointDiff:   { label: 'Point diff',  value: r => (r.pointDiff > 0 ? '+' : '') + r.pointDiff }
+};
+
 
 // 2. functions
+
+function statColumns(rules) {
+    return rules.tiebreakers
+        .map(name => STAT_COLUMNS[name])
+        .filter(column => column);
+}
 
 export function computeStandings(matches, rules = DEFAULT_RANKING) {
     const tally = {};
@@ -121,8 +135,9 @@ export function renderStandings(rows, tableBody) {
     });
 }
 
-export function renderPoolStandings(rows, container) {
+export function renderPoolStandings(rows, container, rules = DEFAULT_RANKING ) {
     container.replaceChildren();
+    const rankingColumns = statColumns(rules);
 
     const poolNames = [...new Set(rows.map(r => r.pool))].sort();
 
@@ -136,7 +151,7 @@ export function renderPoolStandings(rows, container) {
 
         const thead = document.createElement('thead');
         const headRow = document.createElement('tr');
-        for (const label of ['#', 'Team', 'Points', 'Sets', 'Set ratio', 'Point ratio']) {
+        for (const label of ['#', 'Team', 'Sets', ...rankingColumns.map(column => column.label)]) {
             const th = document.createElement('th');
             th.textContent = label;
             headRow.append(th);
@@ -153,7 +168,7 @@ export function renderPoolStandings(rows, container) {
 
         for (const r of poolRows) {
             const tableRow = document.createElement('tr');
-            for (const value of [r.poolPosition, r.name, r.setsWon, r.setsWon + '-' + r.setsLost, show(r.setRatio), show(r.pointRatio)]) {
+            for (const value of [r.poolPosition, r.name, r.setsWon + '-' + r.setsLost, ...rankingColumns.map(column => column.value(r))]) {
                 const cell = document.createElement('td');
                 cell.textContent = value;
                 tableRow.append(cell);

@@ -101,7 +101,7 @@ async function loadMatches(tournamentId) {
     const rows = computeStandings(data, rankingRules);
 
     renderStandings(rows, standingsBody);
-    renderPoolStandings(rows, poolStandingsContainer);
+    renderPoolStandings(rows, poolStandingsContainer, rankingRules);
 }
 
 function showTab(tab) {

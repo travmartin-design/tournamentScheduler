@@ -399,7 +399,7 @@ async function loadMatches(tournamentId) {
         renderPlayoffs(brackets, leftovers, playoffsContainer);
     }
     renderStandings(rows, standingsBody);
-    renderPoolStandings(rows, poolStandingsContainer);
+    renderPoolStandings(rows, poolStandingsContainer, rankingRules);
 }
 
 async function loadRegistrations(tournamentId) {
