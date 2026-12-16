@@ -75,7 +75,8 @@ const TIEBREAKER_LABELS = {
     setsWon: 'Sets won',
     headToHead: 'Head-to-head',
     setRatio: 'Set ratio',
-    pointRatio: 'Point ratio'
+    pointRatio: 'Point ratio',
+    matchPoints: 'Match points'
 };
 
 const saveRulesButton = document.querySelector('#saveRulesButton');
@@ -391,6 +392,7 @@ async function loadMatches(tournamentId) {
     }
 
     const rows = computeStandings(data, rankingRules);
+    console.log(rows);
 
     if (standingsRules.playoffs) {
         const { brackets, leftovers } = assignPlayoffBrackets(rows, standingsRules.playoffs);

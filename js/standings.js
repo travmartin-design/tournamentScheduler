@@ -2,6 +2,7 @@
 
 const show = (x) => Number.isFinite(x) ? (x * 100).toFixed(2) + '%' : '—';
 const DEFAULT_RANKING = { tiebreakers: ['setsWon', 'headToHead', 'setRatio', 'pointRatio'] };
+const DEFAULT_MATCH_POINTS = { '3-0': 3, '3-1': 3, '3-2': 2, '2-3': 1, '1-3': 0, '0-3': 0};
 
 // 2. functions
 
@@ -9,10 +10,11 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
     const tally = {};
     const headToHead = {};
     const headToHeadPairKey = (x, y) => Math.min(x, y) + '-' + Math.max(x, y);
+    const pointsTable = rules.matchPoints ?? DEFAULT_MATCH_POINTS;
 
     function getTeam(id, name, pool) {
         if (!tally[id]) {
-            tally[id] = { id: id, name: name, pool: pool, setsWon: 0, setsLost: 0, pointsFor: 0, pointsAgainst: 0 };
+            tally[id] = { id: id, name: name, pool: pool, setsWon: 0, setsLost: 0, pointsFor: 0, pointsAgainst: 0, matchPoints: 0};
         }
         return tally[id];
     }
@@ -44,6 +46,11 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
             }
         }
 
+        const homeScore = homeSets + '-' + awaySets;
+        const awayScore = awaySets + '-' + homeSets;
+        home.matchPoints += pointsTable[homeScore] ?? 0;
+        away.matchPoints += pointsTable[awayScore] ?? 0;
+
         const key = headToHeadPairKey(m.home_team_id, m.away_team_id);
         if (homeSets > awaySets) headToHead[key] = m.home_team_id;
         if (awaySets > homeSets) headToHead[key] = m.away_team_id;
@@ -73,7 +80,8 @@ export function computeStandings(matches, rules = DEFAULT_RANKING) {
         setsWon: (a, b) => b.setsWon - a.setsWon,
         headToHead: compareHeadToHead,
         setRatio: (a, b) => b.setRatio - a.setRatio,
-        pointRatio: (a, b) => b.pointRatio - a.pointRatio
+        pointRatio: (a, b) => b.pointRatio - a.pointRatio,
+        matchPoints: (a, b) => b.matchPoints - a.matchPoints
     };
 
     function compareTeams(a, b) {
