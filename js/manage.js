@@ -69,10 +69,11 @@ let standingsRules = {};
 let maxSets = 3;
 
 const tiebreakerList = document.querySelector('#tiebreakerList');
+const availableTiebreakers = document.querySelector('#availableTiebreakers');
 
 const TIEBREAKER_LABELS = {
     setsWon: 'Sets won',
-    headToHead: 'Head-to-head (2 tied teams only)',
+    headToHead: 'Head-to-head',
     setRatio: 'Set ratio',
     pointRatio: 'Point ratio'
 };
@@ -83,6 +84,8 @@ const rulesMessage = document.querySelector('#rulesMessage');
 const playoffsContainer = document.querySelector('#playoffsContainer');
 
 const matchCards = document.querySelector('#matchCards');
+
+
 
 // 3. Functions
 
@@ -131,28 +134,74 @@ function moveTiebreaker(index, direction) {
     renderRules();
 }
 
+function addTiebreaker(name) {
+    rankingRules.tiebreakers.push(name);
+    renderRules();
+}
+
+function removeTiebreaker(index) {
+    rankingRules.tiebreakers.splice(index, 1);
+    renderRules();
+}
+
 function renderRules() {
     tiebreakerList.replaceChildren();
 
     rankingRules.tiebreakers.forEach((name, i) => {
         const li = document.createElement('li');
-        li.textContent = TIEBREAKER_LABELS[name] ?? name;
+        
+        const row = document.createElement('div');
+        row.className = 'ruleRow';
+
+        const label = document.createElement('span');
+        
+        
+        label.textContent = TIEBREAKER_LABELS[name] ?? name;
+
+        const buttons = document.createElement('span');
+        buttons.className = 'ruleButtons';
 
         const up = document.createElement('button');
-        up.textContent = '⬆️';
+        up.textContent = '🔼';
         up.className = 'iconButton';
         up.disabled = i === 0;
         up.addEventListener('click', () => moveTiebreaker(i, -1));
 
         const down = document.createElement('button');
-        down.textContent = '⬇️';
+        down.textContent = '🔽';
         down.className = 'iconButton';
         down.disabled = i === rankingRules.tiebreakers.length - 1;
         down.addEventListener('click', () => moveTiebreaker(i, 1));
 
-        li.append(up, down);
+        const remove = document.createElement('button');
+        remove.textContent = '➖'
+        remove.className = 'iconButton';
+        remove.title = 'Remove';
+        remove.addEventListener('click', () => removeTiebreaker(i));
+
+        buttons.append(up, down, remove);
+        row.append(label, buttons);
+        li.append(row);
         tiebreakerList.append(li);
     });
+
+    availableTiebreakers.replaceChildren();
+    const unused = Object.keys(TIEBREAKER_LABELS).filter(name => !rankingRules.tiebreakers.includes(name));
+
+    for (const name of unused) {
+        const li = document.createElement('li');
+        li.textContent = TIEBREAKER_LABELS[name];
+
+        const add = document.createElement('button');
+        add.textContent = '➕';
+        add.className = 'iconButton';
+        add.title = 'Add';
+        add.addEventListener('click', () => addTiebreaker(name));
+
+        li.append(add);
+        availableTiebreakers.append(li);
+    }
+
 }
 
 function showTab(sectionId) {

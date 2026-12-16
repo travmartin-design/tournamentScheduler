@@ -180,8 +180,16 @@
         <section id="tabRankingAndSeeding" hidden>
             <h3>Ranking tiebreakers</h3>
             <p>Teams are ranked by these, top to bottom. The next one is used only when teams are tied.</p>
-            <ol id="tiebreakerList"></ol>
-            <button id="saveRulesButton">Save rules</button>
+            <div class="ruleColumns">
+                <div class="ruleColumn">
+                    <h4>Available</h4>
+                    <ul id="availableTiebreakers"></ul>
+                </div>
+                <div class="ruleColumn">
+                    <h4>In use</h4>
+                    <ol id="tiebreakerList"></ol>
+                </div>
+            </div> <button id="saveRulesButton">Save rules</button>
             <p id="rulesMessage"></p>
         </section>
 
