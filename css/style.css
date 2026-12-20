@@ -282,6 +282,10 @@ summary {
         text-align: center;
     }
 
+    & th:nth-child(n+3) {
+        width: 90px;
+    }
+
     @media (max-width: 600px) {
         table-layout: auto;
         font-size: 0.85em;
