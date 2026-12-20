@@ -27,9 +27,27 @@ const poolStandingsTab = document.querySelector('#poolStandingsTab');
 const poolStandingsSection = document.querySelector('#poolStandingsSection');
 const poolStandingsContainer = document.querySelector('#poolStandingsContainer');
 
+const feedbackTab = document.querySelector('#feedbackTab');
+const feedbackSection = document.querySelector('#feedbackSection');
+
+const feedbackForm = document.querySelector('#feedbackForm');
+const feedbackName = document.querySelector('#feedbackName');
+const feedbackEmail = document.querySelector('#feedbackEmail');
+const feedbackRating = document.querySelector('#feedbackRating');
+const feedbackMessage = document.querySelector('#feedbackMessage');
+const feedbackMessageStatus = document.querySelector('#feedbackMessageStatus');
+
+
+
+
+
+
+
+
 const scheduleCards = document.querySelector('#scheduleCards');
 
 let rankingRules = undefined;
+let tournamentId = undefined;
 
 
 // 3. Functions
@@ -58,7 +76,7 @@ async function loadMatches(tournamentId) {
         dateCell.className = 'seasonOnly';
         dateCell.textContent = formatDate(m.match_date ?? '');
         tableRow.append(dateCell);
-        
+
         const timeCell = document.createElement('td');
         timeCell.textContent = m.start_time ? formatTime(m.start_time) : '';
         tableRow.append(timeCell);
@@ -93,7 +111,7 @@ async function loadMatches(tournamentId) {
         tableRow.append(noteCell);
 
         tournamentBody.append(tableRow);
-        
+
         scheduleCards.append(buildMatchCard(m));
 
     }
@@ -108,14 +126,19 @@ function showTab(tab) {
 
     scheduleSection.hidden = tab !== 'schedule';
     standingsSection.hidden = tab !== 'standings';
-    poolStandingsSection.hidden = tab !== 'pools'
+    poolStandingsSection.hidden = tab !== 'pools';
+    feedbackSection.hidden = tab !== 'feedback';
 
     scheduleTab.classList.toggle('active', tab === 'schedule');
     standingsTab.classList.toggle('active', tab === 'standings');
     poolStandingsTab.classList.toggle('active', tab === 'pools');
+    feedbackTab.classList.toggle('active', tab === 'feedback');
+
+
 
     const activeButton = document.querySelector('.tabs button.active');
     const indicator = document.querySelector('.tabIndicator');
+
     indicator.style.left = activeButton.offsetLeft + 'px';
     indicator.style.width = activeButton.offsetWidth + 'px';
 
@@ -143,6 +166,7 @@ if (error) {
 } else {
 
     rankingRules = data.standings_rules?.ranking;
+    tournamentId = data.id;
 
     showTab('schedule');
 
@@ -186,9 +210,46 @@ standingsTab.addEventListener('click', () => showTab('standings'));
 
 poolStandingsTab.addEventListener('click', () => showTab('pools'));
 
+feedbackTab.addEventListener('click', () => showTab('feedback'));
+
 document.addEventListener('click', (event) => {
     if (!adminMenu.contains(event.target)) {
         adminMenu.open = false;
+    }
+});
+
+feedbackForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const name = feedbackName.value.trim() || null;
+    const email = feedbackEmail.value.trim() || null;
+    const rating = Number(feedbackRating.value) || null;
+    const message = feedbackMessage.value.trim();
+
+    if (!message) {
+        feedbackMessageStatus.textContent = 'Please write a message.';
+        return;
+    }
+
+    const sendButton = feedbackForm.querySelector('button');
+    sendButton.disabled = true;
+
+    const { error } = await supabase.from('feedback').insert({
+        tournament_id: tournamentId,
+        name: name,
+        email: email,
+        rating: rating,
+        message: message,
+    });
+
+    sendButton.disabled = false;
+
+    if (error) {
+        feedbackMessageStatus.textContent = 'Sorry, your feedback could not be sent. Please try again.';
+        console.error(error);
+    } else {
+        feedbackMessageStatus.textContent = 'Thanks for your feedback!';
+        feedbackForm.reset();
     }
 });
 

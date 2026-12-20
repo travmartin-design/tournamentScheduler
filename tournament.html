@@ -31,6 +31,7 @@
             <button id="scheduleTab" class="active">Schedule</button>
             <button id="standingsTab">Standings</button>
             <button id="poolStandingsTab">Pool Standings</button>
+            <button id="feedbackTab">Feedback</button>
             <span class="tabIndicator"></span>
 
         </nav>
@@ -83,6 +84,26 @@
             <div class="tableScroll">
                 <div id="poolStandingsContainer"></div>
             </div>
+        </section>
+
+        <section id="feedbackSection" hidden>
+            <form id="feedbackForm">
+                <label>Name (optional) <input id="feedbackName" maxlength="100"></label>
+                <label>Email (optional) <input id="feedbackEmail" type="email" maxlength="200"></label>
+                <label>Rating (optional)
+                    <select id="feedbackRating">
+                        <option value="">–</option>
+                        <option value="5">5 – Excellent</option>
+                        <option value="4">4 – Good</option>
+                        <option value="3">3 – OK</option>
+                        <option value="2">2 – Poor</option>
+                        <option value="1">1 – Very poor</option>
+                    </select>
+                </label>
+                <label>Message <textarea id="feedbackMessage" rows="5" maxlength="1000" required></textarea></label>
+                <button>Send feedback</button>
+                <p id="feedbackMessageStatus"></p>
+            </form>
         </section>
 
 
