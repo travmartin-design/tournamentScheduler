@@ -4,6 +4,9 @@ import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
 import { formatDate, formatTime } from './format.js';
 import { buildTournamentCard } from './cards.js';
+import { getMyRole } from './auth.js';
+
+console.log('role: ', await getMyRole());
 
 // 2. Page elements
 
@@ -377,9 +380,11 @@ function showTab(sectionId) {
 // 4. What runs when the page loads 
 
 const { data: { session } } = await supabase.auth.getSession();
+const role = await getMyRole();
 
-if (!session) {
-    location.href = 'login.html';
+
+if (role !== 'admin') {
+    location.replace(role === 'convenor' ? 'convenor.html' : 'login.html');
 } else {
     lblLoggedInUser.textContent = "Logged in as " + session.user.email;
     await fillSelect(addTournamentSeason, 'seasons');
@@ -399,6 +404,7 @@ if (!session) {
     document.body.classList.remove('loading');
     showTab('tabTournaments');
 }
+
 
 
 

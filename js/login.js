@@ -1,12 +1,31 @@
 import { supabase } from './supabaseClient.js';
-
-const { data: { session } } = await supabase.auth.getSession();
-if (session) {
-    location.replace('admin.html');
-}
+import { getMyRole } from './auth.js';
 
 const loginForm = document.querySelector('#loginForm');
 const loginMessage = document.querySelector('#loginMessage');
+
+// FUNCTIONS
+
+async function goToHomePage() {
+    const role = await getMyRole();
+
+    if (role === 'admin') {
+        location.replace('admin.html');
+    } else if (role === 'convenor') {
+        location.replace('convenor.html');
+    } else {
+        await supabase.auth.signOut();
+        loginMessage.textContent = "This account doesn't have access yet. Please contact the administrator.";
+    }
+}
+
+const { data: { session } } = await supabase.auth.getSession();
+if (session) {
+    await goToHomePage();
+}
+
+
+// LISTENERS
 
 loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -14,12 +33,12 @@ loginForm.addEventListener('submit', async (event) => {
 
     const loginEmail = document.querySelector('#userEmail').value;
     const loginPassword = document.querySelector('#userPassword').value;
-    const { data, error} = await supabase.auth.signInWithPassword({ email: loginEmail, password: loginPassword});
+    const { data, error } = await supabase.auth.signInWithPassword({ email: loginEmail, password: loginPassword });
     if (error) {
         loginMessage.textContent = error.message;
     } else {
-        location.href = 'admin.html';
+        await goToHomePage();
     }
 
-   
+
 });
