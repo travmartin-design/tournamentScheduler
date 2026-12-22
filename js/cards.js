@@ -38,7 +38,7 @@ export function buildMatchCard(match) {
         formatTime(match.start_time),
         match.court ? 'Court ' + match.court : '',
         match.pools?.name ? 'Pool ' + match.pools.name : '',
-        match.stage === 'playoff' ? 'Playoff': ''
+        match.stage === 'playoff' ? 'Playoff' : ''
     ];
 
     meta.textContent = metaParts.filter(part => part !== '').join(' · ');
@@ -111,15 +111,18 @@ export function buildTournamentCard(tournament, onEdit, onDelete) {
     links.append(manageLink, ' · ', viewLink);
 
     const actions = document.createElement('div');
-    const editButton = document.createElement('button');
-    editButton.className = 'iconButton';
-    editButton.textContent = '✏️';
-    editButton.addEventListener('click', () => onEdit(tournament));
-    const deleteButton = document.createElement('button');
-    deleteButton.className = 'iconButton';
-    deleteButton.textContent = '🗑️';
-    deleteButton.addEventListener('click', () => onDelete(tournament));
-    actions.append(editButton, deleteButton);
+
+    if (onEdit && onDelete) {
+        const editButton = document.createElement('button');
+        editButton.className = 'iconButton';
+        editButton.textContent = '✏️';
+        editButton.addEventListener('click', () => onEdit(tournament));
+        const deleteButton = document.createElement('button');
+        deleteButton.className = 'iconButton';
+        deleteButton.textContent = '🗑️';
+        deleteButton.addEventListener('click', () => onDelete(tournament));
+        actions.append(editButton, deleteButton);
+    }
 
     footer.append(links, actions);
     card.append(footer);

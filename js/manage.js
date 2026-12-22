@@ -6,6 +6,7 @@ import { renderStandings, computeStandings, renderPoolStandings } from './standi
 import { assignPlayoffBrackets, buildMatchups, renderPlayoffs } from './playoffs.js';
 import { formatDate, formatTime } from './format.js';
 import { buildMatchCard } from './cards.js';
+import { getMyRole } from './auth.js';
 
 // 2. Page elements
 
@@ -87,6 +88,8 @@ const playoffsContainer = document.querySelector('#playoffsContainer');
 
 const matchCards = document.querySelector('#matchCards');
 
+const CONVENOR_TABS = ['tabMatches', 'tabStandings', 'tabPoolStandings', 'tabPlayoffs'];
+
 
 
 // 3. Functions
@@ -152,13 +155,13 @@ function renderRules() {
 
     rankingRules.tiebreakers.forEach((name, i) => {
         const li = document.createElement('li');
-        
+
         const row = document.createElement('div');
         row.className = 'ruleRow';
 
         const label = document.createElement('span');
-        
-        
+
+
         label.textContent = TIEBREAKER_LABELS[name] ?? name;
 
         const buttons = document.createElement('span');
@@ -631,16 +634,29 @@ async function loadPools(tournamentId) {
 // 4. What runs when the page loads 
 
 const { data: { session } } = await supabase.auth.getSession();
+const role = await getMyRole();
+const homePage = role === 'convenor' ? 'convenor.html' : 'admin.html';
 
-if (!session) {
-    location.href = 'login.html';
+if (!role) {
+    location.replace('login.html');
 } else if (!tournamentId) {
-    location.href = 'admin.html';
+    location.replace(homePage);
 } else {
-    showTab('tabRegistrations');
-    lblLoggedInUser.textContent = "Logged in as " + session.user.email;
-    await loadTournamentHeader();
-    loadTournamentData();
+    const { data: allowed } = await supabase.rpc('can_convene', { tid: Number(tournamentId) });
+
+    if (!allowed) {
+        location.replace(homePage);
+    } else {
+        if (role === 'convenor') {
+            for (const button of tabButtons) {
+                button.hidden = !CONVENOR_TABS.includes(button.dataset.tab);
+            }
+        }
+        showTab(role === 'convenor' ? 'tabMatches' : 'tabRegistrations');
+        lblLoggedInUser.textContent = "Logged in as " + session.user.email;
+        await loadTournamentHeader();
+        loadTournamentData();
+    }
 }
 
 
