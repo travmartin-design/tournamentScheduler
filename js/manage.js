@@ -90,6 +90,8 @@ const matchCards = document.querySelector('#matchCards');
 
 const CONVENOR_TABS = ['tabMatches', 'tabStandings', 'tabPoolStandings', 'tabPlayoffs'];
 
+const homeLink = document.querySelector('#homeLink');
+
 
 
 // 3. Functions
@@ -654,6 +656,7 @@ if (!role) {
         }
         showTab(role === 'convenor' ? 'tabMatches' : 'tabRegistrations');
         lblLoggedInUser.textContent = "Logged in as " + session.user.email;
+        homeLink.href = homePage;
         await loadTournamentHeader();
         loadTournamentData();
     }

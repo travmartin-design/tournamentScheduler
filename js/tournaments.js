@@ -4,6 +4,7 @@ import { supabase } from './supabaseClient.js';
 import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
 import { formatDate, formatTime } from './format.js';
 import { buildMatchCard } from './cards.js';
+import { getMyRole } from './auth.js';
 
 
 // 2. Reading the link + page elements
@@ -37,12 +38,7 @@ const feedbackRating = document.querySelector('#feedbackRating');
 const feedbackMessage = document.querySelector('#feedbackMessage');
 const feedbackMessageStatus = document.querySelector('#feedbackMessageStatus');
 
-
-
-
-
-
-
+const homeLink = document.querySelector('#homeLink');
 
 const scheduleCards = document.querySelector('#scheduleCards');
 
@@ -150,8 +146,11 @@ function showTab(tab) {
 // 4. What runs when the page loads
 
 const { data: { session } } = await supabase.auth.getSession();   // section 4
-if (session) {
+const role = await getMyRole();
+
+if (role) {
     adminMenu.hidden = false;
+    homeLink.href = role === 'admin' ? 'admin.html' : 'convenor.html';
 }
 
 const { data, error } = await supabase
