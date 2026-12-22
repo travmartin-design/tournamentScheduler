@@ -1,5 +1,10 @@
 import { supabase } from './supabaseClient.js';
 
+const { data: { session } } = await supabase.auth.getSession();
+if (session) {
+    location.replace('admin.html');
+}
+
 const loginForm = document.querySelector('#loginForm');
 const loginMessage = document.querySelector('#loginMessage');
 
