@@ -5,9 +5,7 @@ import { friendlyError } from './errors.js';
 import { formatDate, formatTime } from './format.js';
 import { buildTournamentCard } from './cards.js';
 import { getMyRole } from './auth.js';
-
-console.log('role: ', await getMyRole());
-
+ 
 // 2. Page elements
 
 const lblLoggedInUser = document.querySelector('#lblLoggedInUser');

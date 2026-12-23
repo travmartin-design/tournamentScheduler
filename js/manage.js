@@ -3,7 +3,7 @@
 import { supabase } from './supabaseClient.js';
 import { friendlyError } from './errors.js';
 import { renderStandings, computeStandings, renderPoolStandings } from './standings.js';
-import { assignPlayoffBrackets, buildMatchups, renderPlayoffs } from './playoffs.js';
+import { assignPlayoffBrackets, renderPlayoffs } from './playoffs.js';
 import { formatDate, formatTime } from './format.js';
 import { buildMatchCard } from './cards.js';
 import { getMyRole } from './auth.js';
@@ -228,7 +228,6 @@ function showTab(sectionId) {
 }
 
 async function loadTeamOptions(tournamentId) {
-    console.log('loadTeamOptions started', tournamentId);
     const { data, error } = await supabase
         .from('registrations')
         .select('team_id, teams(name)')
@@ -236,7 +235,6 @@ async function loadTeamOptions(tournamentId) {
 
     if (error) {
         console.error(error);
-        console.log('teams for tournament', tournamentId, data);
         return;
     }
 
@@ -409,7 +407,6 @@ async function loadMatches(tournamentId) {
 
 async function loadRegistrations(tournamentId) {
     const { data, error } = await supabase.from('registrations').select('id, teams(name)').eq('tournament_id', tournamentId);
-    //console.log('registrations:', data);
     data.sort((a, b) => a.teams.name.localeCompare(b.teams.name));
     registrationsTableBody.replaceChildren();
 
