@@ -11,6 +11,6 @@ export function friendlyError(error) {
         case '42501':
             return "You don't have permission to do that.";
         default:
-            return 'General error.';
+            return 'Something went wrong. Please try again.';
     }
 }
