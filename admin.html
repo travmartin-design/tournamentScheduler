@@ -1,231 +1,280 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <link rel="stylesheet" href="css/style.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Maverick VB Tournaments - Admin</title>
     <script type="module" src="js/admin.js"></script>
+  </head>
 
-</head>
-
-<body class="loading">
-
+  <body class="loading">
     <header class="topbar">
-        <h1>Maverick Volleyball Tournament Scheduler - Admin</h1>
-        <details class="menu">
-            <summary>☰</summary>
-            <div class="menuPanel">
-                <span id="lblLoggedInUser"></span>
-                <a href="account.html">My account</a>
-                <button id="logoutButton" type="button">Logout</button>
-            </div>
-        </details>
+      <h1>Maverick Volleyball Tournament Scheduler - Admin</h1>
+      <details class="menu">
+        <summary>☰</summary>
+        <div class="menuPanel">
+          <span id="lblLoggedInUser"></span>
+          <a href="account.html">My account</a>
+          <button id="logoutButton" type="button">Logout</button>
+        </div>
+      </details>
     </header>
 
     <p id="loadingMessage">Loading...</p>
 
     <main>
+      <nav class="tabs">
+        <button data-tab="tabSeasons">Seasons</button>
+        <button data-tab="tabLocations">Locations</button>
+        <button data-tab="tabTournaments" class="active">Tournaments</button>
+        <button data-tab="tabTeams">Teams</button>
+        <span class="tabIndicator"></span>
+      </nav>
 
-        <nav class="tabs">
+      <section id="tabSeasons" hidden>
+        <details>
+          <summary>Add season</summary>
+          <form id="addSeasonForm">
+            <label
+              >Season name
+              <input id="addSeasonName" required placeholder="2025-2026"
+            /></label>
+            <button>Add Season</button>
+            <p id="addSeasonMessage"></p>
+          </form>
+        </details>
+        <div class="tableScroll">
+          <table id="seasonsTable">
+            <thead>
+              <tr>
+                <th>Season</th>
+              </tr>
+            </thead>
+            <tbody id="seasonsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
 
-            <button data-tab="tabSeasons">Seasons</button>
-            <button data-tab="tabLocations">Locations</button>
-            <button data-tab="tabTournaments" class="active">Tournaments</button>
-            <button data-tab="tabTeams">Teams</button>
-            <span class="tabIndicator"></span>
-        </nav>
+      <section id="tabLocations" hidden>
+        <details>
+          <summary>Add location</summary>
+          <form id="addLocationForm" class="gridForm">
+            <label
+              >Location name
+              <input
+                id="addLocationName"
+                required
+                placeholder="Insert a location name here..."
+            /></label>
+            <label
+              >Street address <input id="addLocationAddress" required
+            /></label>
+            <label>City <input id="addLocationCity" required /></label>
+            <label>Province <input id="addLocationProvince" required /></label>
+            <label
+              >Postal Code <input id="addLocationPostalCode" required
+            /></label>
+            <label
+              >Courts
+              <input id="addLocationCourts" required type="number" min="1"
+            /></label>
+            <label
+              >Map link <input id="addLocationMapLink" required type="url"
+            /></label>
+            <label
+              >Parking details <textarea id="addLocationParking"></textarea>
+            </label>
+            <label
+              >Door access <textarea id="addLocationDoorAccess"></textarea>
+            </label>
+            <button>Add Location</button>
+            <p id="addLocationMessage"></p>
+          </form>
+        </details>
+        <div class="tableScroll">
+          <table id="locationTable">
+            <thead>
+              <tr>
+                <th>Location</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>Province</th>
+                <th>Postal Code</th>
+                <th>Courts</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="locationsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
 
-        <section id="tabSeasons" hidden>
+      <section id="tabTournaments">
+        <details>
+          <summary>Add tournament</summary>
+          <form id="addTournamentForm" class="gridForm">
+            <label
+              >Type
+              <select id="addTournamentKind">
+                <option value="tournament">Tournament</option>
+                <option value="season">Season</option>
+              </select>
+            </label>
+            <label
+              >Sets per match
+              <input
+                id="addTournamentMaxSets"
+                type="number"
+                min="1"
+                max="5"
+                value="3"
+                required
+            /></label>
+            <label
+              >Season
+              <select id="addTournamentSeason" required></select
+            ></label>
+            <label id="addTournamentDateLabel"
+              >Date <input id="addTournamentDate" type="date" required
+            /></label>
+            <label
+              >Cohort
+              <select id="addTournamentCohort" required></select
+            ></label>
+            <label
+              >Location
+              <select id="addTournamentLocation" required></select
+            ></label>
+            <label
+              >Start Time
+              <input id="addTournamentStartTime" type="time" required
+            /></label>
+            <label
+              >End Time <input id="addTournamentEndTime" type="time" required
+            /></label>
+            <button>Add Tournament</button>
+            <p id="addTournamentMessage"></p>
+          </form>
+        </details>
+        <div class="tableScroll">
+          <table id="tournamentsTable">
+            <thead>
+              <tr>
+                <th>Season</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Cohort</th>
+                <th>Location</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Link</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tournamentsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="tournamentCards" class="cardList"></div>
+      </section>
 
-            <details>
-                <summary>Add season</summary>
-                <form id="addSeasonForm">
-                    <label>Season name <input id="addSeasonName" required placeholder="2025-2026"></label>
-                    <button>Add Season</button>
-                    <p id="addSeasonMessage"></p>
-                </form>
-            </details>
-            <div class="tableScroll">
-                <table id="seasonsTable">
-                    <thead>
-                        <tr>
-                            <th>Season</th>
-                        </tr>
-                    </thead>
-                    <tbody id="seasonsTableBody">
+      <section id="tabTeams" hidden>
+        <details>
+          <summary>Add team</summary>
+          <form id="addTeamForm" class="gridForm">
+            <label>Name<input id="addTeamName" required /></label>
+            <label>Season<select id="addTeamSeason" required></select></label>
+            <label>Cohort<select id="addTeamCohort"></select></label>
+            <label>Club<input id="addTeamClub" /></label>
+            <label>Coach<input id="addTeamCoach" /></label>
+            <label>Assistant Coach<input id="addTeamAssistantCoach" /></label>
+            <label>Administrator<input id="addTeamAdministrator" /></label>
+            <button>Submit</button>
+            <p id="addTeamMessage"></p>
+          </form>
+        </details>
+        <div class="tableScroll">
+          <table id="teamsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Cohort</th>
+                <th>Season</th>
+                <th>Club</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="teamsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
 
-                    </tbody>
-                </table>
-            </div>
+      <dialog id="editTeamDialog">
+        <form id="editTeamForm" class="gridForm">
+          <label>Name<input id="editTeamName" required /></label>
+          <label>Season<select id="editTeamSeason" required></select></label>
+          <label>Cohort<select id="editTeamCohort"></select></label>
+          <label>Club<input id="editTeamClub" /></label>
+          <label>Coach<input id="editTeamCoach" /></label>
+          <label>Assistant Coach<input id="editTeamAssistantCoach" /></label>
+          <label>Administrator<input id="editTeamAdministrator" /></label>
+          <p id="editTeamMessage"></p>
+          <div class="dialogButtons">
+            <button type="submit">Save</button>
+            <button type="button" id="editTeamCancel" class="secondary">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
 
-        </section>
-
-        <section id="tabLocations" hidden>
-
-            <details>
-                <summary>Add location</summary>
-                <form id="addLocationForm" class="gridForm">
-                    <label>Location name <input id="addLocationName" required
-                            placeholder="Insert a location name here..."></label>
-                    <label>Street address <input id="addLocationAddress" required></label>
-                    <label>City <input id="addLocationCity" required></label>
-                    <label>Province <input id="addLocationProvince" required></label>
-                    <label>Postal Code <input id="addLocationPostalCode" required></label>
-                    <label>Courts <input id="addLocationCourts" required type="number" min="1"></label>
-                    <label>Map link <input id="addLocationMapLink" required type="url"></label>
-                    <label>Parking details <textarea id="addLocationParking"></textarea></label>
-                    <label>Door access <textarea id="addLocationDoorAccess"></textarea></label>
-                    <button>Add Location</button>
-                    <p id="addLocationMessage"></p>
-                </form>
-            </details>
-            <div class="tableScroll">
-                <table id="locationTable">
-                    <thead>
-                        <tr>
-                            <th>Location</th>
-                            <th>Address</th>
-                            <th>City</th>
-                            <th>Province</th>
-                            <th>Postal Code</th>
-                            <th>Courts</th>
-                            <th>Actions</th>
-
-                        </tr>
-                    </thead>
-                    <tbody id="locationsTableBody">
-
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section id="tabTournaments">
-
-            <details>
-                <summary>Add tournament</summary>
-                <form id="addTournamentForm" class="gridForm">
-                    <label>Type
-                        <select id="addTournamentKind">
-                            <option value="tournament">Tournament</option>
-                            <option value="season">Season</option>
-                        </select>
-                    </label>
-                    <label>Sets per match <input id="addTournamentMaxSets" type="number" min="1" max="5" value="3"
-                            required></label>
-                    <label>Season <select id="addTournamentSeason" required></select></label>
-                    <label id="addTournamentDateLabel">Date <input id="addTournamentDate" type="date" required></label>
-                    <label>Cohort <select id="addTournamentCohort" required></select></label>
-                    <label>Location <select id="addTournamentLocation" required></select></label>
-                    <label>Start Time <input id="addTournamentStartTime" type="time" required></label>
-                    <label>End Time <input id="addTournamentEndTime" type="time" required></label>
-                    <button>Add Tournament</button>
-                    <p id="addTournamentMessage"></p>
-                </form>
-            </details>
-            <div class="tableScroll">
-                <table id="tournamentsTable">
-                    <thead>
-                        <tr>
-                            <th>Season</th>
-                            <th>Type</th>
-                            <th>Date</th>
-                            <th>Cohort</th>
-                            <th>Location</th>
-                            <th>Start Time</th>
-                            <th>End Time</th>
-                            <th>Link</th>
-                            <th>Actions</th>
-
-
-                        </tr>
-                    </thead>
-                    <tbody id="tournamentsTableBody">
-
-                    </tbody>
-                </table>
-            </div>
-            <div id="tournamentCards" class ="cardList"></div>
-
-        </section>
-
-        <section id="tabTeams" hidden>
-
-            <details>
-                <summary>Add team</summary>
-                <form id="addTeamForm" class="gridForm">
-                    <label>Name<input id="addTeamName" required></label>
-                    <label>Season<select id="addTeamSeason" required></select></label>
-                    <label>Cohort<select id="addTeamCohort"></select></label>
-                    <label>Club<input id="addTeamClub"></label>
-                    <label>Coach<input id="addTeamCoach"></label>
-                    <label>Assistant Coach<input id="addTeamAssistantCoach"></label>
-                    <label>Administrator<input id="addTeamAdministrator"></label>
-                    <button>Submit</button>
-                    <p id="addTeamMessage"></p>
-                </form>
-            </details>
-            <div class="tableScroll">
-                <table id="teamsTable">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Cohort</th>
-                            <th>Season</th>
-                            <th>Club</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="teamsTableBody"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <dialog id="editTeamDialog">
-            <form id="editTeamForm" class="gridForm">
-                <label>Name<input id="editTeamName" required></label>
-                <label>Season<select id="editTeamSeason" required></select></label>
-                <label>Cohort<select id="editTeamCohort"></select></label>
-                <label>Club<input id="editTeamClub"></label>
-                <label>Coach<input id="editTeamCoach"></label>
-                <label>Assistant Coach<input id="editTeamAssistantCoach"></label>
-                <label>Administrator<input id="editTeamAdministrator"></label>
-                <p id="editTeamMessage"></p>
-                <div class="dialogButtons">
-                    <button type="submit">Save</button>
-                    <button type="button" id="editTeamCancel" class="secondary">Cancel</button>
-                </div>
-            </form>
-        </dialog>
-
-        <dialog id="editTournamentDialog">
-            <form id="editTournamentForm" class="gridForm">
-                <label>Type
-                    <select id="editTournamentKind">
-                        <option value="tournament">Tournament</option>
-                        <option value="season">Season</option>
-                    </select>
-                </label>
-                <label>Sets per match <input id="editTournamentMaxSets" type="number" min="1" max="5" required></label>
-                <label>Season <select id="editTournamentSeason" required></select></label>
-                <label>Date <input id="editTournamentDate" type="date"></label>
-                <label>Cohort <select id="editTournamentCohort" required></select></label>
-                <label>Location <select id="editTournamentLocation"></select></label>
-                <label>Start Time <input id="editTournamentStartTime" type="time" required></label>
-                <label>End Time <input id="editTournamentEndTime" type="time" required></label>
-                <p id="editTournamentMessage"></p>
-                <div class="dialogButtons">
-                    <button type="submit">Save</button>
-                    <button type="button" id="editTournamentCancel" class="secondary">Cancel</button>
-                </div>
-            </form>
-        </dialog>
-
-
+      <dialog id="editTournamentDialog">
+        <form id="editTournamentForm" class="gridForm">
+          <label
+            >Type
+            <select id="editTournamentKind">
+              <option value="tournament">Tournament</option>
+              <option value="season">Season</option>
+            </select>
+          </label>
+          <label
+            >Sets per match
+            <input
+              id="editTournamentMaxSets"
+              type="number"
+              min="1"
+              max="5"
+              required
+          /></label>
+          <label
+            >Season
+            <select id="editTournamentSeason" required></select
+          ></label>
+          <label>Date <input id="editTournamentDate" type="date" /></label>
+          <label
+            >Cohort
+            <select id="editTournamentCohort" required></select
+          ></label>
+          <label
+            >Location
+            <select id="editTournamentLocation"></select
+          ></label>
+          <label
+            >Start Time
+            <input id="editTournamentStartTime" type="time" required
+          /></label>
+          <label
+            >End Time <input id="editTournamentEndTime" type="time" required
+          /></label>
+          <p id="editTournamentMessage"></p>
+          <div class="dialogButtons">
+            <button type="submit">Save</button>
+            <button type="button" id="editTournamentCancel" class="secondary">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
     </main>
-
-</body>
-
+  </body>
 </html>

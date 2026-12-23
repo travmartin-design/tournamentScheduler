@@ -1,253 +1,368 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <link rel="stylesheet" href="css/style.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Manage Tournament</title>
     <script type="module" src="js/manage.js"></script>
+  </head>
 
-</head>
-
-<body>
-
+  <body>
     <header class="topbar">
-        <h1>Maverick Volleyball Tournament Scheduler - Admin / Manage Tournament</h1>
-        <details class="menu">
-            <summary>☰</summary>
-            <div class="menuPanel">
-                <span id="lblLoggedInUser"></span>
-                <a id="homeLink" href="admin.html">Home</a>
-                <a href="account.html">My account</a>
-                <button id="logoutButton" type="button">Logout</button>
-            </div>
-        </details>
+      <h1>
+        Maverick Volleyball Tournament Scheduler - Admin / Manage Tournament
+      </h1>
+      <details class="menu">
+        <summary>☰</summary>
+        <div class="menuPanel">
+          <span id="lblLoggedInUser"></span>
+          <a id="homeLink" href="admin.html">Home</a>
+          <a href="account.html">My account</a>
+          <button id="logoutButton" type="button">Logout</button>
+        </div>
+      </details>
     </header>
 
     <main>
-        <div class="titleRow">
-            <h2 id="manageTitle">Loading…</h2>
-            <a id="publicLink" target="_blank"> Public page ↗</a><br>
+      <div class="titleRow">
+        <h2 id="manageTitle">Loading…</h2>
+        <a id="publicLink" target="_blank"> Public page ↗</a><br />
+      </div>
+
+      <nav class="tabs">
+        <button data-tab="tabRegistrations">Registrations</button>
+        <button data-tab="tabPools">Pools</button>
+        <button data-tab="tabMatches" class="active">Matches</button>
+        <button data-tab="tabStandings">Standings</button>
+        <button data-tab="tabPoolStandings">Pool Standings</button>
+        <button data-tab="tabRankingAndSeeding">Ranking & Seeding</button>
+        <button data-tab="tabPlayoffs">Playoffs</button>
+        <span class="tabIndicator"></span>
+      </nav>
+
+      <section id="tabRegistrations" hidden>
+        <form id="addRegistrationForm">
+          <div class="inlineForm">
+            <select id="addRegistrationTeam"></select>
+            <button type="submit">Add team</button>
+          </div>
+          <p id="registrationMessage"></p>
+        </form>
+        <div class="tableScroll">
+          <table id="registrationsTable">
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tabPools">
+        <form id="addPoolForm">
+          <div class="inlineForm">
+            <input id="addPoolName" placeholder="Pool name" />
+            <button type="submit">Add pool</button>
+          </div>
+          <p id="poolMessage"></p>
+        </form>
+
+        <div id="poolsContainer" class="tableScroll"></div>
+      </section>
+
+      <section id="tabMatches">
+        <details>
+          <summary>Add match</summary>
+          <form id="addMatchForm" class="gridForm">
+            <label class="seasonOnly"
+              >Date <input id="addMatchDate" type="date"
+            /></label>
+            <label>Time <input id="addMatchTime" type="time" required /></label>
+            <label
+              >Court <input id="addMatchCourt" required type="number" min="1"
+            /></label>
+            <label
+              >Home
+              <select id="addMatchHome"></select
+            ></label>
+            <label
+              >Away
+              <select id="addMatchAway"></select
+            ></label>
+            <label
+              >Stage
+              <select id="addMatchStage" required>
+                <option value="pool">Pool</option>
+                <option value="playoff">Playoff</option>
+              </select></label
+            >
+            <label
+              >Pool
+              <select id="addMatchPool"></select
+            ></label>
+            <label>Note <input id="addMatchLabel" /></label>
+
+            <button>Add Match</button>
+            <p id="addMatchMessage"></p>
+          </form>
+        </details>
+
+        <div class="tableScroll">
+          <table id="matchesTable">
+            <colgroup>
+              <col class="seasonOnly" style="width: 110px" />
+              <!-- Date -->
+              <col style="width: 120px" />
+              <!-- Time -->
+              <col style="width: 100px" />
+              <!-- Court -->
+              <col style="width: 100px" />
+              <!-- Pool -->
+              <col style="width: 150px" />
+              <!-- Home -->
+              <col style="width: 150px" />
+              <!-- Away -->
+              <col style="width: 80px" />
+              <!-- Stage -->
+              <col style="width: 260px" />
+              <!-- Note -->
+              <col style="width: 260px" />
+              <!-- Scores: room for 5 sets -->
+              <col style="width: 100px" />
+              <!-- Add Set Score -->
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="seasonOnly">Date</th>
+                <th>Time</th>
+                <th class="center">Court</th>
+                <th class="center">Pool</th>
+                <th>Home</th>
+                <th>Away</th>
+                <th>Stage</th>
+                <th>Note</th>
+                <th>Scores</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="matchesTableBody"></tbody>
+          </table>
         </div>
 
-        <nav class="tabs">
-            <button data-tab="tabRegistrations">Registrations</button>
-            <button data-tab="tabPools">Pools</button>
-            <button data-tab="tabMatches" class="active">Matches</button>
-            <button data-tab="tabStandings">Standings</button>
-            <button data-tab="tabPoolStandings">Pool Standings</button>
-            <button data-tab="tabRankingAndSeeding">Ranking & Seeding</button>
-            <button data-tab="tabPlayoffs">Playoffs</button>
-            <span class="tabIndicator"></span>
+        <div id="matchCards" class="cardList"></div>
+      </section>
 
+      <section id="tabStandings" hidden>
+        <div class="tableScroll">
+          <table id="standingsTable" class="standingsTable">
+            <thead></thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+      </section>
 
-        </nav>
+      <section id="tabPoolStandings" hidden>
+        <div class="tableScroll">
+          <div id="poolStandingsContainer"></div>
+        </div>
+      </section>
 
-        <section id="tabRegistrations" hidden>
-            <form id="addRegistrationForm">
-                <div class="inlineForm">
-                    <select id="addRegistrationTeam"></select>
-                    <button type="submit">Add team</button>
-                </div>
-                <p id="registrationMessage"></p>
-            </form>
-            <div class="tableScroll">
-                <table id="registrationsTable">
-                    <thead>
-                        <tr>
-                            <th>Team</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </section>
+      <section id="tabRankingAndSeeding" hidden>
+        <h3>Ranking tiebreakers</h3>
+        <p>
+          Teams are ranked by these, top to bottom. The next one is used only
+          when teams are tied.
+        </p>
+        <div class="ruleColumns">
+          <div class="ruleColumn">
+            <h4>Available</h4>
+            <ul id="availableTiebreakers"></ul>
+          </div>
+          <div class="ruleColumn">
+            <h4>In use</h4>
+            <ol id="tiebreakerList"></ol>
+          </div>
+        </div>
+        <button id="saveRulesButton">Save rules</button>
+        <p id="rulesMessage"></p>
+      </section>
 
-        <section id="tabPools">
+      <section id="tabPlayoffs" hidden>
+        <div id="playoffsContainer"></div>
+      </section>
 
-            <form id="addPoolForm">
-                <div class="inlineForm">
-                    <input id="addPoolName" placeholder="Pool name">
-                    <button type="submit">Add pool</button>
-                </div>
-                <p id="poolMessage"></p>
-            </form>
+      <dialog id="scoreDialog">
+        <form id="scoreForm">
+          <table>
+            <thead>
+              <tr>
+                <th>Set</th>
+                <th id="scoreHomeName">Home</th>
+                <th id="scoreAwayName">Away</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="h1"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="a1"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="h2"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="a2"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="h3"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="a3"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="h4"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="a4"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="h5"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    name="a5"
+                    inputmode="numeric"
+                    enterkeyhint="next"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="scoreMessage"></p>
+          <div class="dialogButtons">
+            <button type="submit">Save</button>
+            <button type="button" id="scoreCancel" class="secondary">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
 
+      <dialog id="editMatchDialog">
+        <form id="editMatchForm" class="gridForm">
+          <h3 tabindex="-1" autofocus>Edit match</h3>
+          <label class="seasonOnly"
+            >Date <input id="editMatchDate" type="date"
+          /></label>
+          <label>Time <input id="editMatchTime" type="time" required /></label>
+          <label
+            >Court <input id="editMatchCourt" type="number" min="1" required
+          /></label>
+          <label
+            >Pool
+            <select id="editMatchPool"></select
+          ></label>
+          <label
+            >Home
+            <select id="editMatchHome"></select
+          ></label>
+          <label
+            >Away
+            <select id="editMatchAway"></select
+          ></label>
+          <label
+            >Stage
+            <select id="editMatchStage" required>
+              <option value="pool">Pool</option>
+              <option value="playoff">Playoff</option>
+            </select></label
+          >
 
-            <div id="poolsContainer" class="tableScroll"></div>
-
-        </section>
-
-        <section id="tabMatches">
-            <details>
-                <summary>Add match</summary>
-                <form id="addMatchForm" class="gridForm">
-                    <label class="seasonOnly">Date <input id="addMatchDate" type="date"></label>
-                    <label>Time <input id="addMatchTime" type="time" required></label>
-                    <label>Court <input id="addMatchCourt" required type="number" min="1"></label>
-                    <label>Home <select id="addMatchHome"></select></label>
-                    <label>Away <select id="addMatchAway"></select></label>
-                    <label>Stage <select id="addMatchStage" required>
-                            <option value="pool">Pool</option>
-                            <option value="playoff">Playoff</option>
-                        </select></label>
-                    <label>Pool <select id="addMatchPool"></select></label>
-                    <label>Note <input id="addMatchLabel"></label>
-
-                    <button>Add Match</button>
-                    <p id="addMatchMessage"></p>
-                </form>
-            </details>
-
-            <div class="tableScroll">
-                <table id="matchesTable">
-                    <colgroup>
-                        <col class="seasonOnly" style="width: 110px"> <!-- Date -->
-                        <col style="width: 120px"> <!-- Time -->
-                        <col style="width: 100px"> <!-- Court -->
-                        <col style="width: 100px"> <!-- Pool -->
-                        <col style="width: 150px"> <!-- Home -->
-                        <col style="width: 150px"> <!-- Away -->
-                        <col style="width: 80px"> <!-- Stage -->
-                        <col style="width: 260px"> <!-- Note -->
-                        <col style="width: 260px"> <!-- Scores: room for 5 sets -->
-                        <col style="width: 100px"> <!-- Add Set Score -->
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th class="seasonOnly">Date</th>
-                            <th>Time</th>
-                            <th class="center">Court</th>
-                            <th class="center">Pool</th>
-                            <th>Home</th>
-                            <th>Away</th>
-                            <th>Stage</th>
-                            <th>Note</th>
-                            <th>Scores</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="matchesTableBody">
-
-                    </tbody>
-                </table>
-            </div>
-
-            <div id="matchCards" class="cardList"></div>
-
-        </section>
-
-        <section id="tabStandings" hidden>
-            <div class="tableScroll">
-                <table id="standingsTable" class="standingsTable">
-
-                    <thead></thead>
-                    <tbody id="standingsBody"></tbody>
-                </table>
-            </div>
-
-        </section>
-
-        <section id="tabPoolStandings" hidden>
-            <div class="tableScroll">
-                <div id="poolStandingsContainer"></div>
-            </div>
-        </section>
-
-        <section id="tabRankingAndSeeding" hidden>
-            <h3>Ranking tiebreakers</h3>
-            <p>Teams are ranked by these, top to bottom. The next one is used only when teams are tied.</p>
-            <div class="ruleColumns">
-                <div class="ruleColumn">
-                    <h4>Available</h4>
-                    <ul id="availableTiebreakers"></ul>
-                </div>
-                <div class="ruleColumn">
-                    <h4>In use</h4>
-                    <ol id="tiebreakerList"></ol>
-                </div>
-            </div> <button id="saveRulesButton">Save rules</button>
-            <p id="rulesMessage"></p>
-        </section>
-
-        <section id="tabPlayoffs" hidden>
-            <div id="playoffsContainer"></div>
-        </section>
-
-        <dialog id="scoreDialog">
-            <form id="scoreForm">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Set</th>
-                            <th id="scoreHomeName">Home</th>
-                            <th id="scoreAwayName">Away</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td><input type="number" min="0" name="h1" inputmode="numeric" enterkeyhint="next"></td>
-                            <td><input type="number" min="0" name="a1" inputmode="numeric" enterkeyhint="next"></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td><input type="number" min="0" name="h2" inputmode="numeric" enterkeyhint="next"></td>
-                            <td><input type="number" min="0" name="a2" inputmode="numeric" enterkeyhint="next"></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td><input type="number" min="0" name="h3" inputmode="numeric" enterkeyhint="next"></td>
-                            <td><input type="number" min="0" name="a3" inputmode="numeric" enterkeyhint="next"></td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td><input type="number" min="0" name="h4" inputmode="numeric" enterkeyhint="next"></td>
-                            <td><input type="number" min="0" name="a4" inputmode="numeric" enterkeyhint="next"></td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td><input type="number" min="0" name="h5" inputmode="numeric" enterkeyhint="next"></td>
-                            <td><input type="number" min="0" name="a5" inputmode="numeric" enterkeyhint="next"></td>
-                        </tr>
-
-                    </tbody>
-                </table>
-                <p id="scoreMessage"></p>
-                <div class="dialogButtons">
-                    <button type="submit">Save</button>
-                    <button type="button" id="scoreCancel" class="secondary">Cancel</button>
-                </div>
-            </form>
-        </dialog>
-
-        <dialog id="editMatchDialog">
-            <form id="editMatchForm" class="gridForm">
-                <h3 tabindex="-1" autofocus>Edit match</h3>
-                <label class="seasonOnly">Date <input id="editMatchDate" type="date"></label>
-                <label>Time <input id="editMatchTime" type="time" required></label>
-                <label>Court <input id="editMatchCourt" type="number" min="1" required></label>
-                <label>Pool <select id="editMatchPool"></select></label>
-                <label>Home <select id="editMatchHome"></select></label>
-                <label>Away <select id="editMatchAway"></select></label>
-                <label>Stage <select id="editMatchStage" required>
-                        <option value="pool">Pool</option>
-                        <option value="playoff">Playoff</option>
-                    </select></label>
-
-                <label>Note <input id="editMatchNote"></label>
-                <p id="editMatchMessage"></p>
-                <div class="dialogButtons">
-                    <button type="submit">Save</button>
-                    <button type="button" id="editMatchCancel" class="secondary">Cancel</button>
-                </div>
-            </form>
-        </dialog>
-
+          <label>Note <input id="editMatchNote" /></label>
+          <p id="editMatchMessage"></p>
+          <div class="dialogButtons">
+            <button type="submit">Save</button>
+            <button type="button" id="editMatchCancel" class="secondary">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
     </main>
-
-</body>
-
+  </body>
 </html>
