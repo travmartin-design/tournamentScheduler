@@ -1,54 +1,42 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <link rel="stylesheet" href="css/style.css" />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maverick VB Tournaments - My account</title>
-    <script type="module" src="js/account.js"></script>
-  </head>
+    <head>
+        <link rel="stylesheet" href="css/style.css" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Maverick VB Tournaments - My account</title>
+        <script type="module" src="js/account.js"></script>
+    </head>
 
-  <body>
-    <header class="topbar">
-      <h1>Maverick Volleyball Tournament Scheduler</h1>
-      <details class="menu">
-        <summary>☰</summary>
-        <div class="menuPanel">
-          <span id="lblLoggedInUser"></span>
-          <a id="homeLink" href="login.html">Home</a>
-          <button id="logoutButton" type="button">Logout</button>
-        </div>
-      </details>
-    </header>
+    <body>
+        <header class="topbar">
+            <h1>Maverick Volleyball Tournament Scheduler</h1>
+            <details class="menu">
+                <summary>☰</summary>
+                <div class="menuPanel">
+                    <span id="lblLoggedInUser"></span>
+                    <a id="homeLink" href="login.html">Home</a>
+                    <button id="logoutButton" type="button">Logout</button>
+                </div>
+            </details>
+        </header>
 
-    <main>
-      <h2>My account</h2>
+        <main>
+            <h2>My account</h2>
 
-      <h3>Change password</h3>
-      <form id="passwordForm">
-        <label
-          >New password
-          <input
-            id="newPassword"
-            type="password"
-            minlength="8"
-            autocomplete="new-password"
-            required
-          />
-        </label>
-        <label
-          >Confirm new password
-          <input
-            id="confirmPassword"
-            type="password"
-            minlength="8"
-            autocomplete="new-password"
-            required
-          />
-        </label>
-        <button>Change password</button>
-        <p id="passwordMessage"></p>
-      </form>
-    </main>
-  </body>
+            <h3>Change password</h3>
+            <form id="passwordForm">
+                <label
+                    >New password
+                    <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required />
+                </label>
+                <label
+                    >Confirm new password
+                    <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required />
+                </label>
+                <button>Change password</button>
+                <p id="passwordMessage"></p>
+            </form>
+        </main>
+    </body>
 </html>

@@ -1,127 +1,117 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <link rel="stylesheet" href="css/style.css" />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maverick Volleyball Tournament View</title>
-    <script type="module" src="js/tournament.js"></script>
-  </head>
+    <head>
+        <link rel="stylesheet" href="css/style.css" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Maverick Volleyball Tournament View</title>
+        <script type="module" src="js/tournament.js"></script>
+    </head>
 
-  <body>
-    <header class="topbar">
-      <h1>Maverick Volleyball – View Tournament</h1>
-      <details class="menu" id="adminMenu" hidden>
-        <summary>☰</summary>
-        <div class="menuPanel">
-          <a id="homeLink" href="admin.html">Home</a>
-        </div>
-      </details>
-    </header>
-    <main>
-      <h2 id="tournamentTitle">Loading...</h2>
-      <div class="tournamentInfo">
-        <p id="tournamentDate"></p>
-        <p id="tournamentTime"></p>
-        <p><a id="tournamentLocation" target="_blank"></a></p>
-      </div>
+    <body>
+        <header class="topbar">
+            <h1>Maverick Volleyball – View Tournament</h1>
+            <details class="menu" id="adminMenu" hidden>
+                <summary>☰</summary>
+                <div class="menuPanel">
+                    <a id="homeLink" href="admin.html">Home</a>
+                </div>
+            </details>
+        </header>
+        <main>
+            <h2 id="tournamentTitle">Loading...</h2>
+            <div class="tournamentInfo">
+                <p id="tournamentDate"></p>
+                <p id="tournamentTime"></p>
+                <p><a id="tournamentLocation" target="_blank"></a></p>
+            </div>
 
-      <nav class="tabs">
-        <button id="scheduleTab" class="active">Schedule</button>
-        <button id="standingsTab">Standings</button>
-        <button id="poolStandingsTab">Pool Standings</button>
-        <button id="feedbackTab">Feedback</button>
-        <span class="tabIndicator"></span>
-      </nav>
+            <nav class="tabs">
+                <button id="scheduleTab" class="active">Schedule</button>
+                <button id="standingsTab">Standings</button>
+                <button id="poolStandingsTab">Pool Standings</button>
+                <button id="feedbackTab">Feedback</button>
+                <span class="tabIndicator"></span>
+            </nav>
 
-      <section id="scheduleSection">
-        <div class="tableScroll">
-          <table id="tournamentMatches">
-            <colgroup>
-              <col class="seasonOnly" style="width: 110px" />
-              <!-- Date -->
-              <col style="width: 100px" />
-              <!-- Time -->
-              <col style="width: 90px" />
-              <!-- Court -->
-              <col style="width: 100px" />
-              <!-- Stage-->
-              <col style="width: 200px" />
-              <!-- Home -->
-              <col style="width: 200px" />
-              <!-- Away -->
-              <col style="width: 260px" />
-              <!-- Score: room for 5 sets -->
-              <col style="width: 260px" />
-              <!-- Note-->
-            </colgroup>
+            <section id="scheduleSection">
+                <div class="tableScroll">
+                    <table id="tournamentMatches">
+                        <colgroup>
+                            <col class="seasonOnly" style="width: 110px" />
+                            <!-- Date -->
+                            <col style="width: 100px" />
+                            <!-- Time -->
+                            <col style="width: 90px" />
+                            <!-- Court -->
+                            <col style="width: 100px" />
+                            <!-- Stage-->
+                            <col style="width: 200px" />
+                            <!-- Home -->
+                            <col style="width: 200px" />
+                            <!-- Away -->
+                            <col style="width: 260px" />
+                            <!-- Score: room for 5 sets -->
+                            <col style="width: 260px" />
+                            <!-- Note-->
+                        </colgroup>
 
-            <thead>
-              <tr>
-                <th class="seasonOnly">Date</th>
-                <th>Time</th>
-                <th class="center">Court</th>
-                <th class="center">Stage</th>
-                <th>Home</th>
-                <th>Away</th>
-                <th>Score</th>
-                <th>Note</th>
-              </tr>
-            </thead>
-            <tbody id="tournamentBody"></tbody>
-          </table>
-        </div>
-        <div id="scheduleCards" class="cardList"></div>
-      </section>
+                        <thead>
+                            <tr>
+                                <th class="seasonOnly">Date</th>
+                                <th>Time</th>
+                                <th class="center">Court</th>
+                                <th class="center">Stage</th>
+                                <th>Home</th>
+                                <th>Away</th>
+                                <th>Score</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tournamentBody"></tbody>
+                    </table>
+                </div>
+                <div id="scheduleCards" class="cardList"></div>
+            </section>
 
-      <section id="standingsSection" hidden>
-        <div class="tableScroll">
-          <table id="standingsTable" class="standingsTable">
-            <thead></thead>
-            <tbody id="standingsBody"></tbody>
-          </table>
-        </div>
-      </section>
+            <section id="standingsSection" hidden>
+                <div class="tableScroll">
+                    <table id="standingsTable" class="standingsTable">
+                        <thead></thead>
+                        <tbody id="standingsBody"></tbody>
+                    </table>
+                </div>
+            </section>
 
-      <section id="poolStandingsSection" hidden>
-        <div class="tableScroll">
-          <div id="poolStandingsContainer"></div>
-        </div>
-      </section>
+            <section id="poolStandingsSection" hidden>
+                <div class="tableScroll">
+                    <div id="poolStandingsContainer"></div>
+                </div>
+            </section>
 
-      <section id="feedbackSection" hidden>
-        <form id="feedbackForm">
-          <label
-            >Name (optional) <input id="feedbackName" maxlength="100"
-          /></label>
-          <label
-            >Email (optional)
-            <input id="feedbackEmail" type="email" maxlength="200"
-          /></label>
-          <label
-            >Rating (optional)
-            <select id="feedbackRating">
-              <option value="">–</option>
-              <option value="5">5 – Excellent</option>
-              <option value="4">4 – Good</option>
-              <option value="3">3 – OK</option>
-              <option value="2">2 – Poor</option>
-              <option value="1">1 – Very poor</option>
-            </select>
-          </label>
-          <label
-            >Message
-            <textarea
-              id="feedbackMessage"
-              rows="5"
-              maxlength="1000"
-              required
-            ></textarea>
-          </label>
-          <button>Send feedback</button>
-          <p id="feedbackMessageStatus"></p>
-        </form>
-      </section>
-    </main>
-  </body>
+            <section id="feedbackSection" hidden>
+                <form id="feedbackForm">
+                    <label>Name (optional) <input id="feedbackName" maxlength="100" /></label>
+                    <label>Email (optional) <input id="feedbackEmail" type="email" maxlength="200" /></label>
+                    <label
+                        >Rating (optional)
+                        <select id="feedbackRating">
+                            <option value="">–</option>
+                            <option value="5">5 – Excellent</option>
+                            <option value="4">4 – Good</option>
+                            <option value="3">3 – OK</option>
+                            <option value="2">2 – Poor</option>
+                            <option value="1">1 – Very poor</option>
+                        </select>
+                    </label>
+                    <label
+                        >Message
+                        <textarea id="feedbackMessage" rows="5" maxlength="1000" required></textarea>
+                    </label>
+                    <button>Send feedback</button>
+                    <p id="feedbackMessageStatus"></p>
+                </form>
+            </section>
+        </main>
+    </body>
 </html>

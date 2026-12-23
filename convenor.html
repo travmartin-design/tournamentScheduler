@@ -1,48 +1,48 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <link rel="stylesheet" href="css/style.css" />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maverick VB Tournaments - Convenor</title>
-    <script type="module" src="js/convenor.js"></script>
-  </head>
+    <head>
+        <link rel="stylesheet" href="css/style.css" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Maverick VB Tournaments - Convenor</title>
+        <script type="module" src="js/convenor.js"></script>
+    </head>
 
-  <body>
-    <header class="topbar">
-      <h1>Maverick Volleyball Tournament Scheduler</h1>
-      <details class="menu">
-        <summary>☰</summary>
-        <div class="menuPanel">
-          <span id="lblLoggedInUser"></span>
-          <a href="account.html">My account</a>
-          <button id="logoutButton" type="button">Logout</button>
-        </div>
-      </details>
-    </header>
+    <body>
+        <header class="topbar">
+            <h1>Maverick Volleyball Tournament Scheduler</h1>
+            <details class="menu">
+                <summary>☰</summary>
+                <div class="menuPanel">
+                    <span id="lblLoggedInUser"></span>
+                    <a href="account.html">My account</a>
+                    <button id="logoutButton" type="button">Logout</button>
+                </div>
+            </details>
+        </header>
 
-    <main>
-      <h2>My tournaments</h2>
+        <main>
+            <h2>My tournaments</h2>
 
-      <div class="tableScroll">
-        <table id="tournamentsTable">
-          <thead>
-            <tr>
-              <th>Season</th>
-              <th>Type</th>
-              <th>Date</th>
-              <th>Cohort</th>
-              <th>Location</th>
-              <th>Start Time</th>
-              <th>End Time</th>
-              <th>Links</th>
-            </tr>
-          </thead>
-          <tbody id="tournamentsTableBody"></tbody>
-        </table>
-      </div>
+            <div class="tableScroll">
+                <table id="tournamentsTable">
+                    <thead>
+                        <tr>
+                            <th>Season</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Cohort</th>
+                            <th>Location</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Links</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tournamentsTableBody"></tbody>
+                </table>
+            </div>
 
-      <div id="tournamentCards" class="cardList"></div>
-    </main>
-  </body>
+            <div id="tournamentCards" class="cardList"></div>
+        </main>
+    </body>
 </html>
