@@ -35,24 +35,25 @@ A web app for running Maverick Volleyball RTC tournaments and season games: sche
 
 ## Project structure
 
-| File                   | Purpose                                           |
-| ---------------------- | ------------------------------------------------- |
-| `index.html`           | Redirects to the login page                       |
-| `login.html`           | Login; sends each user to their home page by role |
-| `admin.html`           | Admin home                                        |
-| `convenor.html`        | Convenor home: their assigned tournaments         |
-| `manage.html`          | Manage one tournament                             |
-| `tournament.html`      | Public tournament page                            |
-| `account.html`         | My account: change password                       |
-| `css/style.css`        | All styles                                        |
-| `js/<page>.js`         | The script for the page with the same name        |
-| `js/supabaseClient.js` | The shared Supabase connection                    |
-| `js/auth.js`           | `getMyRole()`: the logged-in user's role          |
-| `js/standings.js`      | Computing and rendering standings                 |
-| `js/playoffs.js`       | Playoff brackets and matchups                     |
-| `js/cards.js`          | Card layouts for phones                           |
-| `js/format.js`         | Date and time formatting                          |
-| `js/errors.js`         | Friendly database error messages                  |
+| File                   | Purpose                                                                                                                                                                     |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`           | Redirects to the login page                                                                                                                                                 |
+| `login.html`           | Login; sends each user to their home page by role                                                                                                                           |
+| `admin.html`           | Admin home                                                                                                                                                                  |
+| `convenor.html`        | Convenor home: their assigned tournaments                                                                                                                                   |
+| `manage.html`          | Manage one tournament                                                                                                                                                       |
+| `tournament.html`      | Public tournament page                                                                                                                                                      |
+| `account.html`         | My account: change password                                                                                                                                                 |
+| `css/style.css`        | All styles                                                                                                                                                                  |
+| `js/<page>.js`         | The script for the page with the same name                                                                                                                                  |
+| `js/supabaseClient.js` | The shared Supabase connection                                                                                                                                              |
+| `js/auth.js`           | `getMyRole()`: the logged-in user's role                                                                                                                                    |
+| `js/standings.js`      | Computing and rendering standings                                                                                                                                           |
+| `js/playoffs.js`       | Playoff brackets and matchups                                                                                                                                               |
+| `js/cards.js`          | Card layouts for phones                                                                                                                                                     |
+| `js/format.js`         | Date and time formatting                                                                                                                                                    |
+| `js/errors.js`         | Friendly database error messages                                                                                                                                            |
+| `database/schema.sql`  | Database structure export (tables, functions, RLS policies, grants; no data). Regenerate with `pg_dump --schema-only --schema=public --no-owner` after any database change. |
 
 ## Security
 
