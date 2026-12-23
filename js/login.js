@@ -1,10 +1,14 @@
+// 1. Imports
+
 import { supabase } from './supabaseClient.js';
 import { getMyRole } from './auth.js';
+
+// 2. Page elements
 
 const loginForm = document.querySelector('#loginForm');
 const loginMessage = document.querySelector('#loginMessage');
 
-// FUNCTIONS
+// 3. Functions
 
 async function goToHomePage() {
     const role = await getMyRole();
@@ -19,13 +23,15 @@ async function goToHomePage() {
     }
 }
 
+// 4. What runs when the page loads
+
 const { data: { session } } = await supabase.auth.getSession();
 if (session) {
     await goToHomePage();
 }
 
 
-// LISTENERS
+// 5. Listeners
 
 loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();

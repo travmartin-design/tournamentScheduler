@@ -1,4 +1,4 @@
-// 1. module-wide variables
+// 1. Module-wide variables
 
 const show = (x) => Number.isFinite(x) ? (x * 100).toFixed(2) + '%' : '—';
 const DEFAULT_RANKING = { tiebreakers: ['setsWon', 'headToHead', 'setRatio', 'pointRatio'] };
@@ -12,7 +12,7 @@ const STAT_COLUMNS = {
 };
 
 
-// 2. functions
+// 2. Functions
 
 function statColumns(rules) {
     return rules.tiebreakers

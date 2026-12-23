@@ -201,7 +201,7 @@ if (error) {
     setInterval(() => loadMatches(data.id), 300000);
 }
 
-//5. Event listeners
+//5. Listeners
 
 scheduleTab.addEventListener('click', () => showTab('schedule'));
 
